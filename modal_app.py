@@ -197,8 +197,9 @@ def merge(run: str = "sft-v1", base: str = BASE) -> None:
 
 
 @app.local_entrypoint()
-def grpo(run: str = "grpo-v1", base_run: str = "sft-v1", smoke: bool = False) -> None:
-    rc = train_remote.remote("grpo_offline", run, "grpo_offline.jsonl",
+def grpo(run: str = "grpo-v1", base_run: str = "sft-v1", smoke: bool = False,
+         dataset: str = "grpo_offline.jsonl") -> None:
+    rc = train_remote.remote("grpo_offline", run, dataset,
                              base_model=f"/mnt/halo/merged/{base_run}", smoke=smoke)
     print("grpo rc", rc)
 
