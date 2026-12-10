@@ -117,3 +117,6 @@ keys/
 
 # Partial Credit
 /results/samples_*.jsonl
+
+# autoresearch loop state (local)
+/.autoresearch/

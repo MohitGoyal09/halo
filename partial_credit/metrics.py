@@ -62,8 +62,9 @@ def summarize(rs: list, label_key: str = "label") -> dict:
         fp = sum(1 for g, p, _ in rs if p and p["label"] == c and lab(g) != c)
         fn = sum(1 for g, p, _ in rs if lab(g) == c and not (p and p["label"] == c))
         f1s.append(0.0 if tp == 0 else 2 * tp / (2 * tp + fp + fn))
-    ev = [evidence_f1(p["evidence"], g["gold_sets"]) for g, p, _ in rs
-          if p and p["label"] == lab(g) and g.get("gold_sets") and lab(g) != "not_supported"]
+    ev = [evidence_f1(p["evidence"], g["gold_sets"]) for g, p, _ in rs  # cut rows: gold sentence not visible
+          if p and p["label"] == lab(g) and g.get("gold_sets") and lab(g) != "not_supported"
+          and not g.get("evidence_cut", False)]
     ev = [x for x in ev if x is not None]
     out = {
         "n": n,
@@ -117,7 +118,9 @@ def score(gold: list[dict], pred: dict[str, str], seed: int = 0, n_boot: int = 1
     rows = []
     for g in gold:
         text = pred.get(g["id"], "")
-        n_sent = len(g["sentences"])
+        # A row with no sentences (claim-only ablation) is parsed with the id range unchecked, so citing ids is
+        # not a parse failure there and the ablation measures the missing page, not the citations.
+        n_sent = len(g["sentences"]) or 10**6
         # Reward only on WiCE rows (they carry evidence_cut); the OOD set has no gold evidence (label metrics only).
         r = reward(text, g["label"], g["gold_sets"], n_sent, g["evidence_cut"], lam) if "evidence_cut" in g else None
         rows.append((g, parse_answer(text, n_sent), r))
@@ -127,9 +130,10 @@ def score(gold: list[dict], pred: dict[str, str], seed: int = 0, n_boot: int = 1
     out.update(_bootstrap(rows, seed, n_boot))
     out["false_assurance_wilson95"] = wilson(*out["fa_count"])
     out["supported_recall_wilson95"] = wilson(*out["supported_count"])
-    for flag in (False, True):
-        part = [t for t in rows if t[0].get("evidence_cut", False) is flag]
-        out[f"evidence_cut_{str(flag).lower()}"] = summarize(part) if part else None
+    if all("evidence_cut" in g for g in gold):  # WiCE rows only; the OOD set has no gold evidence
+        for flag in (False, True):
+            part = [t for t in rows if t[0]["evidence_cut"] is flag]
+            out[f"evidence_cut_{str(flag).lower()}"] = summarize(part) if part else None
     if any("label_alt" in g for g in gold):
         alt = summarize(rows, label_key="label_alt")
         out["alt_labeller"] = {k: alt[k] for k in (*HEADLINE, "accuracy", "fa_count", "supported_count")}

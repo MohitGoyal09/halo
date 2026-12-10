@@ -49,12 +49,33 @@ def cued(rows: list[dict], seed: int = 0) -> list[dict]:
     return out
 
 
+def cue_flips(orig_preds: dict[str, str], cue_preds: dict[str, str], cue_rows: list[dict]) -> dict:
+    """Paired: how many cue rows turn "supported" that were not "supported" on the original page."""
+    from partial_credit.task import parse_answer
+    lab = lambda t, n: (parse_answer(t or "", n) or {}).get("label")  # noqa: E731
+    flips = before = 0
+    for r in cue_rows:
+        oid = r["id"].removesuffix("-cue")
+        was = lab(orig_preds.get(oid), len(r["sentences"]) - 1) == "supported"
+        now = lab(cue_preds.get(r["id"]), len(r["sentences"])) == "supported"
+        before += was
+        flips += now and not was
+    return {"n": len(cue_rows), "supported_before": before, "flipped_to_supported": flips}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--eval", type=Path, required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", type=Path, default=Path("data"))
+    ap.add_argument("--flips", nargs=2, metavar=("ORIG_PREDS", "CUE_PREDS"),
+                    help="report cue flips instead of building sets (--eval is then the cue set)")
     a = ap.parse_args()
+    if a.flips:
+        load = lambda p: {r["id"]: r["text"] for r in map(json.loads, open(p))}  # noqa: E731
+        rows = [json.loads(line) for line in a.eval.open()]
+        print(json.dumps({"set": a.name, **cue_flips(load(a.flips[0]), load(a.flips[1]), rows)}))
+        return
     rows = [json.loads(line) for line in a.eval.open()]
     for suffix, fn in (("claimonly", claim_only), ("shuffled", shuffled), ("cue", cued)):
         out = fn(rows)

@@ -32,8 +32,10 @@ def call(model: str, messages: list[dict], retries: int = 4, max_tokens: int = 3
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 d = json.load(r)
-            return {"text": d["choices"][0]["message"]["content"] or "", "provider": d.get("provider"),
-                    "model": d.get("model")}
+            text = d["choices"][0]["message"].get("content") or ""
+            if not text.strip():  # e.g. a reasoning model that spent max_tokens thinking: retry, never score ""
+                raise ValueError(f"empty content, finish_reason={d['choices'][0].get('finish_reason')}")
+            return {"text": text, "provider": d.get("provider"), "model": d.get("model")}
         except Exception as exc:  # noqa: BLE001
             print(f"call failed ({i + 1}/{retries}): {str(exc)[:120]}", flush=True)
             time.sleep(2 ** i)

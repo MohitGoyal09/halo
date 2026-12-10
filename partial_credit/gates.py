@@ -12,7 +12,6 @@ import sys
 LAZY = "lazy_always_partial_overlap1"
 G3_MAX_RECALL_DROP = 0.10
 G4_MIN_DROP = 0.10   # macro-F1 must fall at least this much without the right page
-G5_MAX_F1_LOSS = 0.02
 
 
 def latest(path: str) -> dict[tuple[str, str], dict]:
@@ -56,16 +55,19 @@ def gates(m: dict, system: str, base: str, sft: str | None) -> list[tuple[str, b
     else:
         out.append(("G4 reads the source", None, "MISSING ablation rows"))
 
-    if sft:
-        g, s = get(system, "claim_dev"), get(sft, "claim_dev")
-        if g and s:
-            ok = (g["false_assurance_rate"] < s["false_assurance_rate"]
-                  and g["macro_f1"] >= s["macro_f1"] - G5_MAX_F1_LOSS)
-            out.append(("G5 GRPO earns its place", ok,
-                        f"dev FA {g['false_assurance_rate']:.3f} vs SFT {s['false_assurance_rate']:.3f}; "
-                        f"dev macro-F1 {g['macro_f1']:.3f} vs SFT {s['macro_f1']:.3f}"))
-        else:
-            out.append(("G5 GRPO earns its place", None, "MISSING claim_dev rows"))
+    # G5 (plan s8): SFT+GRPO beats SFT on G1 and G2, on claim dev: above the lazy policy, FA CI below SFT's FA,
+    # and the G3 recall floor against SFT.
+    g, s, lz = get(system, "claim_dev"), get(sft, "claim_dev") if sft else None, get(LAZY, "claim_dev")
+    if g and s and lz:
+        g1 = g["macro_f1_ci95"][0] > lz["macro_f1"] and g["supported_recall_ci95"][0] > lz["supported_recall"]
+        g2 = g["false_assurance_rate_ci95"][1] < s["false_assurance_rate"]
+        g3 = s["supported_recall"] - g["supported_recall"] <= G3_MAX_RECALL_DROP
+        out.append(("G5 GRPO earns its place", g1 and g2 and g3,
+                    f"dev: beats lazy {g1}; FA CI high {g['false_assurance_rate_ci95'][1]:.3f} vs SFT "
+                    f"{s['false_assurance_rate']:.3f}; recall {g['supported_recall']:.3f} vs SFT "
+                    f"{s['supported_recall']:.3f}; macro-F1 {g['macro_f1']:.3f} vs SFT {s['macro_f1']:.3f}"))
+    else:
+        out.append(("G5 GRPO earns its place", None, "MISSING --sft, or claim_dev rows (system, SFT, lazy)"))
     return out
 
 

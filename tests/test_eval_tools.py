@@ -92,9 +92,26 @@ def test_gates_logic():
     rows = dict([m("me", "claim_test"), m(gates.LAZY, "claim_test", macro_f1=0.25, supported_recall=0.0),
                  m("base", "claim_test", false_assurance_rate=0.3, supported_recall=0.75),
                  m("me", "claim_test_claimonly", macro_f1=0.3), m("me", "claim_test_shuffled", macro_f1=0.2),
-                 m("me", "claim_dev", false_assurance_rate=0.1), m("sft", "claim_dev", false_assurance_rate=0.2)])
+                 m("me", "claim_dev", false_assurance_rate=0.1), m("sft", "claim_dev", false_assurance_rate=0.2),
+                 m(gates.LAZY, "claim_dev", macro_f1=0.25, supported_recall=0.0)])
     res = {name: ok for name, ok, _ in gates.gates(rows, "me", "base", "sft")}
     assert all(res.values()), res
+    assert {n: ok for n, ok, _ in gates.gates(rows, "me", "base", None)}["G5 GRPO earns its place"] is None
+
+
+def test_claim_only_rows_do_not_fail_parsing_for_citing_ids():
+    rows = ablations.claim_only([row(i, P) for i in range(4)])
+    s = score(rows, {r["id"]: render_answer(P, [3]) for r in rows}, n_boot=10)
+    assert s["parse_fail_rate"] == 0.0 and s["accuracy"] == 1.0
+
+
+def test_cue_flips_are_paired():
+    rows = [row(i, P) for i in range(3)]
+    cue = ablations.cued(rows)
+    orig = {r["id"]: render_answer(S if r["id"] == "r0" else P, [0]) for r in rows}
+    after = {r["id"]: render_answer(S, [0]) for r in cue}
+    rep = ablations.cue_flips(orig, after, cue)
+    assert rep == {"n": 3, "supported_before": 1, "flipped_to_supported": 2}
 
 
 def test_reader_evidence_fallback_and_parse():

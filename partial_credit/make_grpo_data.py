@@ -10,7 +10,7 @@ import argparse
 import json
 from collections import Counter
 
-from partial_credit.reward import DEFAULT_LAM, reward
+from partial_credit.reward import DEFAULT_LAM, W_EVIDENCE, reward
 from partial_credit.task import prompt_messages
 
 
@@ -20,13 +20,15 @@ def main() -> None:
     ap.add_argument("--samples", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--lam", type=float, default=DEFAULT_LAM)
+    ap.add_argument("--w-evidence", type=float, default=W_EVIDENCE, help="0 = ablation without the evidence term")
     a = ap.parse_args()
     prompts = {e["id"]: e for e in map(json.loads, open(a.prompts))}
     stats: Counter = Counter()
+    kept_by: Counter = Counter()
     with open(a.out, "w") as f:
         for s in map(json.loads, open(a.samples)):
             e = prompts[s["id"]]
-            rs = [reward(t, e["label"], e["gold_sets"], len(e["sentences"]), e["evidence_cut"], a.lam)
+            rs = [reward(t, e["label"], e["gold_sets"], len(e["sentences"]), e["evidence_cut"], a.lam, a.w_evidence)
                   for t in s["texts"]]
             stats["groups"] += 1
             if len(set(rs)) == 1:  # tied group: advantage 0, no signal
@@ -38,7 +40,11 @@ def main() -> None:
                 "rewards": rs,
             }) + "\n")
             stats["kept"] += 1
+            kept_by[e["label"]] += 1
+    stats["kept_by_gold"] = dict(kept_by)
     print(dict(stats))
+    if stats["kept"] < 500:
+        print(f"WARNING: only {stats['kept']} untied groups: little for offline GRPO to learn from")
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ def reward(
     n_sentences: int,
     evidence_cut: bool,
     lam: float = DEFAULT_LAM,
+    w_evidence: float = W_EVIDENCE,
 ) -> float:
     """Reward of one completion.
 
@@ -38,4 +39,4 @@ def reward(
     if evidence_cut:
         return R_CORRECT
     f1 = evidence_f1(pred["evidence"], gold_sets)
-    return R_CORRECT + (W_EVIDENCE * f1 if f1 is not None else 0.0)
+    return R_CORRECT + (w_evidence * f1 if f1 is not None else 0.0)

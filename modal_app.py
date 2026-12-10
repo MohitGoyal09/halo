@@ -1,18 +1,19 @@
 """Partial Credit on Modal. Follows human-docs/modal.md (Halo 1.3.1 images, Volume v2 'halo-runs').
 
 One-time:  modal setup ; modal secret create huggingface-secret HF_TOKEN=hf_...
-Entrypoints (run from repo root):
-  modal run modal_app.py::smoke                                  # unchanged Qwen3-4B LoRA example, 20 steps
+Entrypoints (run from repo root). Checkpoints are chosen on claim dev; claim test and OOD are scored once (--final).
   modal run modal_app.py::sft --run sft-v1 [--smoke]             # configs/sft.yaml on data/sft_train.jsonl
-  modal run modal_app.py::evaluate --system base                 # base model on all eval sets
-  modal run modal_app.py::evaluate --system sft-v1 --adapter-run sft-v1
-  modal run modal_app.py::merge --run sft-v1                     # -> /mnt/halo/merged/sft-v1 (needed for GRPO)
-  modal run modal_app.py::sample --adapter-run sft-v1 --limit 1500   # -> results/samples_sft-v1.jsonl
+  modal run modal_app.py::evaluate --system base --final         # base model, all sets, once
+  modal run modal_app.py::evaluate --system sft-v1-ck60 --adapter-run sft-v1/checkpoint-60   # dev only
+  modal run modal_app.py::merge --run sft-v1/checkpoint-60       # -> /mnt/halo/merged/sft-v1_checkpoint-60
+  modal run modal_app.py::sample --base /mnt/halo/merged/sft-v1_checkpoint-60   # k=8 per GRPO prompt
   python -m partial_credit.make_grpo_data --prompts data/grpo_prompts.jsonl \
-      --samples results/samples_sft-v1.jsonl --out data/grpo_offline.jsonl
-  modal run modal_app.py::grpo --run grpo-v1 --base-run sft-v1
-  modal run modal_app.py::evaluate --system grpo-v1 --base /mnt/halo/merged/sft-v1 --adapter-run grpo-v1
-  modal run modal_app.py::push --run sft-v1 --repo <hf_user>/partial-credit-qwen3-4b
+      --samples results/samples_sft-v1_checkpoint-60.jsonl --out data/grpo_offline.jsonl
+  modal run modal_app.py::grpo --run grpo-v1 --base-run sft-v1_checkpoint-60
+  modal run modal_app.py::merge --run grpo-v1 --base /mnt/halo/merged/sft-v1_checkpoint-60
+  modal run modal_app.py::evaluate --system grpo-v1 --base /mnt/halo/merged/grpo-v1 [--final]  # the shipped model
+  modal run modal_app.py::prompt_search                          # autoresearch: prompts on claim dev
+  modal run modal_app.py::push --merged grpo-v1 --repo <hf_user>/partial-credit-qwen3-4b
 Untested scaffold: check each step against Halo docs on first run.
 """
 from __future__ import annotations
@@ -27,7 +28,8 @@ import modal  # noqa: E402
 
 BASE = "Qwen/Qwen3-4B-Instruct-2507"
 GPU = "H100"
-EVAL_SETS = ("claim_test", "subclaim_test", "fa_gold")
+EVAL_SETS = ("claim_dev", "claim_test", "fa_gold", "claim_test_claimonly", "claim_test_shuffled", "claim_test_cue",
+             "fa_gold_claimonly", "fa_gold_shuffled", "fa_gold_cue")
 ENV = {
     "PYTHONPATH": "/workspace:/root",
     "CUDA_DEVICE_MAX_CONNECTIONS": "1",
@@ -105,14 +107,20 @@ def train_remote(kind: str, run: str, dataset: str, base_model: str | None = Non
     return rc
 
 
-@app.function(image=halo_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=3600)
+@app.function(image=halo_image, cpu=8, memory=65536, volumes=VOLS, secrets=SECRETS, timeout=3600)
 def merge_remote(run: str, base_model: str = BASE) -> str:
+    """Merge the adapter of `run` into `base_model` (the model it was TRAINED on: Qwen for SFT, the merged SFT
+    model for GRPO). Merged in fp32, saved in bf16, so a small GRPO delta is not rounded away in bf16 adds."""
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    out = f"/mnt/halo/merged/{run}"
-    model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch.bfloat16)
-    model = PeftModel.from_pretrained(model, _adapter_dir(run)).merge_and_unload()
+    adapter = _adapter_dir(run)
+    trained_on = json.load(open(f"{adapter}/adapter_config.json")).get("base_model_name_or_path")
+    if trained_on and trained_on != base_model:
+        raise ValueError(f"adapter {adapter} was trained on {trained_on}, not {base_model}: pass --base")
+    out = f"/mnt/halo/merged/{run.replace('/', '_')}"
+    model = AutoModelForCausalLM.from_pretrained(base_model, torch_dtype=torch.float32)
+    model = PeftModel.from_pretrained(model, adapter).merge_and_unload().to(torch.bfloat16)
     model.save_pretrained(out, safe_serialization=True)
     AutoTokenizer.from_pretrained(base_model).save_pretrained(out)
     volume.commit()
@@ -120,33 +128,47 @@ def merge_remote(run: str, base_model: str = BASE) -> str:
 
 
 @app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=4 * 3600)
-def infer_remote(eval_file: str, base: str = BASE, adapter_run: str | None = None, n: int = 1,
-                 temperature: float = 0.0, limit: int | None = None, shuffle_seed: int | None = None) -> list[dict]:
+def infer_remote(eval_files: list[str], base: str = BASE, adapter_run: str | None = None, n: int = 1,
+                 temperature: float = 0.0, limit: int | None = None, shuffle_seed: int | None = None,
+                 system_prompt: str | None = None) -> dict[str, list[dict]]:
+    """Completions for every row of each file, loading the model once. {file: [{"id", "texts"}]}."""
     import random
     from vllm import LLM, SamplingParams
     from vllm.lora.request import LoRARequest
     from partial_credit.task import prompt_messages
 
-    rows = [json.loads(l) for l in open(f"/root/pc/data/{eval_file}")]
-    if shuffle_seed is not None:
-        random.Random(shuffle_seed).shuffle(rows)
-    if limit:
-        rows = rows[:limit]
     llm = LLM(model=base, enable_lora=adapter_run is not None, max_lora_rank=64,
               max_model_len=12288, seed=0, gpu_memory_utilization=0.9)
     sp = SamplingParams(n=n, temperature=temperature, max_tokens=256, seed=0)
     lora = LoRARequest("pc", 1, _adapter_dir(adapter_run)) if adapter_run else None
-    outs = llm.chat([prompt_messages(r["claim"], r["sentences"]) for r in rows], sp, lora_request=lora)
-    return [{"id": r["id"], "texts": [o.text for o in out.outputs]} for r, out in zip(rows, outs)]
+    out: dict[str, list[dict]] = {}
+    for eval_file in eval_files:
+        rows = [json.loads(l) for l in open(f"/root/pc/data/{eval_file}")]
+        if shuffle_seed is not None:
+            random.Random(shuffle_seed).shuffle(rows)
+        if limit:
+            rows = rows[:limit]
+        msgs = [prompt_messages(r["claim"], r["sentences"]) for r in rows]
+        if system_prompt is not None:  # prompt search on claim dev only (autoresearch); never on test sets
+            assert eval_file == "eval_claim_dev.jsonl", eval_file
+            msgs = [[{"role": "system", "content": system_prompt}, m[1]] for m in msgs]
+        res = llm.chat(msgs, sp, lora_request=lora)
+        out[eval_file] = [{"id": r["id"], "texts": [o.text for o in o_.outputs]} for r, o_ in zip(rows, res)]
+    return out
 
 
 @app.function(image=halo_image, volumes=VOLS, secrets=SECRETS, timeout=3600)
-def push_remote(run: str, repo: str) -> str:
+def push_remote(merged: str, repo: str) -> str:
+    """Upload a MERGED full model (weights + tokenizer), the thing judges load: an adapter trained on a merged
+    SFT base points at a Volume path nobody else has."""
     from huggingface_hub import HfApi
+    path = f"/mnt/halo/merged/{merged}"
+    if not Path(path, "config.json").exists():
+        raise FileNotFoundError(f"{path} is not a merged model: run merge first")
     api = HfApi()
     api.create_repo(repo, exist_ok=True, private=True)
-    api.upload_folder(folder_path=_adapter_dir(run), repo_id=repo)
-    return f"https://huggingface.co/{repo} (private: flip to public on Sunday)"
+    api.upload_folder(folder_path=path, repo_id=repo)
+    return f"https://huggingface.co/{repo} (private: make it public for the final submission)"
 
 
 # ---------------- local entrypoints ----------------
@@ -166,8 +188,9 @@ def sft(run: str = "sft-v1", smoke: bool = False) -> None:
 
 
 @app.local_entrypoint()
-def merge(run: str = "sft-v1") -> None:
-    print(merge_remote.remote(run))
+def merge(run: str = "sft-v1", base: str = BASE) -> None:
+    """SFT: merge --run sft-v1/checkpoint-N. GRPO: merge --run grpo-v1 --base /mnt/halo/merged/<sft merged>."""
+    print(merge_remote.remote(run, base))
 
 
 @app.local_entrypoint()
@@ -178,33 +201,73 @@ def grpo(run: str = "grpo-v1", base_run: str = "sft-v1", smoke: bool = False) ->
 
 
 @app.local_entrypoint()
-def sample(adapter_run: str = "sft-v1", k: int = 8, limit: int = 1500) -> None:
-    rows = infer_remote.remote("grpo_prompts.jsonl", adapter_run=adapter_run, n=k, temperature=1.0,
-                               limit=limit, shuffle_seed=0)
-    Path("results").mkdir(exist_ok=True)
-    out = Path(f"results/samples_{adapter_run}.jsonl")
+def sample(base: str = "/mnt/halo/merged/sft-v1", k: int = 8, limit: int = 1500) -> None:
+    """k samples per GRPO prompt from the MERGED SFT model, the exact model offline GRPO then trains."""
+    rows = infer_remote.remote(["grpo_prompts.jsonl"], base=base, n=k, temperature=1.0,
+                               limit=limit, shuffle_seed=0)["grpo_prompts.jsonl"]
+    Path("results").mkdir(parents=True, exist_ok=True)
+    out = Path(f"results/samples_{Path(base).name}.jsonl")
     out.write_text("".join(json.dumps(r) + "\n" for r in rows))
     print("wrote", out, len(rows))
 
 
 @app.local_entrypoint()
-def evaluate(system: str, base: str = BASE, adapter_run: str = "", sets: str = ",".join(EVAL_SETS)) -> None:
+def evaluate(system: str, base: str = BASE, adapter_run: str = "", sets: str = "claim_dev", final: bool = False) -> None:
+    """Default: claim dev only (checkpoint choice). --final adds claim test, OOD and ablations, once per system."""
+    import datetime as dt
     from partial_credit.metrics import score
     Path("results").mkdir(exist_ok=True)
-    for s in sets.split(","):
+    wanted = list(EVAL_SETS) if final else sets.split(",")
+    held_out = [s for s in wanted if s != "claim_dev"]
+    if held_out and not final:
+        raise SystemExit(f"{held_out} are held-out sets: pass --final (run once per system)")
+    if final and Path("results/metrics.jsonl").exists() and any(
+            r["system"] == system and r["set"] == "claim_test" for r in map(json.loads, open("results/metrics.jsonl"))):
+        raise SystemExit(f"{system} already has a claim_test row: the test set is scored once per system")
+    names = [s for s in wanted if Path(f"data/eval_{s}.jsonl").exists()]
+    print("skip missing:", sorted(set(wanted) - set(names)))
+    preds = infer_remote.remote([f"eval_{s}.jsonl" for s in names], base=base, adapter_run=adapter_run or None)
+    when = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    for s in names:
+        rows = preds[f"eval_{s}.jsonl"]
         gold_path = Path(f"data/eval_{s}.jsonl")
-        if not gold_path.exists():
-            print("skip missing", gold_path); continue
-        rows = infer_remote.remote(f"eval_{s}.jsonl", base=base, adapter_run=adapter_run or None)
         pred_path = Path(f"results/preds_{system}_{s}.jsonl")
         pred_path.write_text("".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in rows))
         gold = [json.loads(l) for l in gold_path.open()]
-        res = {"system": system, "set": s, **score(gold, {r["id"]: r["texts"][0] for r in rows})}
+        res = {"system": system, "set": s, "base": base, "adapter_run": adapter_run or None, "decoding": "greedy",
+               "date": when, **score(gold, {r["id"]: r["texts"][0] for r in rows})}
         with open("results/metrics.jsonl", "a") as f:
             f.write(json.dumps(res) + "\n")
         print(s, {k: res[k] for k in ("n", "accuracy", "false_assurance_rate", "macro_f1", "parse_fail_rate")})
 
 
+@app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=2 * 3600)
+def prompt_search_remote(prompts: list[str], limit: int | None = None) -> list[list[dict]]:
+    """Base model on claim dev under each candidate system prompt; loads the model once. Dev only."""
+    from vllm import LLM, SamplingParams
+    from partial_credit.task import render_user
+
+    rows = [json.loads(l) for l in open("/root/pc/data/eval_claim_dev.jsonl")][:limit]
+    llm = LLM(model=BASE, max_model_len=12288, seed=0, gpu_memory_utilization=0.9)
+    sp = SamplingParams(temperature=0.0, max_tokens=256, seed=0)
+    out = []
+    for system in prompts:
+        msgs = [[{"role": "system", "content": system},
+                 {"role": "user", "content": render_user(r["claim"], r["sentences"])}] for r in rows]
+        out.append([{"id": r["id"], "text": o.outputs[0].text} for r, o in zip(rows, llm.chat(msgs, sp))])
+    return out
+
+
 @app.local_entrypoint()
-def push(run: str = "sft-v1", repo: str = "") -> None:
-    print(push_remote.remote(run, repo))
+def prompt_search(candidates: str = ".autoresearch/pc/candidates.json", limit: int = 0) -> None:
+    """Score candidate system prompts on claim dev (autoresearch). Writes .autoresearch/pc/outputs.json."""
+    prompts = json.load(open(candidates))
+    res = prompt_search_remote.remote([c["text"] for c in prompts], limit or None)
+    Path(candidates).with_name("outputs.json").write_text(json.dumps(
+        [{"name": c["name"], "preds": r} for c, r in zip(prompts, res)]))
+    print("scored", len(prompts), "prompts")
+
+
+@app.local_entrypoint()
+def push(merged: str = "", repo: str = "") -> None:
+    print(push_remote.remote(merged, repo))
