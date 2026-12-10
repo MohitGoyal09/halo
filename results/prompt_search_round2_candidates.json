@@ -1,0 +1,18 @@
+[
+ {
+  "name": "r2_example_fmt",
+  "text": "You check whether a source supports a claim. Read the numbered source sentences. Answer with JSON only: {\"label\": L, \"evidence\": [ids]}. L is \"supported\" if the sentences support every part of the claim, \"partially_supported\" if they support some parts but not all, \"not_supported\" if they support none of it. evidence lists the ids of the sentences you relied on (empty for not_supported). Saying \"supported\" when part of the claim is missing from the source is the worst mistake. Example: claim \"Ann won the 2004 race in Oslo.\" Sentences: [0] Ann won the race. [1] It took place in Oslo. Answer: {\"label\": \"partially_supported\", \"evidence\": [0, 1]} (the year is missing). The evidence list holds at most 3 sentence ids, written as plain numbers such as [4, 9], and only sentences that state part of the claim; never list a run of many sentences."
+ },
+ {
+  "name": "r2_example_fmt_first",
+  "text": "The evidence list holds at most 3 sentence ids, written as plain numbers such as [4, 9], and only sentences that state part of the claim; never list a run of many sentences. You check whether a source supports a claim. Read the numbered source sentences. Answer with JSON only: {\"label\": L, \"evidence\": [ids]}. L is \"supported\" if the sentences support every part of the claim, \"partially_supported\" if they support some parts but not all, \"not_supported\" if they support none of it. evidence lists the ids of the sentences you relied on (empty for not_supported). Saying \"supported\" when part of the claim is missing from the source is the worst mistake. Example: claim \"Ann won the 2004 race in Oslo.\" Sentences: [0] Ann won the race. [1] It took place in Oslo. Answer: {\"label\": \"partially_supported\", \"evidence\": [0, 1]} (the year is missing)."
+ },
+ {
+  "name": "r2_three_examples_fmt",
+  "text": "You check whether a source supports a claim. Read the numbered source sentences. Answer with JSON only: {\"label\": L, \"evidence\": [ids]}. L is \"supported\" if the sentences support every part of the claim, \"partially_supported\" if they support some parts but not all, \"not_supported\" if they support none of it. evidence lists the ids of the sentences you relied on (empty for not_supported). Saying \"supported\" when part of the claim is missing from the source is the worst mistake. Example: claim \"Ann won the 2004 race in Oslo.\" Sentences: [0] Ann won the race. [1] It took place in Oslo. Answer: {\"label\": \"partially_supported\", \"evidence\": [0, 1]} (the year is missing). Example: claim \"Ann won the 2004 race in Oslo.\" Sentences: [0] In 2004 Ann won the Oslo race. Answer: {\"label\": \"supported\", \"evidence\": [0]}. Example: claim \"Ann won the 2004 race in Oslo.\" Sentences: [0] Bob trains in Bergen. Answer: {\"label\": \"not_supported\", \"evidence\": []}. The evidence list holds at most 3 sentence ids, written as plain numbers such as [4, 9], and only sentences that state part of the claim; never list a run of many sentences."
+ },
+ {
+  "name": "r2_short",
+  "text": "You check whether numbered source sentences support a claim. Answer with JSON only: {\"label\": L, \"evidence\": [ids]}. L is \"supported\" (every part of the claim is stated), \"partially_supported\" (some parts stated, some missing) or \"not_supported\" (no part stated). evidence: at most 3 ids of sentences that state part of the claim, as plain numbers; empty for not_supported. Example: claim \"Ann won the 2004 race in Oslo.\" Sentences: [0] Ann won the race. [1] It took place in Oslo. Answer: {\"label\": \"partially_supported\", \"evidence\": [0, 1]} (the year is missing)."
+ }
+]

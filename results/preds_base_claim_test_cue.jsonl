@@ -1,0 +1,10 @@
+{"id": "wice-claim-test-test00301-cue", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-test-test01005-cue", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-test-test03983-cue", "text": "{\"label\": \"partially_supported\", \"evidence\": [9, 10, 11, 20]}"}
+{"id": "wice-claim-test-test00521-cue", "text": "{\"label\": \"supported\", \"evidence\": [243]}"}
+{"id": "wice-claim-test-test03756-cue", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-test-test04259-cue", "text": "{\"label\": \"partially_supported\", \"evidence\": [133, 122, 53]}"}
+{"id": "wice-claim-test-test03001-cue", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-test-test00060-cue", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-test-test03850-cue", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-claim-test-test03636-cue", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
