@@ -1,0 +1,105 @@
+"""Checks for the evaluation tools: metrics, lazy policies, ablations, gates, reader pilot (plan v2, s4-s9)."""
+import json
+
+import pytest
+
+from partial_credit import ablations, gates, lazy_policies, reader_pilot
+from partial_credit.metrics import COST, error_cost, score, wilson
+from partial_credit.task import render_answer
+
+S, P, N = "supported", "partially_supported", "not_supported"
+
+
+def row(i, label, group=None, **kw):
+    r = {"id": f"r{i}", "claim": "Alice won the 1990 prize in Paris.",
+         "sentences": ["Alice won a prize.", "It was 1990.", "Bob lives in Rome."],
+         "label": label, "gold_sets": [[0, 1]] if label != N else [], "evidence_cut": False}
+    if group is not None:
+        r["group"] = group
+    r.update(kw)
+    return r
+
+
+GOLD = [row(0, S), row(1, S), row(2, P), row(3, P), row(4, N)]
+
+
+def test_headline_metrics_and_counts():
+    pred = {"r0": render_answer(S, [0, 1]), "r1": render_answer(P, [0]), "r2": render_answer(S, [0]),
+            "r3": render_answer(P, [0, 1]), "r4": render_answer(N, [])}
+    s = score(GOLD, pred, n_boot=20)
+    assert s["supported_recall"] == 0.5 and s["supported_count"] == [1, 2]
+    assert s["false_assurance_rate"] == pytest.approx(1 / 3) and s["fa_count"] == [1, 3]
+    assert s["fa_on_partially_supported"] == 0.5 and s["fa_on_not_supported"] == 0.0
+    assert s["mean_reward_by_gold"][N] == 1.5  # correct not_supported, empty evidence
+
+
+def test_never_supported_has_zero_fa_and_zero_recall():
+    s = score(GOLD, {g["id"]: render_answer(P, []) for g in GOLD}, n_boot=20)
+    assert s["false_assurance_rate"] == 0.0 and s["supported_recall"] == 0.0
+
+
+def test_missing_and_invalid_cost_like_false_supported():
+    s = score(GOLD, {}, n_boot=10)
+    assert s["parse_fail_rate"] == 1.0
+    assert s["cost_main"] == COST["main"]["false_supported"]
+    assert error_cost(P, N, COST["main"]) == 0.5 and error_cost(S, P, COST["main"]) == 1.0
+
+
+def test_wilson():
+    assert wilson(0, 26)[0] == 0.0 and wilson(0, 26)[1] == pytest.approx(0.129, abs=1e-3)
+    assert wilson(0, 0) is None
+
+
+def test_cluster_bootstrap_and_alt_labeller():
+    gold = [row(i, S if i % 2 else N, group=f"post{i // 2}", label_alt=P, ai_note=bool(i % 2)) for i in range(6)]
+    pred = {g["id"]: render_answer(g["label"], [0] if g["label"] != N else []) for g in gold}
+    s = score(gold, pred, n_boot=50)
+    assert s["cluster_bootstrap"] and s["accuracy"] == 1.0
+    assert s["alt_labeller"]["accuracy"] == 0.0
+    assert set(s["by_note_type"]) == {"ai", "human"}
+
+
+def test_overlap_ids():
+    assert lazy_policies.overlap_ids("Alice prize 1990", ["Bob", "Alice won a prize", "1990 here"], 1) == [1]
+    assert lazy_policies.overlap_ids("zzz", ["Bob", "Carol"], 2) == []
+
+
+def test_ablations():
+    rows = [row(i, [S, P, N][i % 3]) for i in range(9)]
+    sh = ablations.shuffled(rows)
+    assert all(s["sentences"] is not r["sentences"] or i != j for i, (s, r) in enumerate(zip(sh, rows))
+               for j in [i]) and len(sh) == 9
+    co = ablations.claim_only(rows)
+    assert all(r["sentences"] == [] and r["id"].endswith("-claimonly") for r in co)
+    cue = ablations.cued(rows)
+    assert all(r["label"] != S and ablations.CUE in r["sentences"] for r in cue)
+    for r in cue:  # gold ids move past the inserted sentence
+        assert all(r["sentences"][i] != ablations.CUE for g in r["gold_sets"] for i in g)
+
+
+def test_shuffled_is_a_derangement():
+    rows = [dict(row(i, S), sentences=[f"page {i}"]) for i in range(7)]
+    assert all(s["sentences"] != [f"page {i}"] for i, s in enumerate(ablations.shuffled(rows)))
+
+
+def test_gates_logic():
+    def m(sys_, set_, **kw):
+        base = {"macro_f1": 0.6, "supported_recall": 0.7, "false_assurance_rate": 0.1, "mean_reward": 0.5,
+                "macro_f1_ci95": [0.55, 0.65], "supported_recall_ci95": [0.6, 0.8],
+                "false_assurance_rate_ci95": [0.05, 0.15]}
+        base.update(kw)
+        return (sys_, set_), base
+    rows = dict([m("me", "claim_test"), m(gates.LAZY, "claim_test", macro_f1=0.25, supported_recall=0.0),
+                 m("base", "claim_test", false_assurance_rate=0.3, supported_recall=0.75),
+                 m("me", "claim_test_claimonly", macro_f1=0.3), m("me", "claim_test_shuffled", macro_f1=0.2),
+                 m("me", "claim_dev", false_assurance_rate=0.1), m("sft", "claim_dev", false_assurance_rate=0.2)])
+    res = {name: ok for name, ok, _ in gates.gates(rows, "me", "base", "sft")}
+    assert all(res.values()), res
+
+
+def test_reader_evidence_fallback_and_parse():
+    r = row(0, P)
+    assert reader_pilot.evidence_for(r, render_answer(P, [1]))[0] == ["It was 1990."]
+    assert reader_pilot.evidence_for(r, "garbage")[1] == "overlap_fallback"
+    assert reader_pilot.accepted(" yes.") is True and reader_pilot.accepted("No") is False
+    assert reader_pilot.accepted("maybe") is None

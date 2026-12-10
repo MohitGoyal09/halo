@@ -18,10 +18,12 @@ Untested scaffold: check each step against Halo docs on first run.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
-import modal
+os.environ.setdefault("MODAL_IMAGE_BUILDER_VERSION", "2025.06")  # keeps Modal's runtime off the image's packages
+import modal  # noqa: E402
 
 BASE = "Qwen/Qwen3-4B-Instruct-2507"
 GPU = "H100"

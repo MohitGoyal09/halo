@@ -57,6 +57,12 @@ def main() -> None:
     proc = a.fa / "data" / "processed"
     claims = {r["noteId"]: r["claim"] for r in csv.DictReader((proc / "claims.csv").open())}
     gold = list(csv.DictReader((proc / "gold" / "gold_support.csv").open()))
+    post = {r["noteId"]: r["tweetId"] for r in csv.DictReader((proc / "sample_notes.csv").open())}
+    # Both labellers' raw labels: the OOD numbers are also reported under the other labeller's version (plan v2, s5)
+    raw: dict[str, set[str]] = {}
+    for who in ("ananya", "mohit"):
+        for r in csv.DictReader((proc / "gold" / f"gold_labels_{who}.csv").open()):
+            raw.setdefault(r["item"], set()).add(r["label"])
 
     cache_path = a.out / "fa_pages.jsonl"
     cache: dict[tuple[str, str], str] = {}
@@ -82,9 +88,12 @@ def main() -> None:
             sents = cap_sentences(full)
             claim = claims[g["noteId"]]
             truncated = len(sents) < len(full)
+            other = sorted(raw.get(g["item"], set()) - {g["gold"]})
             rows.append({"id": f"fa-{g['item']}", "claim": claim, "sentences": sents,
                          "label": LABEL_MAP[g["gold"]], "gold_sets": [], "truncated": truncated,
-                         "splitter": SPLITTER_VERSION})
+                         "splitter": SPLITTER_VERSION, "note_id": g["noteId"], "group": post[g["noteId"]],
+                         "ai_note": g["ai"] == "True",
+                         "label_alt": LABEL_MAP[other[0]] if other else LABEL_MAP[g["gold"]]})
     with (a.out / "eval_fa_gold.jsonl").open("w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")

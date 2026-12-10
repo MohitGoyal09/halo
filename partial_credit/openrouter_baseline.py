@@ -2,11 +2,14 @@
 
 Usage: OPENROUTER_API_KEY=... python -m partial_credit.openrouter_baseline \
           --model <openrouter model id> --eval data/eval_claim_test.jsonl --out results/preds_<name>_claim_test.jsonl
-Resumable: skips ids already in --out.
+Resumable: skips ids already in --out. A failed call is NOT written (rerun to retry it), so an API error is never
+scored as a wrong answer; metrics.py reports missing_preds. Each row records the model, the provider that served it
+and the UTC date (plan v2, s11: cached outputs with model id and date).
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import os
 import time
@@ -19,19 +22,22 @@ from partial_credit.task import prompt_messages
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
-def call(model: str, messages: list[dict], retries: int = 4) -> str:
-    body = json.dumps({"model": model, "messages": messages, "temperature": 0, "max_tokens": 300}).encode()
+def call(model: str, messages: list[dict], retries: int = 4, max_tokens: int = 300) -> dict | None:
+    """{"text", "provider", "model"} of one completion, or None when every retry failed."""
+    body = json.dumps({"model": model, "messages": messages, "temperature": 0, "seed": 0,
+                       "max_tokens": max_tokens}).encode()
     req = urllib.request.Request(URL, data=body, headers={
         "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json"})
     for i in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)["choices"][0]["message"]["content"] or ""
+                d = json.load(r)
+            return {"text": d["choices"][0]["message"]["content"] or "", "provider": d.get("provider"),
+                    "model": d.get("model")}
         except Exception as exc:  # noqa: BLE001
-            if i == retries - 1:
-                return f"ERROR: {exc}"
+            print(f"call failed ({i + 1}/{retries}): {str(exc)[:120]}", flush=True)
             time.sleep(2 ** i)
-    return ""
+    return None
 
 
 def main() -> None:
@@ -40,16 +46,25 @@ def main() -> None:
     ap.add_argument("--eval", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--max-tokens", type=int, default=300)
     a = ap.parse_args()
     out = Path(a.out)
     done = {json.loads(l)["id"] for l in out.open()} if out.exists() else set()
     todo = [e for e in map(json.loads, open(a.eval)) if e["id"] not in done]
     with out.open("a") as f, ThreadPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(call, a.model, prompt_messages(e["claim"], e["sentences"])): e for e in todo}
+        futs = {ex.submit(call, a.model, prompt_messages(e["claim"], e["sentences"]), 4, a.max_tokens): e
+                for e in todo}
+        failed = 0
         for fut, e in futs.items():
-            f.write(json.dumps({"id": e["id"], "text": fut.result()}) + "\n")
+            res = fut.result()
+            if res is None:
+                failed += 1
+                continue
+            f.write(json.dumps({"id": e["id"], "text": res["text"], "requested_model": a.model,
+                                "served_model": res["model"], "provider": res["provider"],
+                                "date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}) + "\n")
             f.flush()
-    print(f"wrote {len(todo)} preds to {out}")
+    print(f"wrote {len(todo) - failed} preds to {out}; {failed} failed (rerun to retry)")
 
 
 if __name__ == "__main__":
