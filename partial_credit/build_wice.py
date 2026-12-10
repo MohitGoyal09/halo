@@ -67,15 +67,13 @@ def chat_tokens(tok: Tokenizer, messages: list[dict], add_generation_prompt: boo
 
 
 def sft_evidence(e: dict) -> list[int] | None:
-    """The first gold set the model can see in full and the parser accepts; None when there is none."""
+    """The smallest gold set the model can see in full and the parser accepts (the prompt asks for at most 3
+    ids; 97% of targets fit); None when there is none."""
     if e["label"] == "not_supported":
         return []
     n = len(e["sentences"])
-    for g in e["gold_sets"]:
-        ids = set(g)
-        if ids and len(ids) <= MAX_EVIDENCE_IDS and max(ids) < n:
-            return sorted(ids)
-    return None
+    ok = [sorted(set(g)) for g in e["gold_sets"] if g and len(set(g)) <= MAX_EVIDENCE_IDS and max(g) < n]
+    return min(ok, key=len) if ok else None
 
 
 def to_sft(e: dict, evidence: list[int]) -> dict:

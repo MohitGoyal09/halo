@@ -169,9 +169,10 @@ def test_evidence_cut_flags_gold_past_the_cap():
     assert not is_evidence_cut([], n_kept=0)
 
 
-def test_sft_evidence_picks_first_visible_set_within_the_id_limit():
+def test_sft_evidence_picks_smallest_visible_set_within_the_id_limit():
     e = {"label": P, "sentences": ["s"] * 12, "gold_sets": [list(range(9)), [11, 3], [2]]}
-    assert build_wice.sft_evidence(e) == [3, 11]
+    assert build_wice.sft_evidence(e) == [2]
+    assert build_wice.sft_evidence({**e, "gold_sets": [list(range(9)), [11, 3]]}) == [3, 11]
     assert build_wice.sft_evidence({**e, "sentences": ["s"] * 5}) == [2]
     assert build_wice.sft_evidence({**e, "gold_sets": [[20]]}) is None
     assert build_wice.sft_evidence({**e, "label": N}) == []

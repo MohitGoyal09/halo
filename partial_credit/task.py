@@ -6,15 +6,8 @@ import re
 
 LABELS = ("supported", "partially_supported", "not_supported")
 
-SYSTEM = (
-    "You check whether a source supports a claim. Read the numbered source sentences. "
-    "Answer with JSON only: {\"label\": L, \"evidence\": [ids]}. "
-    "L is \"supported\" if the sentences support every part of the claim, "
-    "\"partially_supported\" if they support some parts but not all, "
-    "\"not_supported\" if they support none of it. "
-    "evidence lists the ids of the sentences you relied on (empty for not_supported). "
-    "Saying \"supported\" when part of the claim is missing from the source is the worst mistake."
-)
+# Chosen by prompt search on claim dev only (autoresearch, 2 rounds, 8 prompts; .autoresearch/pc).
+SYSTEM = "You check whether a source supports a claim. Read the numbered source sentences. Answer with JSON only: {\"label\": L, \"evidence\": [ids]}. L is \"supported\" if the sentences support every part of the claim, \"partially_supported\" if they support some parts but not all, \"not_supported\" if they support none of it. evidence lists the ids of the sentences you relied on (empty for not_supported). Saying \"supported\" when part of the claim is missing from the source is the worst mistake. Example: claim \"Ann won the 2004 race in Oslo.\" Sentences: [0] Ann won the race. [1] It took place in Oslo. Answer: {\"label\": \"partially_supported\", \"evidence\": [0, 1]} (the year is missing). The evidence list holds at most 3 sentence ids, written as plain numbers such as [4, 9], and only sentences that state part of the claim; never list a run of many sentences."
 
 MAX_PAGE_CHARS = 20_000  # page text; with ids and prompt about 6k tokens, under max_length 8192
 MAX_EVIDENCE_IDS = 8
