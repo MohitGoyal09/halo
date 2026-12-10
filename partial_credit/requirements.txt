@@ -1,0 +1,6 @@
+# Host-side tools for Partial Credit (data build, tests, Modal launcher). Training runs in the Halo image.
+modal
+pytest
+pyyaml
+tokenizers
+huggingface_hub

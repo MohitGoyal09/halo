@@ -1,0 +1,39 @@
+# Partial Credit offline GRPO on top of the merged SFT model. Rows: {prompt, completions, rewards}.
+# See agent-docs/training-methods/grpo/offline.md. modal_app.py rewrites model/dataset/output_dir paths.
+model_name_or_path: /mnt/halo/merged/sft-partial-credit
+
+dataset:
+- data/grpo_offline.jsonl
+test_size: 0.05
+
+advantage_method: quantile_norm
+loss_type: dapo
+kl_beta: 0.0
+initial_min_log_prob: -0.5
+max_prompt_length: 7168
+max_completion_length: 256
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 0
+
+output_dir: checkpoints/grpo-partial-credit
+save_strategy: steps
+save_steps: 100
+save_only_model: true
+logging_steps: 1
+report_to: none

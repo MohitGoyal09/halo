@@ -1,0 +1,40 @@
+# Partial Credit SFT: Qwen3-4B-Instruct-2507 LoRA on WiCE (claim + subclaim train).
+# Derived from examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml. modal_app.py rewrites dataset/output_dir paths.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+dataset:
+- data/sft_train.jsonl
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+# No split carved from train (plan v2, section 5): checkpoints are chosen on the official claim dev.
+
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 20
+seed: 0
+
+max_length: 8192
+packing: true
+
+output_dir: checkpoints/sft-partial-credit
+eval_strategy: "no"
+save_strategy: steps
+save_steps: 100
+save_total_limit: 3
+save_only_model: true
+
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 4
