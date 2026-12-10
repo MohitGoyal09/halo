@@ -89,7 +89,8 @@ def smoke_remote() -> int:
 
 
 @app.function(image=halo_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=8 * 3600)
-def train_remote(kind: str, run: str, dataset: str, base_model: str | None = None, smoke: bool = False) -> int:
+def train_remote(kind: str, run: str, dataset: str, base_model: str | None = None, smoke: bool = False,
+                 epochs: float | None = None) -> int:
     import yaml
     _dirs()
     cfg = yaml.safe_load(open(f"/root/pc/configs/{kind}.yaml"))
@@ -99,6 +100,8 @@ def train_remote(kind: str, run: str, dataset: str, base_model: str | None = Non
         cfg["model_name_or_path"] = base_model
     if smoke:
         cfg.update({"max_steps": 20, "eval_strategy": "no", "save_steps": 20})
+    if epochs:
+        cfg["num_train_epochs"] = epochs
     path = f"/mnt/halo/configs/{run}.yaml"
     yaml.safe_dump(cfg, open(path, "w"), sort_keys=False)
     script = {"sft": "scripts/training/sft.py", "grpo_offline": "scripts/training/grpo/offline.py"}[kind]
@@ -182,8 +185,8 @@ def smoke() -> None:
 
 
 @app.local_entrypoint()
-def sft(run: str = "sft-v1", smoke: bool = False) -> None:
-    rc = train_remote.remote("sft", run, "sft_train.jsonl", smoke=smoke)
+def sft(run: str = "sft-v1", smoke: bool = False, epochs: float = 0.0) -> None:
+    rc = train_remote.remote("sft", run, "sft_train.jsonl", smoke=smoke, epochs=epochs or None)
     print("sft rc", rc)
 
 
@@ -239,6 +242,46 @@ def evaluate(system: str, base: str = BASE, adapter_run: str = "", sets: str = "
         with open("results/metrics.jsonl", "a") as f:
             f.write(json.dumps(res) + "\n")
         print(s, {k: res[k] for k in ("n", "accuracy", "false_assurance_rate", "macro_f1", "parse_fail_rate")})
+
+
+@app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=3 * 3600)
+def select_remote(adapters: list[str], base: str = BASE) -> dict[str, list[dict]]:
+    """Greedy claim-dev answers for several LoRA checkpoints, loading the base model once. Dev only."""
+    from vllm import LLM, SamplingParams
+    from vllm.lora.request import LoRARequest
+    from partial_credit.task import prompt_messages
+
+    rows = [json.loads(l) for l in open("/root/pc/data/eval_claim_dev.jsonl")]
+    llm = LLM(model=base, enable_lora=True, max_lora_rank=64, max_loras=1, max_model_len=12288, seed=0,
+              gpu_memory_utilization=0.9)
+    sp = SamplingParams(temperature=0.0, max_tokens=256, seed=0)
+    msgs = [prompt_messages(r["claim"], r["sentences"]) for r in rows]
+    out = {}
+    for i, ad in enumerate(adapters, start=1):
+        res = llm.chat(msgs, sp, lora_request=LoRARequest(ad, i, _adapter_dir(ad)))
+        out[ad] = [{"id": r["id"], "text": o.outputs[0].text} for r, o in zip(rows, res)]
+    return out
+
+
+@app.local_entrypoint()
+def select(run: str = "sft-v1", steps: str = "20,40,60,80,87", base: str = BASE) -> None:
+    """Score each checkpoint of `run` on claim dev; append one metrics row each (system <run>-ck<step>)."""
+    import datetime as dt
+    from partial_credit.metrics import score
+    ads = [f"{run}/checkpoint-{s}" for s in steps.split(",")]
+    preds = select_remote.remote(ads, base)
+    gold = [json.loads(l) for l in open("data/eval_claim_dev.jsonl")]
+    when = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    with open("results/metrics.jsonl", "a") as f:
+        for ad, rows in preds.items():
+            name = f"{run}-ck{ad.rsplit('-', 1)[1]}"
+            Path(f"results/preds_{name}_claim_dev.jsonl").write_text(
+                "".join(json.dumps({"id": r["id"], "text": r["text"]}) + "\n" for r in rows))
+            res = {"system": name, "set": "claim_dev", "base": base, "adapter_run": ad, "decoding": "greedy",
+                   "date": when, **score(gold, {r["id"]: r["text"] for r in rows})}
+            f.write(json.dumps(res) + "\n")
+            print(f"{name:16} macroF1 {res['macro_f1']:.3f}  acc {res['accuracy']:.3f}  FA {res['false_assurance_rate']:.3f}"
+                  f"  Srec {res['supported_recall']:.3f}  reward {res['mean_reward']:+.3f}  parsefail {res['parse_fail_rate']:.3f}")
 
 
 @app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=2 * 3600)
