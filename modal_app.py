@@ -285,6 +285,50 @@ def select(run: str = "sft-v1", steps: str = "20,40,60,80,87", base: str = BASE)
 
 
 @app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=2 * 3600)
+def label_probs_remote(eval_file: str, base: str = BASE) -> list[dict]:
+    """P(label) per row: the model's probability of each forced answer prefix {"label": "<L>". One prefill per
+    label, no sampling. Feeds the decision-threshold curve (FA vs supported recall)."""
+    import math
+    from vllm import LLM, SamplingParams
+    from partial_credit.task import LABELS, prompt_messages
+
+    rows = [json.loads(l) for l in open(f"/root/pc/data/{eval_file}")]
+    llm = LLM(model=base, max_model_len=12288, seed=0, gpu_memory_utilization=0.9)
+    tok = llm.get_tokenizer()
+    sp = SamplingParams(max_tokens=1, prompt_logprobs=0)
+    prompts, spans = [], []
+    for r in rows:
+        head = tok.apply_chat_template(prompt_messages(r["claim"], r["sentences"]), tokenize=False,
+                                       add_generation_prompt=True)
+        n_head = len(tok(head, add_special_tokens=False).input_ids)
+        for lab in LABELS:
+            prompts.append(head + '{"label": "' + lab + '"')
+            spans.append(n_head)
+    outs = llm.generate(prompts, sp)
+    res = []
+    for k, r in enumerate(rows):
+        lps = []
+        for j in range(len(LABELS)):
+            o = outs[3 * k + j]
+            plp = o.prompt_logprobs
+            ids = o.prompt_token_ids
+            lps.append(sum(plp[t][ids[t]].logprob for t in range(spans[3 * k + j], len(ids))))
+        m = max(lps)
+        z = sum(math.exp(x - m) for x in lps)
+        res.append({"id": r["id"], "probs": {lab: math.exp(x - m) / z for lab, x in zip(LABELS, lps)}})
+    return res
+
+
+@app.local_entrypoint()
+def label_probs(base: str, name: str, sets: str = "claim_dev") -> None:
+    """Writes results/probs_<name>_<set>.jsonl. Held-out sets only for a model already scored with --final."""
+    for s in sets.split(","):
+        rows = label_probs_remote.remote(f"eval_{s}.jsonl", base)
+        Path(f"results/probs_{name}_{s}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        print("wrote", s, len(rows))
+
+
+@app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=2 * 3600)
 def prompt_search_remote(prompts: list[str], limit: int | None = None) -> list[list[dict]]:
     """Base model on claim dev under each candidate system prompt; loads the model once. Dev only."""
     from vllm import LLM, SamplingParams

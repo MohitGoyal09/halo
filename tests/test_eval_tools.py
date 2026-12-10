@@ -120,3 +120,13 @@ def test_reader_evidence_fallback_and_parse():
     assert reader_pilot.evidence_for(r, "garbage")[1] == "overlap_fallback"
     assert reader_pilot.accepted(" yes.") is True and reader_pilot.accepted("No") is False
     assert reader_pilot.accepted("maybe") is None
+
+
+def test_threshold_rule_and_curve():
+    from partial_credit.threshold import curve, decide
+    p = {"supported": 0.5, "partially_supported": 0.3, "not_supported": 0.2}
+    assert decide(p, 0.4) == S and decide(p, 0.6) == P
+    gold = [{"id": "a", "label": S}, {"id": "b", "label": P}]
+    probs = {"a": {S: 0.9, P: 0.05, N: 0.05}, "b": {S: 0.6, P: 0.3, N: 0.1}}
+    lo, hi = curve(gold, probs, [0.5, 0.7])
+    assert lo["false_assurance_rate"] == 1.0 and hi["false_assurance_rate"] == 0.0 and hi["supported_recall"] == 1.0
