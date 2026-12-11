@@ -82,3 +82,11 @@ assurance is at most 0.120 (the base model's dev FA, so "safer than base" become
 the k with the lowest dev FA. Then ONE test computation of E7-S(k*) from the members' saved test predictions of the
 E7 run. E7-S replaces E7 only if its dev macro-F1 is at least E7's dev macro-F1 minus 0.020 (0.718); otherwise E7
 stays and E7-S is reported as an exploratory operating point.
+
+### E7-S result (2026-12-11)
+
+Dev: k=4 (E7) 0.738 / FA 0.150; k=5 0.740 / FA 0.115; k=6 0.725 / FA 0.090; k=7 0.687 / FA 0.064. Rule picks k*=5
+(highest dev macro-F1 with dev FA <= 0.120); dev macro-F1 0.740 >= 0.718, so E7-S replaces E7.
+Single test computation from the E7 run's saved member predictions: macro-F1 0.748 [0.688, 0.800], accuracy 0.782,
+FA 0.134 (33/247) [0.093, 0.177], supported recall 0.775. Against E7 on test: FA 45 -> 33 false "supported", macro-F1
+-0.008. Against the base model: FA 0.134 vs 0.146 (36/247), macro-F1 +0.30.
