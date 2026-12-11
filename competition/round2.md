@@ -61,3 +61,15 @@ drops an empty think block (the 4B never emits one) and C1 was rescored from its
 Same decision rule (dev macro-F1 >= 0.715, FA <= 0.201). Built by `partial_credit/build_structured.py`; prompt
 `task.SYSTEM_STRUCTURED` (not searched; written once). Decoding up to 768 new tokens. The final label and evidence are
 scored exactly as before; the checks are only validated for format.
+
+### C6 result (2026-12-11)
+
+| Checkpoint | dev macro-F1 | acc | FA | recall |
+|---|---|---|---|---|
+| ck140 (best) | 0.735 [0.684, 0.783] | 0.736 | 0.218 [0.168, 0.275] | 0.86 |
+| ck176 (end) | 0.715 | 0.716 | 0.282 | 0.92 |
+
+Verdict: fails rule 2 on false assurance (0.218 > 0.201), although it clears the macro-F1 bar (0.735 >= 0.715). It is
+the first round-2 change that raises macro-F1 (+0.031 over the same recipe without checks). Error shift on dev:
+supported -> partial falls 26 -> 14, partial -> supported rises 37 -> 49: checking facts one by one makes the model
+call more facts "supported". The shipped model stays.
