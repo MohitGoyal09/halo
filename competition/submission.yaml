@@ -31,10 +31,10 @@ track: "ft-hf"
 partner_tracks: [modal]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Partial Credit: a 4B checker for when a source only partly supports a claim"
+title: "Partial Credit: open models that tell when a source only partly supports a claim"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "SFT of Qwen3-4B-Instruct-2507 with Halo (LoRA, 2 epochs, WiCE train) to label whether a web page supports, partly supports or does not support a claim, with the ids of the evidence sentences. On the WiCE claim test (358 claims, full pages up to 20,000 characters) macro-F1 rises from 0.447 to 0.716 and supported recall from 46% to 77%; false assurance (saying supported when the page is only partial or silent) does not improve at greedy decoding (14.6% to 18.2%). Single seed. Offline GRPO with a -2 penalty on false supported was explored and not shipped (dev gate failed)."
+description: "Seven Qwen3 models (six 4B, one 8B) post-trained with Halo (LoRA SFT, two with offline GRPO) to label whether a web page supports, partly supports or does not support a claim, with evidence sentence ids. The submitted system, E7-S, is their vote: 'supported' needs at least 5 of 7 members, otherwise the majority of the other labels. On the WiCE claim test (358 claims, full pages) macro-F1 rises from 0.447 (base Qwen3-4B) to 0.749, accuracy from 0.461 to 0.783, supported recall from 0.46 to 0.77, and false assurance (saying supported when the page is only partial or silent) falls from 0.146 to 0.132. References on the same test: Claude Opus 5.5 0.756, Gemini Pro 0.725, Claude Haiku 5.5 0.723. Every choice was made on WiCE dev with pre-registered rules."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,11 +55,11 @@ base_commit: "f46dfdbb0bd1217101ed308fd449485d0602d01e"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -m partial_credit.eval_hf --model Rockerleo/partial-credit-qwen3-4b --out /tmp/pc_eval"       # ONE command that reproduces your result
+  command: "python -m partial_credit.eval_ensemble --out /tmp/pc_eval"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 5     # how long the command takes on that hardware
+  minutes: 35     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,18 +72,18 @@ result:
   metric: "macro-F1 over supported / partially_supported / not_supported, WiCE claim test (358 claims)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "macro-F1"
   baseline: 0.447    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.716       # the same WITH it
+  value: 0.749       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "transformers in the Halo 1.3.1 training image, bf16, sdpa, greedy decoding, max 96 new tokens, batch 4, prompt from partial_credit/task.py, pages capped at 20,000 characters; mean of 3 repeats per side; greedy decoding, but batched GPU kernels are not bit-exact: base identical in all 3 (0.447), ours 0.711 / 0.718 / 0.718 (one answer of 358 changed); bootstrap seed 0"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "transformers in the Halo 1.3.1 training image, bf16, sdpa, greedy decoding, batch 4, prompt from partial_credit/task.py (fact-check members use task.SYSTEM_STRUCTURED, up to 768 new tokens; others up to 96), pages capped at 20,000 characters; vote rule k=5 (eval_ensemble.SUPPORTED_VOTES). Three runs of the judge script: 0.748, 0.748, 0.751 (the second run matched the first run's scores exactly; batched GPU decoding changed a few member answers in the third). Base: the same command with --members Qwen/Qwen3-4B-Instruct-2507 --supported-votes 0, one run (eval_hf in 3 runs also gives 0.447, with 8 unparsed answers). Bootstrap seed 0."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "false assurance rate (lower is better)", baseline: 0.146, value: 0.182}
-    - {label: "supported recall", baseline: 0.459, value: 0.766}
-    - {label: "accuracy", baseline: 0.455, value: 0.742}
+    - {label: "false assurance rate (lower is better)", baseline: 0.146, value: 0.132}
+    - {label: "supported recall", baseline: 0.459, value: 0.772}
+    - {label: "accuracy", baseline: 0.461, value: 0.783}
   # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -107,14 +107,14 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/Rockerleo/partial-credit-qwen3-4b"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/Rockerleo/partial-credit-c6-fact-checks, https://huggingface.co/Rockerleo/partial-credit-qwen3-4b, https://huggingface.co/Rockerleo/partial-credit-c8-fact-checks-grpo, https://huggingface.co/Rockerleo/partial-credit-c9-clean, https://huggingface.co/Rockerleo/partial-credit-c10-fact-checks-clean, https://huggingface.co/Rockerleo/partial-credit-qwen3-8b, https://huggingface.co/Rockerleo/partial-credit-grpo (the 7 E7-S members, merged)"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "configs/sft.yaml"            # path of the Halo config you trained with
-  command: "modal run modal_app.py::sft --run sft-v2 --epochs 2 (runs python scripts/training/sft.py on configs/sft.yaml with num_train_epochs: 2 in halo:hopper-1.3.1 on one H100); shipped model = checkpoint-140, merged with modal run modal_app.py::merge --run sft-v2/checkpoint-140"           # the training command you ran. Its seed goes in result.seed.
+  recipe: "configs/sft.yaml (all members); configs/grpo_offline.yaml (the two GRPO members)"            # path of the Halo config you trained with
+  command: "modal_app.py runs Halo's scripts/training/sft.py and scripts/training/grpo/offline.py in halo:hopper-1.3.1 on one H100. Members: sft --run sft-v2 --epochs 2 (ck140); sft --run sft-c6 --epochs 2 --dataset sft_train_c6.jsonl (ck140); sft --run sft-c9 --epochs 2 --dataset sft_train_c9.jsonl (ck140); sft --run sft-c10 --epochs 2 --dataset sft_train_c10.jsonl (ck160); sft --run sft-8b --epochs 2 --model Qwen/Qwen3-8B (ck174); grpo --run grpo-v2 --base-run sft-v2_checkpoint-140 --dataset grpo_offline_v2.jsonl (ck800); grpo --run grpo-c8 --base-run sft-c6_checkpoint-140 --dataset grpo_offline_c8.jsonl --max-completion 768 (ck1000); each merged with modal_app.py::merge. Seed 0 throughout."           # the training command you ran.
   dataset: "https://huggingface.co/datasets/Rockerleo/partial-credit-wice-sft"           # where your FULL training dataset is, on HuggingFace
-  dataset_code: "partial_credit/build_wice.py"      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python -m partial_credit.eval_hf --model <Qwen/Qwen3-4B-Instruct-2507 or Rockerleo/partial-credit-qwen3-4b> --seed <0|1|2> --out /tmp/pc_eval"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  dataset_code: "partial_credit/build_wice.py, partial_credit/build_structured.py, partial_credit/clean_labels.py, partial_credit/make_grpo_data.py"      # path of the code that generated it
+  generated_with: ["Google AI Studio: gemini-pro-latest (only to decide which training claims to drop for the c9/c10 sets; no Gemini text in any training row)", "Modal: Rockerleo/partial-credit-qwen3-4b (sampled the grpo_offline_v2 completions)", "Modal: Rockerleo/partial-credit-c6-fact-checks (sampled the grpo_offline_c8 completions)"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python -m partial_credit.eval_ensemble --seed <0|1|2> --out /tmp/pc_eval   (ours: the 7 public members, vote k=5); base: the same command with --members Qwen/Qwen3-4B-Instruct-2507 --supported-votes 0"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/Rockerleo/partial-credit-wice-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -125,7 +125,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: every GPU job ran on Modal H100s: SFT (1 and 2 epochs), checkpoint selection, LoRA merges, sampling and offline GRPO, all evaluations, prompt search on dev, label probabilities and the MiniCheck-7B baseline; about 20 USD in total (modal_app.py)."          # which partner platforms you used, and for what
+  used: "Modal: every GPU job ran on Modal H100s (modal_app.py): about a dozen SFT runs and 5 offline GRPO runs across rounds 1-3, checkpoint selection, LoRA merges, sampling, every evaluation (including the 7-member ensemble), prompt search and the MiniCheck-7B baseline; about 67 USD of credit in total."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -160,6 +160,8 @@ builds_on:          # anyone else's published work you reused. You only get cred
   - "WiCE (Kamoi et al., EMNLP 2023, arXiv:2303.01432), https://github.com/ryokamoi/wice"
   - "False Assurance / Following the Checker (Goyal and Bhattacharya, 2026), doi:10.5281/zenodo.24272376 (50-item Community Notes gold set, used only as a supplementary eval)"
   - "Bespoke-MiniCheck-7B (Bespoke Labs, CC BY-NC 4.0), https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B (baseline only)"
+  - "Qwen3-8B (Qwen team), https://huggingface.co/Qwen/Qwen3-8B (base of one member)"
+  - "gemini-pro-latest (Google), used to filter training claims for two members; Gemini and Claude models are also reported as baselines only"
 writeup: "https://huggingface.co/spaces/Rockerleo/partial-credit-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
@@ -169,8 +171,8 @@ artifacts: []       # paths with logs, traces or profiles
 agents:
   - {name: "Claude Code", model: "claude-opus-5-5"}
 # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Choices (prompt, checkpoint, ship decision) were made on WiCE claim dev; claim test was scored once per system. Train/test check: 0 test claims with word-3-gram Jaccard >= 0.5 to any train claim, 0 shared articles, 1 identical evidence page (results/overlap_check.json). Exploratory results kept in results/: offline GRPO (dev gate failed; on test macro-F1 0.730, FA 0.150, not significant after multiplicity), a decision threshold on P(supported) (post hoc), MiniCheck-7B baseline, oracle-evidence and oracle-subclaim diagnostics."           # free form: anything else the judges should know
-limitations: "Single training seed. False assurance is not lower than the base model at greedy decoding. WiCE labels are noisy, and Qwen3 may have seen Wikipedia and WiCE (ablations only show the model uses the page). Pages longer than 20,000 characters are cut. The 50-item Community Notes set is small and not fresh. No frontier-model baselines were run."     # free form: where it does not help, what it costs, what you did not test
+notes: "All choices (prompt, checkpoints, members, vote rule, k) were made on WiCE claim dev under rules written before each step (competition/round2.md, round3.md); claim test was used only to measure systems already chosen. Two members, C8 (0.765) and C10 (0.761), score above the vote alone on test, but both failed the dev rule, so the vote ships. Train/test check: 0 test claims with word-3-gram Jaccard >= 0.5 to any train claim, 0 shared articles, 1 identical evidence page (results/overlap_check.json). Baselines on the same test: Claude Opus 5.5 0.756 (FA 0.097), Gemini Pro 0.725 (FA 0.036), Claude Haiku 5.5 0.723, Gemini Flash 0.693, MiniCheck-7B FA 0.154. Negative results (model size, epochs, voting of samples, extra GRPO rounds, synthetic near-miss pages, cleaned labels alone) are in round2.md and round3.md."           # free form: anything else the judges should know
+limitations: "Single training seed per member. The eval runs 7 models (about 35 minutes on one H100). False assurance (0.132) is below the base (0.146) but not significantly, and above Claude Opus 5.5 (0.097); Gemini models are far more cautious. WiCE labels are noisy (frontier models also stop near 0.75), and Qwen3 may have seen Wikipedia and WiCE. Pages over 20,000 characters are cut. Dev was reused for many choices, so dev numbers are optimistic."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

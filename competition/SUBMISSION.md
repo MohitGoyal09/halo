@@ -6,7 +6,7 @@ update this file in the same commit as the manifest, and state no number here th
 ## Track
 
 - Track: ft-hf
-- Model: Qwen/Qwen3-4B-Instruct-2507
+- Model: Qwen/Qwen3-4B-Instruct-2507 (six of seven members; one member is Qwen/Qwen3-8B)
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
 - Best-use tracks: modal
@@ -15,50 +15,51 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-We post-trained Qwen3-4B-Instruct-2507 with Halo's SFT (LoRA r=64, 2 epochs, `configs/sft.yaml`) to say whether a
-web page supports, partly supports or does not support a claim, and to cite the evidence sentences
-(`partial_credit/`). A cited source that supports only part of a claim is easy to mistake for full support; the
-3-way label makes that case explicit. Training data is WiCE train (claim and subclaim levels, 4,634 rows); the
-prompt was chosen on WiCE dev, and every checkpoint choice was made on dev. Offline GRPO with a -2 penalty on a
-false "supported" was explored and not shipped, because it failed its pre-set gate on dev.
+We post-trained Qwen3 models with Halo to say whether a web page supports, partly supports or does not support a
+claim, and to cite the evidence sentences (`partial_credit/`). Seven members differ in what they learn from: plain
+answers, fact-by-fact checks built from WiCE subclaims, training claims filtered with a stricter labeler, offline
+GRPO with a cost on false "supported", and a larger base. The submitted system, E7-S, is their vote: "supported"
+needs at least 5 of 7 members, otherwise the majority of the other labels. All choices were made on WiCE dev with
+rules written before each step (`competition/round2.md`, `competition/round3.md`).
 
 ## Result
 
-macro-F1 on the WiCE claim test (358 claims): 0.447 (base) -> 0.716 (ours, mean of 3 repeats: 0.711, 0.718, 0.718). One H100, transformers in the Halo
-1.3.1 training image, bf16, greedy decoding, max 96 new tokens, batch 4, pages cut at 20,000 characters, seed 0,
-3 repeats (batched GPU decoding is not bit-exact: one of 358 answers changed between our repeats; the base was
-identical). Single training seed.
+macro-F1 on the WiCE claim test (358 claims): 0.447 (base Qwen3-4B) -> 0.749 (E7-S, mean of 3 runs: 0.748, 0.748,
+0.751). One H100, transformers in the Halo 1.3.1 training image, bf16, greedy decoding, batch 4, pages cut at
+20,000 characters, seed 0, 3 repeats. Single training seed per member.
 
-- false assurance rate (saying "supported" when the page is partial or silent), lower is better: 0.146 -> 0.182
-  (worse)
-- supported recall: 0.459 -> 0.766
-- accuracy: 0.455 -> 0.742
+- false assurance rate (lower is better): 0.146 -> 0.132
+- supported recall: 0.459 -> 0.772
+- accuracy: 0.461 -> 0.783
+
+References on the same test and prompt: Claude Opus 5.5 0.756, Gemini Pro 0.725, Claude Haiku 5.5 0.723, Gemini
+Flash 0.693. We are level with Opus on macro-F1, not ahead; Opus has lower false assurance (0.097).
 
 ## How to reproduce
 
 ```bash
-python -m partial_credit.eval_hf --model Rockerleo/partial-credit-qwen3-4b --out /tmp/pc_eval
-python -m partial_credit.eval_hf --model Qwen/Qwen3-4B-Instruct-2507 --out /tmp/pc_eval   # base
+python -m partial_credit.eval_ensemble --out /tmp/pc_eval        # ours: the 7 public members, vote k=5
+python -m partial_credit.eval_ensemble --members Qwen/Qwen3-4B-Instruct-2507 --supported-votes 0 --out /tmp/pc_eval   # base
 ```
 
-One GPU (measured on H100), about 5 minutes per model. Data: the public dataset
-`Rockerleo/partial-credit-wice-eval`. Training: `modal run modal_app.py::sft --run sft-v2 --epochs 2`, then
-`checkpoint-140` merged with `modal_app.py::merge`.
+One GPU (measured on H100), about 35 minutes for the ensemble. Data: the public dataset
+`Rockerleo/partial-credit-wice-eval`. Training: the commands in `finetune.command`, run through `modal_app.py`.
 
 ## What it builds on
 
 - Halo (White Circle), https://github.com/whitecircle/halo
-- Qwen3-4B-Instruct-2507 (Qwen team), https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
+- Qwen3-4B-Instruct-2507 and Qwen3-8B (Qwen team)
 - WiCE (Kamoi et al., EMNLP 2023, arXiv:2303.01432), https://github.com/ryokamoi/wice
 - False Assurance / Following the Checker (Goyal and Bhattacharya, 2026), doi:10.5281/zenodo.24272376
   (supplementary 50-item eval only)
 - Bespoke-MiniCheck-7B (Bespoke Labs, CC BY-NC 4.0), baseline only
+- gemini-pro-latest (Google), used only to choose which training claims two members drop
 
 ## Limits
 
-Single training seed. False assurance is not lower than the base model at greedy decoding. WiCE labels are noisy,
-and Qwen3 may have seen Wikipedia and WiCE. Pages longer than 20,000 characters are cut. No frontier-model
-baselines were run.
+Single training seed per member. The eval runs 7 models (about 35 minutes on one H100). False assurance is below the
+base but not significantly, and above Claude Opus 5.5 (0.097). WiCE labels are noisy, and Qwen3 may have seen
+Wikipedia and WiCE. Pages longer than 20,000 characters are cut. Dev was reused for many choices.
 
 ## Acknowledgment
 

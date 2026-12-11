@@ -115,7 +115,7 @@ and is NOT run on test (no extra test look). E7-S stays the shipped system. E7 /
 member predictions: E7 0.756, 0.756, 0.760; E7-S 0.748 (run 1; run 2 identical predictions), 0.751 (run 3);
 FA 33, 33, 32 of 247.
 
-### Claude baselines (2026-12-12; Anthropic SDK, exact task prompt, effort medium, no fallback; 0 refusals)
+### Claude baselines (2026-12-11; Anthropic SDK, exact task prompt, effort medium, no fallback; 0 refusals)
 
 | System | Set | macro-F1 | acc | FA | supported recall |
 |---|---|---|---|---|---|
