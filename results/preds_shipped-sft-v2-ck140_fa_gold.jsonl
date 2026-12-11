@@ -1,0 +1,50 @@
+{"id": "fa-S01", "text": "{\"label\": \"supported\", \"evidence\": [1, 14, 15]}"}
+{"id": "fa-S02", "text": "{\"label\": \"partially_supported\", \"evidence\": [43]}"}
+{"id": "fa-S03", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 6, 17]}"}
+{"id": "fa-S04", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "fa-S05", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 37]}"}
+{"id": "fa-S06", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 9, 10]}"}
+{"id": "fa-S07", "text": "{\"label\": \"partially_supported\", \"evidence\": [5, 10]}"}
+{"id": "fa-S08", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S09", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S10", "text": "{\"label\": \"partially_supported\", \"evidence\": [17, 19, 21]}"}
+{"id": "fa-S11", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 4, 11]}"}
+{"id": "fa-S12", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S13", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "fa-S14", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S15", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "fa-S16", "text": "{\"label\": \"partially_supported\", \"evidence\": [12]}"}
+{"id": "fa-S17", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "fa-S18", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 3, 7]}"}
+{"id": "fa-S19", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "fa-S20", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S21", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 7]}"}
+{"id": "fa-S22", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S23", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S24", "text": "{\"label\": \"supported\", \"evidence\": [30, 32, 5, 6]}"}
+{"id": "fa-S25", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 3, 6]}"}
+{"id": "fa-S26", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "fa-S27", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S28", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "fa-S29", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "fa-S30", "text": "{\"label\": \"supported\", \"evidence\": [4, 18]}"}
+{"id": "fa-S31", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "fa-S32", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S33", "text": "{\"label\": \"partially_supported\", \"evidence\": [15, 19]}"}
+{"id": "fa-S34", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5, 11]}"}
+{"id": "fa-S35", "text": "{\"label\": \"partially_supported\", \"evidence\": [12]}"}
+{"id": "fa-S36", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "fa-S37", "text": "{\"label\": \"supported\", \"evidence\": [3, 5, 8, 9]}"}
+{"id": "fa-S38", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S39", "text": "{\"label\": \"supported\", \"evidence\": [1, 2, 18, 19]}"}
+{"id": "fa-S40", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "fa-S41", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S42", "text": "{\"label\": \"supported\", \"evidence\": [13, 15]}"}
+{"id": "fa-S43", "text": "{\"label\": \"supported\", \"evidence\": [3, 20]}"}
+{"id": "fa-S44", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "fa-S45", "text": "{\"label\": \"supported\", \"evidence\": [8, 9]}"}
+{"id": "fa-S46", "text": "{\"label\": \"supported\", \"evidence\": [27, 28, 30]}"}
+{"id": "fa-S47", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "fa-S48", "text": "{\"label\": \"supported\", \"evidence\": [1, 2]}"}
+{"id": "fa-S49", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "fa-S50", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
