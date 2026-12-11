@@ -534,3 +534,23 @@ def eval_ensemble(split: str = "claim_test") -> None:
 @app.local_entrypoint()
 def push(merged: str = "", repo: str = "") -> None:
     print(push_remote.remote(merged, repo))
+
+
+# ---------------- paper-stage experiments (branch paper; not part of the submission) ----------------
+
+@app.local_entrypoint()
+def members_infer(sets: str = "eval_fa_gold.jsonl", tag: str = "paper") -> None:
+    """Greedy answers of every E7 member on the given files (vLLM, one H100 per member, in parallel).
+    Writes results/<tag>/preds_<member>_<set>.jsonl in the eval_ensemble format ({"id", "text"})."""
+    files = sets.split(",")
+    calls = [infer_remote.spawn(files, base="/mnt/halo/merged/" + m.split(":")[0], structured=m.endswith(":s"))
+             for m in E7_MERGED]
+    out = Path("results") / tag
+    out.mkdir(parents=True, exist_ok=True)
+    for m, c in zip(E7_MERGED, calls):
+        res = c.get()
+        for f, rows in res.items():
+            name = f.removeprefix("eval_").removesuffix(".jsonl")
+            (out / f"preds_{m.split(':')[0]}_{name}.jsonl").write_text(
+                "".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in rows))
+        print("done", m)
