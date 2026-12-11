@@ -79,3 +79,17 @@ call more facts "supported". The shipped model stays.
 | C7 | merged C6 ck140, then one round of offline GRPO (k=8 samples per training claim at T=1, plan-v2 reward with lambda=2, completions up to 768 tokens) | C6 is more accurate but too lenient; GRPO's measured effect is lower FA | dev macro-F1 >= 0.715 with FA <= 0.201 | ~$5 |
 
 Same decision rule. The GRPO checkpoint is chosen by dev macro-F1 among those with FA <= 0.201; if none, C7 fails.
+
+### C7 result (2026-12-11)
+
+| Checkpoint | dev macro-F1 | acc | FA | recall | not_supported -> partial |
+|---|---|---|---|---|---|
+| ck400 | 0.704 | 0.713 | 0.248 | 0.85 | 12 |
+| ck800 (best with FA <= 0.201) | 0.676 | 0.736 | 0.154 | 0.79 | 27 |
+| ck1038 (end) | 0.674 | 0.734 | 0.150 | 0.79 | 27 |
+
+Verdict: fails (best macro-F1 with FA <= 0.201 is 0.676 < 0.715). GRPO did cut C6's false assurance (0.218 -> 0.150)
+at equal accuracy, but it did so by moving answers to "partially_supported": correct not_supported answers fell
+from ~37 to ~14 of 43 (not -> partial 4 -> 27), which collapses the not_supported F1 and macro-F1. This is the lazy
+"partial" drift the plan's lazy-policy analysis predicted: under the -2 penalty, "partial" is the answer that is
+never punished hard. The shipped model stays. Round 2 is closed: 7 candidates, none passed.
