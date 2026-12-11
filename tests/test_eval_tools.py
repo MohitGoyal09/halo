@@ -136,3 +136,18 @@ def test_wice_claim_rule():
     from partial_credit.diagnose import aggregate
     assert aggregate([S, S]) == S and aggregate([N, N]) == N and aggregate([S, N]) == P
     assert aggregate([S, P]) == P and aggregate([S, None]) == P and aggregate([None]) == N
+
+
+def test_boundary_edits():
+    import random
+    from partial_credit.augment_boundary import p_to_n, s_to_p
+    claim = {"claim": "A won X in 1990.", "evidence": ["A won X.", "Filler.", "It was 1990.", "More filler."],
+             "supporting_sentences": [[0, 2]], "label": "supported"}
+    subs = [{"supporting_sentences": [[0]]}, {"supporting_sentences": [[2]]}]
+    ex = s_to_p(claim, subs, random.Random(0))
+    assert ex["label"] == "partially_supported" and len(ex["sentences"]) == 3 and len(ex["evidence"]) == 1
+    assert ex["sentences"][ex["evidence"][0]] in ("A won X.", "It was 1990.")
+    shared = [{"supporting_sentences": [[0]]}, {"supporting_sentences": [[0]]}]
+    assert s_to_p(claim, shared, random.Random(0)) is None  # no clean split when subclaims share evidence
+    n = p_to_n({**claim, "label": "partially_supported"}, subs)
+    assert n["label"] == "not_supported" and n["sentences"] == ["Filler.", "More filler."]

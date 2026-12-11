@@ -28,3 +28,9 @@ SFT-v2 was directionally better on test but within noise on dev.
 4. If none passes, the shipped model stays and round 2 is reported as a negative result.
 5. A model change (C1) changes `extra.model` in the manifest and the comparison base: the base for C1 is
    Qwen3-8B, scored with the same script.
+
+## Addendum (2026-12-11, before C5 ran): C5 boundary examples
+
+| C5 | Qwen3-4B, 2 epochs, SFT data + 909 boundary edits of WiCE train pages (276 supported -> partial by deleting one subclaim's evidence; 633 partial -> not supported by deleting all evidence) | the model lacks examples of near-miss support | dev macro-F1 +0.02, fewer partial -> supported errors | ~$3 |
+
+Same decision rule. Built by `partial_credit/augment_boundary.py` from train only; rows over 8,192 tokens dropped.
