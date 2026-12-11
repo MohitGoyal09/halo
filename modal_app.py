@@ -405,5 +405,17 @@ def prompt_search(candidates: str = ".autoresearch/pc/candidates.json", limit: i
 
 
 @app.local_entrypoint()
+def diagnose(base: str, name: str, sets: str = "subclaim_dev,claim_dev_oracle") -> None:
+    """Diagnostic runs on DEV-derived sets only (oracle subclaims, oracle evidence). Writes results/preds_<name>_<set>."""
+    names = sets.split(",")
+    assert all("dev" in s and "test" not in s for s in names), names
+    preds = infer_remote.remote([f"eval_{s}.jsonl" for s in names], base=base)
+    for s in names:
+        Path(f"results/preds_{name}_{s}.jsonl").write_text(
+            "".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in preds[f"eval_{s}.jsonl"]))
+        print("wrote", s, len(preds[f"eval_{s}.jsonl"]))
+
+
+@app.local_entrypoint()
 def push(merged: str = "", repo: str = "") -> None:
     print(push_remote.remote(merged, repo))

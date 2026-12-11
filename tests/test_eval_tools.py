@@ -130,3 +130,9 @@ def test_threshold_rule_and_curve():
     probs = {"a": {S: 0.9, P: 0.05, N: 0.05}, "b": {S: 0.6, P: 0.3, N: 0.1}}
     lo, hi = curve(gold, probs, [0.5, 0.7])
     assert lo["false_assurance_rate"] == 1.0 and hi["false_assurance_rate"] == 0.0 and hi["supported_recall"] == 1.0
+
+
+def test_wice_claim_rule():
+    from partial_credit.diagnose import aggregate
+    assert aggregate([S, S]) == S and aggregate([N, N]) == N and aggregate([S, N]) == P
+    assert aggregate([S, P]) == P and aggregate([S, None]) == P and aggregate([None]) == N

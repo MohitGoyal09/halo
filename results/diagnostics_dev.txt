@@ -1,0 +1,8 @@
+T0 full page (shipped, greedy)         n= 349 acc 0.725 macroF1 0.704 [0.646, 0.753] FA 0.162 Srec 0.765
+     {'not_supported->not_supported': 28, 'not_supported->partially_supported': 14, 'not_supported->supported': 1, 'partially_supported->INVALID': 1, 'partially_supported->not_supported': 16, 'partially_supported->partially_supported': 137, 'partially_supported->supported': 37, 'supported->not_supported': 1, 'supported->partially_supported': 26, 'supported->supported': 88}
+T1 oracle subclaims + WiCE rule        n= 349 acc 0.751 macroF1 0.736 [0.685, 0.788] FA 0.184 Srec 0.800
+     {'not_supported->not_supported': 27, 'not_supported->partially_supported': 14, 'not_supported->supported': 2, 'partially_supported->not_supported': 7, 'partially_supported->partially_supported': 143, 'partially_supported->supported': 41, 'supported->partially_supported': 23, 'supported->supported': 92}
+T2 oracle evidence (gold + 5 random)   n= 349 acc 0.751 macroF1 0.743 [0.691, 0.789] FA 0.120 Srec 0.670
+     {'not_supported->not_supported': 33, 'not_supported->partially_supported': 10, 'partially_supported->not_supported': 11, 'partially_supported->partially_supported': 152, 'partially_supported->supported': 28, 'supported->not_supported': 1, 'supported->partially_supported': 37, 'supported->supported': 77}
+subclaim-level accuracy (for T1)       n= 949 acc 0.781 macroF1 0.694 [0.661, 0.725] FA 0.274 Srec 0.917
+     {'not_supported->not_supported': 197, 'not_supported->partially_supported': 12, 'not_supported->supported': 37, 'partially_supported->not_supported': 37, 'partially_supported->partially_supported': 58, 'partially_supported->supported': 78, 'supported->not_supported': 23, 'supported->partially_supported': 21, 'supported->supported': 486}

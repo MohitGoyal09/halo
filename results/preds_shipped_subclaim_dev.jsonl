@@ -1,0 +1,949 @@
+{"id": "wice-subclaim-dev-dev02986-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev02986-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02986-2", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev02563-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02563-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02276-0", "text": "{\"label\": \"supported\", \"evidence\": [12, 14]}"}
+{"id": "wice-subclaim-dev-dev02276-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev01892-0", "text": "{\"label\": \"supported\", \"evidence\": [73]}"}
+{"id": "wice-subclaim-dev-dev01892-1", "text": "{\"label\": \"supported\", \"evidence\": [74, 75]}"}
+{"id": "wice-subclaim-dev-dev00866-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [8, 29]}"}
+{"id": "wice-subclaim-dev-dev00866-1", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03310-0", "text": "{\"label\": \"supported\", \"evidence\": [15, 17]}"}
+{"id": "wice-subclaim-dev-dev03310-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [130]}"}
+{"id": "wice-subclaim-dev-dev01108-0", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev01108-1", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev01108-2", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev01108-3", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev04471-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04471-1", "text": "{\"label\": \"supported\", \"evidence\": [9, 17]}"}
+{"id": "wice-subclaim-dev-dev02692-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02692-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02830-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02830-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [23, 24]}"}
+{"id": "wice-subclaim-dev-dev01043-0", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev01043-1", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev02455-1", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev02455-2", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev02455-0", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev03245-0", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev03245-1", "text": "{\"label\": \"supported\", \"evidence\": [12, 22]}"}
+{"id": "wice-subclaim-dev-dev03075-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03075-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01696-0", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev01696-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev01696-2", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev01696-3", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev03716-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03716-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03989-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [166, 174]}"}
+{"id": "wice-subclaim-dev-dev03989-1", "text": "{\"label\": \"supported\", \"evidence\": [107]}"}
+{"id": "wice-subclaim-dev-dev03989-2", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-subclaim-dev-dev01451-1", "text": "{\"label\": \"supported\", \"evidence\": [41]}"}
+{"id": "wice-subclaim-dev-dev01451-0", "text": "{\"label\": \"supported\", \"evidence\": [41, 44, 77]}"}
+{"id": "wice-subclaim-dev-dev03621-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03621-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03621-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03973-0", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev03973-1", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev02968-0", "text": "{\"label\": \"supported\", \"evidence\": [7, 11]}"}
+{"id": "wice-subclaim-dev-dev02968-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev00953-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00953-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev01524-0", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev01524-1", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev03649-0", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev03649-1", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev03649-2", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev03649-3", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev04062-0", "text": "{\"label\": \"supported\", \"evidence\": [45]}"}
+{"id": "wice-subclaim-dev-dev04062-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00624-0", "text": "{\"label\": \"supported\", \"evidence\": [1, 13]}"}
+{"id": "wice-subclaim-dev-dev00624-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev00236-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00236-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00236-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00236-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03421-0", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev03421-1", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev03421-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04093-0", "text": "{\"label\": \"supported\", \"evidence\": [7, 10]}"}
+{"id": "wice-subclaim-dev-dev04093-1", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev00016-0", "text": "{\"label\": \"supported\", \"evidence\": [0, 10]}"}
+{"id": "wice-subclaim-dev-dev00016-1", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev00016-2", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev01673-0", "text": "{\"label\": \"supported\", \"evidence\": [33]}"}
+{"id": "wice-subclaim-dev-dev01673-1", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-subclaim-dev-dev03450-0", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-subclaim-dev-dev03450-1", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-subclaim-dev-dev03450-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01859-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01859-1", "text": "{\"label\": \"supported\", \"evidence\": [59]}"}
+{"id": "wice-subclaim-dev-dev03392-0", "text": "{\"label\": \"supported\", \"evidence\": [95]}"}
+{"id": "wice-subclaim-dev-dev03392-1", "text": "{\"label\": \"supported\", \"evidence\": [105]}"}
+{"id": "wice-subclaim-dev-dev03392-2", "text": "{\"label\": \"supported\", \"evidence\": [104]}"}
+{"id": "wice-subclaim-dev-dev04331-0", "text": "{\"label\": \"supported\", \"evidence\": [45]}"}
+{"id": "wice-subclaim-dev-dev04331-1", "text": "{\"label\": \"supported\", \"evidence\": [36, 37, 38]}"}
+{"id": "wice-subclaim-dev-dev04331-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00315-0", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev00315-1", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev01967-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev01967-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [15, 21]}"}
+{"id": "wice-subclaim-dev-dev01967-2", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev01669-0", "text": "{\"label\": \"supported\", \"evidence\": [83]}"}
+{"id": "wice-subclaim-dev-dev01669-1", "text": "{\"label\": \"supported\", \"evidence\": [103]}"}
+{"id": "wice-subclaim-dev-dev01669-2", "text": "{\"label\": \"supported\", \"evidence\": [103]}"}
+{"id": "wice-subclaim-dev-dev01669-3", "text": "{\"label\": \"supported\", \"evidence\": [103]}"}
+{"id": "wice-subclaim-dev-dev01669-4", "text": "{\"label\": \"supported\", \"evidence\": [103]}"}
+{"id": "wice-subclaim-dev-dev01669-5", "text": "{\"label\": \"partially_supported\", \"evidence\": [103]}"}
+{"id": "wice-subclaim-dev-dev00971-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00971-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03598-0", "text": "{\"label\": \"supported\", \"evidence\": [1, 3]}"}
+{"id": "wice-subclaim-dev-dev03598-1", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev03598-2", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev00825-1", "text": "{\"label\": \"supported\", \"evidence\": [61]}"}
+{"id": "wice-subclaim-dev-dev00825-0", "text": "{\"label\": \"supported\", \"evidence\": [183]}"}
+{"id": "wice-subclaim-dev-dev02304-0", "text": "{\"label\": \"supported\", \"evidence\": [19, 30]}"}
+{"id": "wice-subclaim-dev-dev02304-1", "text": "{\"label\": \"supported\", \"evidence\": [28]}"}
+{"id": "wice-subclaim-dev-dev01190-0", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-subclaim-dev-dev01190-1", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-subclaim-dev-dev01190-2", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-subclaim-dev-dev04425-0", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev04425-1", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev04425-2", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev04425-3", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev03810-0", "text": "{\"label\": \"supported\", \"evidence\": [37]}"}
+{"id": "wice-subclaim-dev-dev03810-1", "text": "{\"label\": \"supported\", \"evidence\": [37, 38]}"}
+{"id": "wice-subclaim-dev-dev03810-2", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev02670-0", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev02670-1", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev03498-0", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev03498-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03498-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev00732-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00732-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00732-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00732-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04273-0", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev04273-1", "text": "{\"label\": \"supported\", \"evidence\": [6, 7]}"}
+{"id": "wice-subclaim-dev-dev03792-0", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev03792-1", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev01904-0", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev01904-1", "text": "{\"label\": \"supported\", \"evidence\": [54]}"}
+{"id": "wice-subclaim-dev-dev01904-2", "text": "{\"label\": \"supported\", \"evidence\": [263]}"}
+{"id": "wice-subclaim-dev-dev01904-3", "text": "{\"label\": \"supported\", \"evidence\": [66]}"}
+{"id": "wice-subclaim-dev-dev03329-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [82, 85]}"}
+{"id": "wice-subclaim-dev-dev03329-1", "text": "{\"label\": \"supported\", \"evidence\": [37]}"}
+{"id": "wice-subclaim-dev-dev02013-0", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev02013-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01627-0", "text": "{\"label\": \"supported\", \"evidence\": [122]}"}
+{"id": "wice-subclaim-dev-dev01627-1", "text": "{\"label\": \"supported\", \"evidence\": [121]}"}
+{"id": "wice-subclaim-dev-dev01627-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02780-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev02780-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02780-2", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev00989-0", "text": "{\"label\": \"supported\", \"evidence\": [101]}"}
+{"id": "wice-subclaim-dev-dev00989-1", "text": "{\"label\": \"supported\", \"evidence\": [102]}"}
+{"id": "wice-subclaim-dev-dev03604-0", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev03604-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03604-2", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03604-3", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03604-4", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03604-5", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03207-0", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev03207-1", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev01563-0", "text": "{\"label\": \"supported\", \"evidence\": [39]}"}
+{"id": "wice-subclaim-dev-dev01563-1", "text": "{\"label\": \"supported\", \"evidence\": [39]}"}
+{"id": "wice-subclaim-dev-dev01563-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [38, 39]}"}
+{"id": "wice-subclaim-dev-dev04077-0", "text": "{\"label\": \"supported\", \"evidence\": [3, 4]}"}
+{"id": "wice-subclaim-dev-dev04077-1", "text": "{\"label\": \"supported\", \"evidence\": [4, 6]}"}
+{"id": "wice-subclaim-dev-dev04519-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [11, 12]}"}
+{"id": "wice-subclaim-dev-dev04519-1", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev00224-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev00224-1", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev04169-0", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev04169-1", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev02112-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [37]}"}
+{"id": "wice-subclaim-dev-dev02112-1", "text": "{\"label\": \"supported\", \"evidence\": [37, 38]}"}
+{"id": "wice-subclaim-dev-dev02112-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03784-0", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev03784-1", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev02858-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [35]}"}
+{"id": "wice-subclaim-dev-dev02858-1", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev02502-0", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev02502-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00287-0", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev00287-1", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev03646-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03646-1", "text": "{\"label\": \"supported\", \"evidence\": [46]}"}
+{"id": "wice-subclaim-dev-dev00068-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00068-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00068-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01935-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01935-1", "text": "{\"label\": \"supported\", \"evidence\": [62]}"}
+{"id": "wice-subclaim-dev-dev01665-0", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-subclaim-dev-dev01665-1", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-subclaim-dev-dev01665-2", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-subclaim-dev-dev03078-0", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-subclaim-dev-dev03078-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03078-2", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev03078-3", "text": "{\"label\": \"partially_supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev03765-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03765-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04456-0", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev04456-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04456-2", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev04456-3", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03910-0", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev03910-1", "text": "{\"label\": \"supported\", \"evidence\": [222, 224, 225]}"}
+{"id": "wice-subclaim-dev-dev02260-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02260-1", "text": "{\"label\": \"supported\", \"evidence\": [33]}"}
+{"id": "wice-subclaim-dev-dev02260-2", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev01543-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01543-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01543-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01543-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04117-0", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev04117-1", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev04117-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01523-0", "text": "{\"label\": \"supported\", \"evidence\": [6, 13]}"}
+{"id": "wice-subclaim-dev-dev01523-1", "text": "{\"label\": \"supported\", \"evidence\": [12, 13]}"}
+{"id": "wice-subclaim-dev-dev01523-2", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev04052-0", "text": "{\"label\": \"supported\", \"evidence\": [86, 92]}"}
+{"id": "wice-subclaim-dev-dev04052-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [86, 92]}"}
+{"id": "wice-subclaim-dev-dev03919-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev03919-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev01662-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01662-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01662-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01662-3", "text": "{\"label\": \"supported\", \"evidence\": [65]}"}
+{"id": "wice-subclaim-dev-dev02195-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [121]}"}
+{"id": "wice-subclaim-dev-dev02195-1", "text": "{\"label\": \"supported\", \"evidence\": [102]}"}
+{"id": "wice-subclaim-dev-dev01864-0", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev01864-1", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev01153-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01153-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01153-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev01153-3", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev04159-0", "text": "{\"label\": \"supported\", \"evidence\": [17, 18]}"}
+{"id": "wice-subclaim-dev-dev04159-1", "text": "{\"label\": \"supported\", \"evidence\": [17, 52]}"}
+{"id": "wice-subclaim-dev-dev02064-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02064-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01908-0", "text": "{\"label\": \"supported\", \"evidence\": [43]}"}
+{"id": "wice-subclaim-dev-dev01908-1", "text": "{\"label\": \"supported\", \"evidence\": [43]}"}
+{"id": "wice-subclaim-dev-dev00004-0", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev00004-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev00004-2", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev02905-0", "text": "{\"label\": \"supported\", \"evidence\": [131]}"}
+{"id": "wice-subclaim-dev-dev02905-1", "text": "{\"label\": \"supported\", \"evidence\": [132]}"}
+{"id": "wice-subclaim-dev-dev02905-2", "text": "{\"label\": \"supported\", \"evidence\": [133]}"}
+{"id": "wice-subclaim-dev-dev02905-3", "text": "{\"label\": \"supported\", \"evidence\": [133]}"}
+{"id": "wice-subclaim-dev-dev03672-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03672-1", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev03672-2", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev03672-3", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev03672-4", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev03672-5", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev02879-0", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev02879-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03990-0", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev03990-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev03051-0", "text": "{\"label\": \"supported\", \"evidence\": [18, 23]}"}
+{"id": "wice-subclaim-dev-dev03051-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03925-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev03925-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev00316-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev00316-1", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev00316-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03013-0", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev03013-1", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev03713-0", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev03713-1", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev03713-2", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-subclaim-dev-dev03713-3", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev04133-0", "text": "{\"label\": \"supported\", \"evidence\": [7, 9]}"}
+{"id": "wice-subclaim-dev-dev04133-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev04133-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01275-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev01275-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02866-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02866-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02866-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01120-0", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev01120-1", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev01120-2", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev01120-3", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev02638-0", "text": "{\"label\": \"supported\", \"evidence\": [206, 210, 212, 213]}"}
+{"id": "wice-subclaim-dev-dev02638-1", "text": "{\"label\": \"supported\", \"evidence\": [210, 211, 212, 213]}"}
+{"id": "wice-subclaim-dev-dev03568-0", "text": "{\"label\": \"supported\", \"evidence\": [36]}"}
+{"id": "wice-subclaim-dev-dev03568-1", "text": "{\"label\": \"supported\", \"evidence\": [36]}"}
+{"id": "wice-subclaim-dev-dev03568-2", "text": "{\"label\": \"supported\", \"evidence\": [36]}"}
+{"id": "wice-subclaim-dev-dev03568-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02628-0", "text": "{\"label\": \"supported\", \"evidence\": [68]}"}
+{"id": "wice-subclaim-dev-dev02628-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02628-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02628-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02628-4", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02115-0", "text": "{\"label\": \"supported\", \"evidence\": [11, 15, 23]}"}
+{"id": "wice-subclaim-dev-dev02115-1", "text": "{\"label\": \"supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev01695-0", "text": "{\"label\": \"supported\", \"evidence\": [6, 8, 9]}"}
+{"id": "wice-subclaim-dev-dev01695-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02641-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02641-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00398-0", "text": "{\"label\": \"supported\", \"evidence\": [14, 23]}"}
+{"id": "wice-subclaim-dev-dev00398-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03529-0", "text": "{\"label\": \"supported\", \"evidence\": [17, 20]}"}
+{"id": "wice-subclaim-dev-dev03529-1", "text": "{\"label\": \"supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev03529-2", "text": "{\"label\": \"supported\", \"evidence\": [25]}"}
+{"id": "wice-subclaim-dev-dev03529-3", "text": "{\"label\": \"supported\", \"evidence\": [25]}"}
+{"id": "wice-subclaim-dev-dev03529-4", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev01611-0", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev01611-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev01611-2", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev01611-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00164-0", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev00164-1", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev00164-2", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev00418-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00418-1", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev00418-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01654-0", "text": "{\"label\": \"supported\", \"evidence\": [50]}"}
+{"id": "wice-subclaim-dev-dev01654-1", "text": "{\"label\": \"supported\", \"evidence\": [46]}"}
+{"id": "wice-subclaim-dev-dev01654-2", "text": "{\"label\": \"supported\", \"evidence\": [40]}"}
+{"id": "wice-subclaim-dev-dev01654-3", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev02254-0", "text": "{\"label\": \"supported\", \"evidence\": [9, 12]}"}
+{"id": "wice-subclaim-dev-dev02254-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02254-2", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev02254-3", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02254-4", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02254-5", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03856-0", "text": "{\"label\": \"supported\", \"evidence\": [116]}"}
+{"id": "wice-subclaim-dev-dev03856-1", "text": "{\"label\": \"supported\", \"evidence\": [116]}"}
+{"id": "wice-subclaim-dev-dev01445-0", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev01445-1", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev01445-2", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev01753-0", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev01753-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01753-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [36]}"}
+{"id": "wice-subclaim-dev-dev01753-3", "text": "{\"label\": \"supported\", \"evidence\": [46]}"}
+{"id": "wice-subclaim-dev-dev02854-0", "text": "{\"label\": \"supported\", \"evidence\": [50]}"}
+{"id": "wice-subclaim-dev-dev02854-1", "text": "{\"label\": \"supported\", \"evidence\": [49, 50]}"}
+{"id": "wice-subclaim-dev-dev02854-2", "text": "{\"label\": \"supported\", \"evidence\": [50]}"}
+{"id": "wice-subclaim-dev-dev03717-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [57]}"}
+{"id": "wice-subclaim-dev-dev03717-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03055-0", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev03055-1", "text": "{\"label\": \"supported\", \"evidence\": [27, 29, 34, 36]}"}
+{"id": "wice-subclaim-dev-dev02851-0", "text": "{\"label\": \"supported\", \"evidence\": [13, 14, 15]}"}
+{"id": "wice-subclaim-dev-dev02851-1", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev02851-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02187-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev02187-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02187-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02529-0", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02529-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev00429-0", "text": "{\"label\": \"supported\", \"evidence\": [68]}"}
+{"id": "wice-subclaim-dev-dev00429-1", "text": "{\"label\": \"supported\", \"evidence\": [72]}"}
+{"id": "wice-subclaim-dev-dev04085-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04085-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [59, 60, 130, 131, 133, 134, 135]}"}
+{"id": "wice-subclaim-dev-dev03756-0", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev03756-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev03756-2", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev04343-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev04343-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev04343-2", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev04343-3", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev04343-4", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev04343-5", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev02827-0", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-subclaim-dev-dev02827-1", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev02827-2", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev04091-0", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev04091-1", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev02178-0", "text": "{\"label\": \"supported\", \"evidence\": [145, 146, 147]}"}
+{"id": "wice-subclaim-dev-dev02178-1", "text": "{\"label\": \"supported\", \"evidence\": [145, 147]}"}
+{"id": "wice-subclaim-dev-dev02597-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev02597-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev02597-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01863-0", "text": "{\"label\": \"supported\", \"evidence\": [28]}"}
+{"id": "wice-subclaim-dev-dev01863-1", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev01863-2", "text": "{\"label\": \"supported\", \"evidence\": [28]}"}
+{"id": "wice-subclaim-dev-dev01863-3", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev00877-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 13, 14]}"}
+{"id": "wice-subclaim-dev-dev00877-1", "text": "{\"label\": \"supported\", \"evidence\": [28]}"}
+{"id": "wice-subclaim-dev-dev01098-0", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev01098-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01098-2", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev02629-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02629-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02629-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02629-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02629-4", "text": "{\"label\": \"supported\", \"evidence\": [46]}"}
+{"id": "wice-subclaim-dev-dev02629-5", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev00590-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00590-1", "text": "{\"label\": \"supported\", \"evidence\": [138]}"}
+{"id": "wice-subclaim-dev-dev03549-0", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev03549-1", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev03549-2", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev03549-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00003-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00003-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00003-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev01997-0", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev01997-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01997-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04121-0", "text": "{\"label\": \"supported\", \"evidence\": [11, 82]}"}
+{"id": "wice-subclaim-dev-dev04121-1", "text": "{\"label\": \"supported\", \"evidence\": [82]}"}
+{"id": "wice-subclaim-dev-dev00018-0", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev00018-1", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev02358-0", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev02358-1", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev02358-2", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev02358-3", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev03481-0", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-subclaim-dev-dev03481-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [5, 6]}"}
+{"id": "wice-subclaim-dev-dev03969-0", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev03969-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev03969-2", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev03851-0", "text": "{\"label\": \"supported\", \"evidence\": [7, 8]}"}
+{"id": "wice-subclaim-dev-dev03851-1", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02657-0", "text": "{\"label\": \"supported\", \"evidence\": [101]}"}
+{"id": "wice-subclaim-dev-dev02657-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02657-2", "text": "{\"label\": \"supported\", \"evidence\": [61]}"}
+{"id": "wice-subclaim-dev-dev02657-3", "text": "{\"label\": \"supported\", \"evidence\": [70]}"}
+{"id": "wice-subclaim-dev-dev02657-4", "text": "{\"label\": \"supported\", \"evidence\": [62]}"}
+{"id": "wice-subclaim-dev-dev02657-5", "text": "{\"label\": \"supported\", \"evidence\": [128]}"}
+{"id": "wice-subclaim-dev-dev03225-0", "text": "{\"label\": \"supported\", \"evidence\": [21, 23]}"}
+{"id": "wice-subclaim-dev-dev03225-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02198-0", "text": "{\"label\": \"supported\", \"evidence\": [5, 6]}"}
+{"id": "wice-subclaim-dev-dev02198-1", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev02198-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02825-0", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02825-1", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02825-2", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02825-3", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02825-4", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02825-5", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00520-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev00520-1", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev04156-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04156-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04220-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev04220-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev02203-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [42]}"}
+{"id": "wice-subclaim-dev-dev02203-1", "text": "{\"label\": \"supported\", \"evidence\": [68]}"}
+{"id": "wice-subclaim-dev-dev02203-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02203-3", "text": "{\"label\": \"supported\", \"evidence\": [62]}"}
+{"id": "wice-subclaim-dev-dev04007-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04007-1", "text": "{\"label\": \"supported\", \"evidence\": [61]}"}
+{"id": "wice-subclaim-dev-dev04007-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03282-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03282-1", "text": "{\"label\": \"supported\", \"evidence\": [25]}"}
+{"id": "wice-subclaim-dev-dev01021-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01021-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01021-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03033-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev03033-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04478-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04478-1", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev04478-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00572-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [8, 9]}"}
+{"id": "wice-subclaim-dev-dev00572-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev00572-2", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev00572-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00572-4", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04376-0", "text": "{\"label\": \"supported\", \"evidence\": [37]}"}
+{"id": "wice-subclaim-dev-dev04376-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [37]}"}
+{"id": "wice-subclaim-dev-dev00888-0", "text": "{\"label\": \"supported\", \"evidence\": [95]}"}
+{"id": "wice-subclaim-dev-dev00888-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02039-0", "text": "{\"label\": \"supported\", \"evidence\": [59]}"}
+{"id": "wice-subclaim-dev-dev02039-1", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev03634-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03634-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03634-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03176-0", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev03176-1", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev03176-2", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev03176-3", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev02595-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev02595-1", "text": "{\"label\": \"supported\", \"evidence\": [14, 15]}"}
+{"id": "wice-subclaim-dev-dev02595-2", "text": "{\"label\": \"supported\", \"evidence\": [14, 15]}"}
+{"id": "wice-subclaim-dev-dev03008-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03008-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03008-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03008-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00764-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00764-1", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev01660-0", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev01660-1", "text": "{\"label\": \"supported\", \"evidence\": [17, 18]}"}
+{"id": "wice-subclaim-dev-dev01660-2", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev00028-0", "text": "{\"label\": \"supported\", \"evidence\": [2, 6, 11]}"}
+{"id": "wice-subclaim-dev-dev00028-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev03994-0", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev03994-1", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev00932-0", "text": "{\"label\": \"supported\", \"evidence\": [0, 2]}"}
+{"id": "wice-subclaim-dev-dev00932-1", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev00932-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03864-0", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03864-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev03864-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00588-0", "text": "{\"label\": \"supported\", \"evidence\": [42, 46, 59]}"}
+{"id": "wice-subclaim-dev-dev00588-1", "text": "{\"label\": \"supported\", \"evidence\": [61]}"}
+{"id": "wice-subclaim-dev-dev00588-2", "text": "{\"label\": \"supported\", \"evidence\": [153]}"}
+{"id": "wice-subclaim-dev-dev02300-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02300-1", "text": "{\"label\": \"supported\", \"evidence\": [25]}"}
+{"id": "wice-subclaim-dev-dev02300-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 46]}"}
+{"id": "wice-subclaim-dev-dev01340-0", "text": "{\"label\": \"supported\", \"evidence\": [1, 30]}"}
+{"id": "wice-subclaim-dev-dev01340-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 44]}"}
+{"id": "wice-subclaim-dev-dev01340-2", "text": "{\"label\": \"supported\", \"evidence\": [60]}"}
+{"id": "wice-subclaim-dev-dev04446-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev04446-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03983-0", "text": "{\"label\": \"supported\", \"evidence\": [35]}"}
+{"id": "wice-subclaim-dev-dev03983-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [32]}"}
+{"id": "wice-subclaim-dev-dev01971-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev01971-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev01971-2", "text": "{\"label\": \"supported\", \"evidence\": [15, 18]}"}
+{"id": "wice-subclaim-dev-dev01222-0", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev01222-1", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev01222-2", "text": "{\"label\": \"supported\", \"evidence\": [17, 28]}"}
+{"id": "wice-subclaim-dev-dev00704-0", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev00704-1", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev00704-2", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev00288-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00288-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00288-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00288-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01929-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01929-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03748-0", "text": "{\"label\": \"supported\", \"evidence\": [27]}"}
+{"id": "wice-subclaim-dev-dev03748-1", "text": "{\"label\": \"supported\", \"evidence\": [27]}"}
+{"id": "wice-subclaim-dev-dev00405-0", "text": "{\"label\": \"supported\", \"evidence\": [11, 26]}"}
+{"id": "wice-subclaim-dev-dev00405-1", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev00405-2", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev00405-3", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev00940-0", "text": "{\"label\": \"supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev00940-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03632-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev03632-1", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev03632-2", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev03292-0", "text": "{\"label\": \"supported\", \"evidence\": [102, 103]}"}
+{"id": "wice-subclaim-dev-dev03292-1", "text": "{\"label\": \"supported\", \"evidence\": [103, 107]}"}
+{"id": "wice-subclaim-dev-dev02821-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev02821-1", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev00388-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00388-1", "text": "{\"label\": \"supported\", \"evidence\": [49]}"}
+{"id": "wice-subclaim-dev-dev04516-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04516-1", "text": "{\"label\": \"supported\", \"evidence\": [8, 9]}"}
+{"id": "wice-subclaim-dev-dev04516-2", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02457-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev02457-1", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev01861-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01861-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02788-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02788-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04100-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04100-1", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev00280-0", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev00280-1", "text": "{\"label\": \"supported\", \"evidence\": [147, 148]}"}
+{"id": "wice-subclaim-dev-dev00328-0", "text": "{\"label\": \"supported\", \"evidence\": [6, 8]}"}
+{"id": "wice-subclaim-dev-dev00328-1", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-subclaim-dev-dev03439-0", "text": "{\"label\": \"supported\", \"evidence\": [140]}"}
+{"id": "wice-subclaim-dev-dev03439-1", "text": "{\"label\": \"supported\", \"evidence\": [140]}"}
+{"id": "wice-subclaim-dev-dev03640-0", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03640-1", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev00025-0", "text": "{\"label\": \"supported\", \"evidence\": [102]}"}
+{"id": "wice-subclaim-dev-dev00025-1", "text": "{\"label\": \"supported\", \"evidence\": [102]}"}
+{"id": "wice-subclaim-dev-dev03198-0", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev03198-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03198-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01152-0", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev01152-1", "text": "{\"label\": \"supported\", \"evidence\": [34]}"}
+{"id": "wice-subclaim-dev-dev01152-2", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev04063-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04063-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [46]}"}
+{"id": "wice-subclaim-dev-dev04063-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01564-0", "text": "{\"label\": \"supported\", \"evidence\": [6, 10]}"}
+{"id": "wice-subclaim-dev-dev01564-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev02758-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02758-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00030-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00030-1", "text": "{\"label\": \"supported\", \"evidence\": [53]}"}
+{"id": "wice-subclaim-dev-dev04326-0", "text": "{\"label\": \"supported\", \"evidence\": [35, 36]}"}
+{"id": "wice-subclaim-dev-dev04326-1", "text": "{\"label\": \"supported\", \"evidence\": [45]}"}
+{"id": "wice-subclaim-dev-dev04326-2", "text": "{\"label\": \"supported\", \"evidence\": [65]}"}
+{"id": "wice-subclaim-dev-dev01425-0", "text": "{\"label\": \"supported\", \"evidence\": [32]}"}
+{"id": "wice-subclaim-dev-dev01425-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01425-2", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev01435-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01435-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01435-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [65]}"}
+{"id": "wice-subclaim-dev-dev02875-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev02875-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02875-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02746-0", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02746-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02746-2", "text": "{\"label\": \"supported\", \"evidence\": [11, 12]}"}
+{"id": "wice-subclaim-dev-dev01234-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01234-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01234-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01434-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01434-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01434-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01434-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01434-4", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01549-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 7]}"}
+{"id": "wice-subclaim-dev-dev01549-1", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev02208-0", "text": "{\"label\": \"supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev02208-1", "text": "{\"label\": \"supported\", \"evidence\": [37]}"}
+{"id": "wice-subclaim-dev-dev00617-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00617-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev00617-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01220-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev01220-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04175-0", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev04175-1", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev04385-0", "text": "{\"label\": \"supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev04385-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02908-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02908-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02908-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02908-3", "text": "{\"label\": \"supported\", \"evidence\": [93]}"}
+{"id": "wice-subclaim-dev-dev02908-4", "text": "{\"label\": \"partially_supported\", \"evidence\": [97]}"}
+{"id": "wice-subclaim-dev-dev02908-5", "text": "{\"label\": \"supported\", \"evidence\": [65]}"}
+{"id": "wice-subclaim-dev-dev02849-0", "text": "{\"label\": \"supported\", \"evidence\": [69]}"}
+{"id": "wice-subclaim-dev-dev02849-1", "text": "{\"label\": \"supported\", \"evidence\": [43]}"}
+{"id": "wice-subclaim-dev-dev04359-0", "text": "{\"label\": \"supported\", \"evidence\": [53]}"}
+{"id": "wice-subclaim-dev-dev04359-1", "text": "{\"label\": \"supported\", \"evidence\": [53]}"}
+{"id": "wice-subclaim-dev-dev03957-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03957-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03957-2", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev03957-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00956-0", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev00956-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00956-2", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev03904-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03904-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00327-0", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev00327-1", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev00327-2", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev03525-0", "text": "{\"label\": \"supported\", \"evidence\": [4, 7]}"}
+{"id": "wice-subclaim-dev-dev03525-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03525-2", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02139-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02139-1", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev03269-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev03269-1", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev03613-0", "text": "{\"label\": \"supported\", \"evidence\": [51]}"}
+{"id": "wice-subclaim-dev-dev03613-1", "text": "{\"label\": \"supported\", \"evidence\": [51]}"}
+{"id": "wice-subclaim-dev-dev03613-2", "text": "{\"label\": \"supported\", \"evidence\": [51]}"}
+{"id": "wice-subclaim-dev-dev03613-3", "text": "{\"label\": \"supported\", \"evidence\": [51]}"}
+{"id": "wice-subclaim-dev-dev01209-0", "text": "{\"label\": \"supported\", \"evidence\": [36]}"}
+{"id": "wice-subclaim-dev-dev01209-1", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev04076-0", "text": "{\"label\": \"supported\", \"evidence\": [120]}"}
+{"id": "wice-subclaim-dev-dev04076-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [120]}"}
+{"id": "wice-subclaim-dev-dev01455-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01455-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01455-2", "text": "{\"label\": \"supported\", \"evidence\": [70]}"}
+{"id": "wice-subclaim-dev-dev01694-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01694-1", "text": "{\"label\": \"supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev03806-0", "text": "{\"label\": \"supported\", \"evidence\": [41, 42]}"}
+{"id": "wice-subclaim-dev-dev03806-1", "text": "{\"label\": \"supported\", \"evidence\": [42]}"}
+{"id": "wice-subclaim-dev-dev01774-0", "text": "{\"label\": \"supported\", \"evidence\": [108]}"}
+{"id": "wice-subclaim-dev-dev01774-1", "text": "{\"label\": \"supported\", \"evidence\": [108]}"}
+{"id": "wice-subclaim-dev-dev01774-2", "text": "{\"label\": \"supported\", \"evidence\": [108]}"}
+{"id": "wice-subclaim-dev-dev03536-0", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev03536-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03536-2", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev04119-0", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev04119-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev04211-0", "text": "{\"label\": \"supported\", \"evidence\": [133]}"}
+{"id": "wice-subclaim-dev-dev04211-1", "text": "{\"label\": \"supported\", \"evidence\": [133]}"}
+{"id": "wice-subclaim-dev-dev04211-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02057-0", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02057-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02057-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02273-0", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev02273-1", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev02273-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03920-0", "text": "{\"label\": \"supported\", \"evidence\": [69]}"}
+{"id": "wice-subclaim-dev-dev03920-1", "text": "{\"label\": \"supported\", \"evidence\": [69]}"}
+{"id": "wice-subclaim-dev-dev03920-2", "text": "{\"label\": \"supported\", \"evidence\": [69]}"}
+{"id": "wice-subclaim-dev-dev03920-3", "text": "{\"label\": \"supported\", \"evidence\": [69]}"}
+{"id": "wice-subclaim-dev-dev03920-4", "text": "{\"label\": \"supported\", \"evidence\": [70]}"}
+{"id": "wice-subclaim-dev-dev03920-5", "text": "{\"label\": \"supported\", \"evidence\": [71]}"}
+{"id": "wice-subclaim-dev-dev03142-0", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev03142-1", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev03142-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03296-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03296-1", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-subclaim-dev-dev04032-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04032-1", "text": "{\"label\": \"supported\", \"evidence\": [24, 31]}"}
+{"id": "wice-subclaim-dev-dev04032-2", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-subclaim-dev-dev03528-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03528-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03609-0", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev03609-1", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev03965-0", "text": "{\"label\": \"supported\", \"evidence\": [18, 58]}"}
+{"id": "wice-subclaim-dev-dev03965-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [59]}"}
+{"id": "wice-subclaim-dev-dev03965-2", "text": "{\"label\": \"supported\", \"evidence\": [59]}"}
+{"id": "wice-subclaim-dev-dev02319-0", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-subclaim-dev-dev02319-1", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev02319-2", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev03024-1", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev03024-0", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev00633-0", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev00633-1", "text": "{\"label\": \"supported\", \"evidence\": [49]}"}
+{"id": "wice-subclaim-dev-dev00108-0", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev00108-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00108-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev00964-0", "text": "{\"label\": \"supported\", \"evidence\": [62]}"}
+{"id": "wice-subclaim-dev-dev00964-1", "text": "{\"label\": \"supported\", \"evidence\": [5, 7]}"}
+{"id": "wice-subclaim-dev-dev00964-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [52, 53]}"}
+{"id": "wice-subclaim-dev-dev02994-0", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev02994-1", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev01351-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01351-1", "text": "{\"label\": \"supported\", \"evidence\": [62]}"}
+{"id": "wice-subclaim-dev-dev00330-0", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev00330-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev00330-2", "text": "{\"label\": \"supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev00330-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01231-0", "text": "{\"label\": \"supported\", \"evidence\": [25]}"}
+{"id": "wice-subclaim-dev-dev01231-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01927-0", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev01927-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev03946-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [100]}"}
+{"id": "wice-subclaim-dev-dev03946-1", "text": "{\"label\": \"supported\", \"evidence\": [109]}"}
+{"id": "wice-subclaim-dev-dev03946-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [108]}"}
+{"id": "wice-subclaim-dev-dev03890-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03890-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [15, 17]}"}
+{"id": "wice-subclaim-dev-dev01746-0", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev01746-1", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev01746-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev04146-0", "text": "{\"label\": \"supported\", \"evidence\": [51]}"}
+{"id": "wice-subclaim-dev-dev04146-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [51]}"}
+{"id": "wice-subclaim-dev-dev02466-0", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02466-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02466-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02466-3", "text": "{\"label\": \"partially_supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev01323-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01323-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01323-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03250-0", "text": "{\"label\": \"supported\", \"evidence\": [0, 1]}"}
+{"id": "wice-subclaim-dev-dev03250-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev04101-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev04101-1", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev00782-0", "text": "{\"label\": \"supported\", \"evidence\": [162]}"}
+{"id": "wice-subclaim-dev-dev00782-1", "text": "{\"label\": \"supported\", \"evidence\": [163]}"}
+{"id": "wice-subclaim-dev-dev03830-0", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev03830-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03027-0", "text": "{\"label\": \"supported\", \"evidence\": [48]}"}
+{"id": "wice-subclaim-dev-dev03027-1", "text": "{\"label\": \"supported\", \"evidence\": [48]}"}
+{"id": "wice-subclaim-dev-dev04217-0", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev04217-1", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev03358-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [70]}"}
+{"id": "wice-subclaim-dev-dev03358-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03312-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03312-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03312-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02066-0", "text": "{\"label\": \"supported\", \"evidence\": [11, 12]}"}
+{"id": "wice-subclaim-dev-dev02066-1", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev02066-2", "text": "{\"label\": \"supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev04047-0", "text": "{\"label\": \"supported\", \"evidence\": [40]}"}
+{"id": "wice-subclaim-dev-dev04047-1", "text": "{\"label\": \"supported\", \"evidence\": [40]}"}
+{"id": "wice-subclaim-dev-dev04047-2", "text": "{\"label\": \"supported\", \"evidence\": [39, 40]}"}
+{"id": "wice-subclaim-dev-dev04292-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04292-1", "text": "{\"label\": \"supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev01583-0", "text": "{\"label\": \"supported\", \"evidence\": [156]}"}
+{"id": "wice-subclaim-dev-dev01583-1", "text": "{\"label\": \"supported\", \"evidence\": [156]}"}
+{"id": "wice-subclaim-dev-dev01418-0", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev01418-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02041-0", "text": "{\"label\": \"supported\", \"evidence\": [33]}"}
+{"id": "wice-subclaim-dev-dev02041-1", "text": "{\"label\": \"supported\", \"evidence\": [33, 34]}"}
+{"id": "wice-subclaim-dev-dev00851-0", "text": "{\"label\": \"supported\", \"evidence\": [14, 18, 36]}"}
+{"id": "wice-subclaim-dev-dev00851-1", "text": "{\"label\": \"supported\", \"evidence\": [17, 36]}"}
+{"id": "wice-subclaim-dev-dev00851-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02271-0", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev02271-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev04390-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04390-1", "text": "{\"label\": \"supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev02375-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02375-1", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev00116-0", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev00116-1", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev00116-2", "text": "{\"label\": \"supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev04285-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04285-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev04285-2", "text": "{\"label\": \"supported\", \"evidence\": [17]}"}
+{"id": "wice-subclaim-dev-dev03706-0", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03706-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00710-0", "text": "{\"label\": \"supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev00710-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [21]}"}
+{"id": "wice-subclaim-dev-dev00710-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03019-0", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev03019-1", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev04441-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04441-1", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev04441-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04441-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04441-4", "text": "{\"label\": \"supported\", \"evidence\": [240]}"}
+{"id": "wice-subclaim-dev-dev04441-5", "text": "{\"label\": \"partially_supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev04059-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04059-1", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev04059-2", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev03712-0", "text": "{\"label\": \"supported\", \"evidence\": [32]}"}
+{"id": "wice-subclaim-dev-dev03712-1", "text": "{\"label\": \"supported\", \"evidence\": [26]}"}
+{"id": "wice-subclaim-dev-dev00664-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00664-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [14, 15]}"}
+{"id": "wice-subclaim-dev-dev00292-0", "text": "{\"label\": \"supported\", \"evidence\": [28, 30]}"}
+{"id": "wice-subclaim-dev-dev00292-1", "text": "{\"label\": \"supported\", \"evidence\": [30]}"}
+{"id": "wice-subclaim-dev-dev00292-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01786-0", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev01786-1", "text": "{\"label\": \"supported\", \"evidence\": [38]}"}
+{"id": "wice-subclaim-dev-dev01552-0", "text": "{\"label\": \"supported\", \"evidence\": [78]}"}
+{"id": "wice-subclaim-dev-dev01552-1", "text": "{\"label\": \"supported\", \"evidence\": [102]}"}
+{"id": "wice-subclaim-dev-dev02287-0", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev02287-1", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev02287-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev03134-0", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev03134-1", "text": "{\"label\": \"supported\", \"evidence\": [18]}"}
+{"id": "wice-subclaim-dev-dev02718-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02718-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02718-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02718-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01841-0", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev01841-1", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev02891-0", "text": "{\"label\": \"supported\", \"evidence\": [42]}"}
+{"id": "wice-subclaim-dev-dev02891-1", "text": "{\"label\": \"supported\", \"evidence\": [42]}"}
+{"id": "wice-subclaim-dev-dev02470-0", "text": "{\"label\": \"supported\", \"evidence\": [217, 218]}"}
+{"id": "wice-subclaim-dev-dev02470-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02470-2", "text": "{\"label\": \"supported\", \"evidence\": [188]}"}
+{"id": "wice-subclaim-dev-dev00831-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00831-1", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev00831-2", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-subclaim-dev-dev02252-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02252-1", "text": "{\"label\": \"supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev02210-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02210-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02210-2", "text": "{\"label\": \"supported\", \"evidence\": [147]}"}
+{"id": "wice-subclaim-dev-dev02210-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03128-1", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev03128-2", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev03128-3", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev03128-0", "text": "{\"label\": \"supported\", \"evidence\": [15]}"}
+{"id": "wice-subclaim-dev-dev02246-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02246-1", "text": "{\"label\": \"supported\", \"evidence\": [24, 25, 26, 27, 28, 29, 30]}"}
+{"id": "wice-subclaim-dev-dev02246-2", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev01893-0", "text": "{\"label\": \"supported\", \"evidence\": [101]}"}
+{"id": "wice-subclaim-dev-dev01893-1", "text": "{\"label\": \"supported\", \"evidence\": [101, 102]}"}
+{"id": "wice-subclaim-dev-dev00781-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00781-1", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev02256-0", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev02256-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [12]}"}
+{"id": "wice-subclaim-dev-dev02256-2", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev03839-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03839-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03839-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03839-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02262-0", "text": "{\"label\": \"supported\", \"evidence\": [41, 46]}"}
+{"id": "wice-subclaim-dev-dev02262-1", "text": "{\"label\": \"supported\", \"evidence\": [39, 41]}"}
+{"id": "wice-subclaim-dev-dev00504-0", "text": "{\"label\": \"supported\", \"evidence\": [25]}"}
+{"id": "wice-subclaim-dev-dev00504-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00504-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00504-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00504-4", "text": "{\"label\": \"partially_supported\", \"evidence\": [63]}"}
+{"id": "wice-subclaim-dev-dev00733-0", "text": "{\"label\": \"supported\", \"evidence\": [20, 21]}"}
+{"id": "wice-subclaim-dev-dev00733-1", "text": "{\"label\": \"supported\", \"evidence\": [23]}"}
+{"id": "wice-subclaim-dev-dev00733-2", "text": "{\"label\": \"supported\", \"evidence\": [23, 29]}"}
+{"id": "wice-subclaim-dev-dev00733-3", "text": "{\"label\": \"supported\", \"evidence\": [28]}"}
+{"id": "wice-subclaim-dev-dev00217-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev00217-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev00217-2", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev02311-0", "text": "{\"label\": \"supported\", \"evidence\": [86]}"}
+{"id": "wice-subclaim-dev-dev02311-1", "text": "{\"label\": \"supported\", \"evidence\": [86]}"}
+{"id": "wice-subclaim-dev-dev03832-0", "text": "{\"label\": \"supported\", \"evidence\": [9]}"}
+{"id": "wice-subclaim-dev-dev03832-1", "text": "{\"label\": \"supported\", \"evidence\": [54]}"}
+{"id": "wice-subclaim-dev-dev03832-2", "text": "{\"label\": \"supported\", \"evidence\": [54]}"}
+{"id": "wice-subclaim-dev-dev01469-0", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev01469-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev01469-2", "text": "{\"label\": \"partially_supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev00771-0", "text": "{\"label\": \"supported\", \"evidence\": [70]}"}
+{"id": "wice-subclaim-dev-dev00771-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00771-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00556-0", "text": "{\"label\": \"supported\", \"evidence\": [0, 141]}"}
+{"id": "wice-subclaim-dev-dev00556-1", "text": "{\"label\": \"supported\", \"evidence\": [145]}"}
+{"id": "wice-subclaim-dev-dev00556-2", "text": "{\"label\": \"supported\", \"evidence\": [144]}"}
+{"id": "wice-subclaim-dev-dev00556-3", "text": "{\"label\": \"supported\", \"evidence\": [141, 145]}"}
+{"id": "wice-subclaim-dev-dev00137-0", "text": "{\"label\": \"supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev00137-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02060-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev02060-1", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-subclaim-dev-dev04389-0", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev04389-1", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev04389-2", "text": "{\"label\": \"supported\", \"evidence\": [24]}"}
+{"id": "wice-subclaim-dev-dev01296-0", "text": "{\"label\": \"supported\", \"evidence\": [2, 5]}"}
+{"id": "wice-subclaim-dev-dev01296-1", "text": "{\"label\": \"supported\", \"evidence\": [2, 10]}"}
+{"id": "wice-subclaim-dev-dev01296-2", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev04470-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04470-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02061-0", "text": "{\"label\": \"supported\", \"evidence\": [151, 173]}"}
+{"id": "wice-subclaim-dev-dev02061-1", "text": "{\"label\": \"supported\", \"evidence\": [150]}"}
+{"id": "wice-subclaim-dev-dev04214-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev04214-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00131-0", "text": "{\"label\": \"supported\", \"evidence\": [115, 116]}"}
+{"id": "wice-subclaim-dev-dev00131-1", "text": "{\"label\": \"supported\", \"evidence\": [108, 113]}"}
+{"id": "wice-subclaim-dev-dev02618-0", "text": "{\"label\": \"supported\", \"evidence\": [47]}"}
+{"id": "wice-subclaim-dev-dev02618-1", "text": "{\"label\": \"supported\", \"evidence\": [31]}"}
+{"id": "wice-subclaim-dev-dev03617-0", "text": "{\"label\": \"supported\", \"evidence\": [10]}"}
+{"id": "wice-subclaim-dev-dev03617-1", "text": "{\"label\": \"supported\", \"evidence\": [10, 20]}"}
+{"id": "wice-subclaim-dev-dev03617-2", "text": "{\"label\": \"supported\", \"evidence\": [20]}"}
+{"id": "wice-subclaim-dev-dev03281-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03281-1", "text": "{\"label\": \"supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev03281-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03186-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03186-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03186-2", "text": "{\"label\": \"supported\", \"evidence\": [22]}"}
+{"id": "wice-subclaim-dev-dev03186-3", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev01180-0", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev01180-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev01180-2", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-subclaim-dev-dev02950-0", "text": "{\"label\": \"supported\", \"evidence\": [13]}"}
+{"id": "wice-subclaim-dev-dev02950-1", "text": "{\"label\": \"supported\", \"evidence\": [9, 12]}"}
+{"id": "wice-subclaim-dev-dev02950-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03307-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03307-1", "text": "{\"label\": \"supported\", \"evidence\": [39]}"}
+{"id": "wice-subclaim-dev-dev00126-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00126-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00126-2", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-subclaim-dev-dev00156-0", "text": "{\"label\": \"supported\", \"evidence\": [8, 10]}"}
+{"id": "wice-subclaim-dev-dev00156-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02126-0", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-subclaim-dev-dev02126-1", "text": "{\"label\": \"supported\", \"evidence\": [28]}"}
+{"id": "wice-subclaim-dev-dev02126-2", "text": "{\"label\": \"supported\", \"evidence\": [38, 56]}"}
+{"id": "wice-subclaim-dev-dev01868-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [124]}"}
+{"id": "wice-subclaim-dev-dev01868-1", "text": "{\"label\": \"supported\", \"evidence\": [82]}"}
+{"id": "wice-subclaim-dev-dev01868-2", "text": "{\"label\": \"supported\", \"evidence\": [124]}"}
+{"id": "wice-subclaim-dev-dev00005-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00005-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00279-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev00279-1", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev00279-2", "text": "{\"label\": \"supported\", \"evidence\": [14]}"}
+{"id": "wice-subclaim-dev-dev00219-0", "text": "{\"label\": \"supported\", \"evidence\": [25]}"}
+{"id": "wice-subclaim-dev-dev00219-1", "text": "{\"label\": \"supported\", \"evidence\": [115]}"}
+{"id": "wice-subclaim-dev-dev00219-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev02191-0", "text": "{\"label\": \"partially_supported\", \"evidence\": [18, 29, 30, 32]}"}
+{"id": "wice-subclaim-dev-dev02191-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [29]}"}
+{"id": "wice-subclaim-dev-dev02544-0", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03793-0", "text": "{\"label\": \"supported\", \"evidence\": [19]}"}
+{"id": "wice-subclaim-dev-dev03793-1", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03793-2", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-subclaim-dev-dev03583-0", "text": "{\"label\": \"supported\", \"evidence\": [128, 129]}"}
+{"id": "wice-subclaim-dev-dev03583-1", "text": "{\"label\": \"supported\", \"evidence\": [128, 129, 130]}"}
+{"id": "wice-subclaim-dev-dev02199-0", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02199-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02199-2", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02199-3", "text": "{\"label\": \"supported\", \"evidence\": [16]}"}
+{"id": "wice-subclaim-dev-dev02401-0", "text": "{\"label\": \"supported\", \"evidence\": [71]}"}
+{"id": "wice-subclaim-dev-dev02401-1", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-subclaim-dev-dev01883-0", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-subclaim-dev-dev01883-1", "text": "{\"label\": \"supported\", \"evidence\": [27]}"}
+{"id": "wice-subclaim-dev-dev02478-0", "text": "{\"label\": \"supported\", \"evidence\": [4, 5, 6]}"}
+{"id": "wice-subclaim-dev-dev02478-1", "text": "{\"label\": \"partially_supported\", \"evidence\": [26]}"}

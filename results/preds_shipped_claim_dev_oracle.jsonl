@@ -1,0 +1,349 @@
+{"id": "wice-claim-dev-dev02986-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev02563-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02276-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev01892-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev00866-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 5]}"}
+{"id": "wice-claim-dev-dev03310-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1, 8]}"}
+{"id": "wice-claim-dev-dev01108-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev04471-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev02692-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev02830-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6, 7]}"}
+{"id": "wice-claim-dev-dev01043-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02455-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 3]}"}
+{"id": "wice-claim-dev-dev03245-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev03075-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01696-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 8]}"}
+{"id": "wice-claim-dev-dev03716-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03989-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [7, 9]}"}
+{"id": "wice-claim-dev-dev01451-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 8]}"}
+{"id": "wice-claim-dev-dev03621-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev03973-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02968-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 3]}"}
+{"id": "wice-claim-dev-dev00953-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 4]}"}
+{"id": "wice-claim-dev-dev01524-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 5, 6]}"}
+{"id": "wice-claim-dev-dev03649-oracle", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev04062-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-claim-dev-dev00624-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 7]}"}
+{"id": "wice-claim-dev-dev00236-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03421-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev04093-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev00016-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 5]}"}
+{"id": "wice-claim-dev-dev01673-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev03450-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev01859-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [9]}"}
+{"id": "wice-claim-dev-dev03392-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 6, 7]}"}
+{"id": "wice-claim-dev-dev04331-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 11, 12]}"}
+{"id": "wice-claim-dev-dev00315-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev01967-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev01669-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev00971-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03598-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 8]}"}
+{"id": "wice-claim-dev-dev00825-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev02304-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3, 5, 6]}"}
+{"id": "wice-claim-dev-dev01190-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev04425-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 1, 2]}"}
+{"id": "wice-claim-dev-dev03810-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02670-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev03498-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev00732-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev04273-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev03792-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev01904-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 4]}"}
+{"id": "wice-claim-dev-dev03329-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 8, 9]}"}
+{"id": "wice-claim-dev-dev02013-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev01627-oracle", "text": "{\"label\": \"supported\", \"evidence\": [11]}"}
+{"id": "wice-claim-dev-dev02780-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 3, 5]}"}
+{"id": "wice-claim-dev-dev00989-oracle", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev03604-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3]}"}
+{"id": "wice-claim-dev-dev03207-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev01563-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 5]}"}
+{"id": "wice-claim-dev-dev04077-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3, 5]}"}
+{"id": "wice-claim-dev-dev04519-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 5, 6]}"}
+{"id": "wice-claim-dev-dev00224-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev04169-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02112-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev03784-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev02858-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev02502-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00287-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev03646-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev00068-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev01935-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev01665-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev03078-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 4, 5]}"}
+{"id": "wice-claim-dev-dev03765-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev04456-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 6]}"}
+{"id": "wice-claim-dev-dev03910-oracle", "text": "{\"label\": \"supported\", \"evidence\": [7, 8, 9]}"}
+{"id": "wice-claim-dev-dev02260-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev01543-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev04117-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev01523-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3, 4]}"}
+{"id": "wice-claim-dev-dev04052-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [5, 8]}"}
+{"id": "wice-claim-dev-dev03919-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 3, 7]}"}
+{"id": "wice-claim-dev-dev01662-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02195-oracle", "text": "{\"label\": \"supported\", \"evidence\": [7, 8]}"}
+{"id": "wice-claim-dev-dev01864-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev01153-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev04159-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 4, 10]}"}
+{"id": "wice-claim-dev-dev02064-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01908-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 8]}"}
+{"id": "wice-claim-dev-dev00004-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5, 6]}"}
+{"id": "wice-claim-dev-dev02905-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6, 7, 8]}"}
+{"id": "wice-claim-dev-dev03672-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 3, 4]}"}
+{"id": "wice-claim-dev-dev02879-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev03990-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev03051-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 4]}"}
+{"id": "wice-claim-dev-dev03925-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev00316-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev03013-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev03713-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 4]}"}
+{"id": "wice-claim-dev-dev04133-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 4]}"}
+{"id": "wice-claim-dev-dev01275-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 4]}"}
+{"id": "wice-claim-dev-dev02866-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01120-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3, 5, 10]}"}
+{"id": "wice-claim-dev-dev02638-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3, 4, 5, 6]}"}
+{"id": "wice-claim-dev-dev03568-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02628-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev02115-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 7]}"}
+{"id": "wice-claim-dev-dev01695-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3]}"}
+{"id": "wice-claim-dev-dev02641-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00398-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev03529-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3]}"}
+{"id": "wice-claim-dev-dev01611-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev00164-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev00418-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01654-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 8, 10]}"}
+{"id": "wice-claim-dev-dev02254-oracle", "text": "{\"label\": \"supported\", \"evidence\": [5, 7, 11]}"}
+{"id": "wice-claim-dev-dev03856-oracle", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev01445-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev01753-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 6, 7]}"}
+{"id": "wice-claim-dev-dev02854-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3, 4]}"}
+{"id": "wice-claim-dev-dev03717-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev03055-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 7, 8, 9, 10]}"}
+{"id": "wice-claim-dev-dev02851-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 2, 7]}"}
+{"id": "wice-claim-dev-dev02187-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02529-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev00429-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev04085-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5, 8, 9, 10]}"}
+{"id": "wice-claim-dev-dev03756-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1, 2, 3, 5]}"}
+{"id": "wice-claim-dev-dev04343-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 3, 5]}"}
+{"id": "wice-claim-dev-dev02827-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 1, 2]}"}
+{"id": "wice-claim-dev-dev04091-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02178-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 5, 6]}"}
+{"id": "wice-claim-dev-dev02597-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev01863-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 8]}"}
+{"id": "wice-claim-dev-dev00877-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 4]}"}
+{"id": "wice-claim-dev-dev01098-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02629-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 4, 5, 7]}"}
+{"id": "wice-claim-dev-dev00590-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev03549-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev00003-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01997-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 1]}"}
+{"id": "wice-claim-dev-dev04121-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 5]}"}
+{"id": "wice-claim-dev-dev00018-oracle", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev02358-oracle", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev03481-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3]}"}
+{"id": "wice-claim-dev-dev03969-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 4, 5]}"}
+{"id": "wice-claim-dev-dev03851-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3, 4]}"}
+{"id": "wice-claim-dev-dev02657-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 20, 21]}"}
+{"id": "wice-claim-dev-dev03225-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5, 6]}"}
+{"id": "wice-claim-dev-dev02198-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02825-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev00520-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev04156-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev04220-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 1]}"}
+{"id": "wice-claim-dev-dev02203-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev04007-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev03282-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev01021-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03033-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev04478-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev00572-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3, 4, 5]}"}
+{"id": "wice-claim-dev-dev04376-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev00888-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02039-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 5, 8]}"}
+{"id": "wice-claim-dev-dev03634-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03176-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev02595-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 1]}"}
+{"id": "wice-claim-dev-dev03008-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev00764-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev01660-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev00028-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 2]}"}
+{"id": "wice-claim-dev-dev03994-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 4]}"}
+{"id": "wice-claim-dev-dev00932-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 2, 3]}"}
+{"id": "wice-claim-dev-dev03864-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev00588-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 4, 9]}"}
+{"id": "wice-claim-dev-dev02300-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev01340-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [11]}"}
+{"id": "wice-claim-dev-dev04446-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 5]}"}
+{"id": "wice-claim-dev-dev03983-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev01971-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 4, 5]}"}
+{"id": "wice-claim-dev-dev01222-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [9, 10]}"}
+{"id": "wice-claim-dev-dev00704-oracle", "text": "{\"label\": \"supported\", \"evidence\": [9, 10]}"}
+{"id": "wice-claim-dev-dev00288-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev01929-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03748-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev00405-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3, 6]}"}
+{"id": "wice-claim-dev-dev00940-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev03632-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev03292-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 6]}"}
+{"id": "wice-claim-dev-dev02821-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev00388-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [11]}"}
+{"id": "wice-claim-dev-dev04516-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 4, 5]}"}
+{"id": "wice-claim-dev-dev02457-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev01861-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02788-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev04100-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 4]}"}
+{"id": "wice-claim-dev-dev00280-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1, 14, 15]}"}
+{"id": "wice-claim-dev-dev00328-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1, 3, 5]}"}
+{"id": "wice-claim-dev-dev03439-oracle", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev03640-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev00025-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev03198-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 1, 4, 5]}"}
+{"id": "wice-claim-dev-dev01152-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 5]}"}
+{"id": "wice-claim-dev-dev04063-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01564-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 4, 5]}"}
+{"id": "wice-claim-dev-dev02758-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev00030-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev04326-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6, 7, 12]}"}
+{"id": "wice-claim-dev-dev01425-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [9, 11]}"}
+{"id": "wice-claim-dev-dev01435-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev02875-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 8]}"}
+{"id": "wice-claim-dev-dev02746-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 4, 5, 6]}"}
+{"id": "wice-claim-dev-dev01234-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev01434-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01549-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev02208-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 5]}"}
+{"id": "wice-claim-dev-dev00617-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01220-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev04175-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev04385-oracle", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev02908-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02849-oracle", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev04359-oracle", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-claim-dev-dev03957-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev00956-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev03904-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00327-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev03525-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3, 5]}"}
+{"id": "wice-claim-dev-dev02139-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev03269-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev03613-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev01209-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3, 4]}"}
+{"id": "wice-claim-dev-dev04076-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01455-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev01694-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03806-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev01774-oracle", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev03536-oracle", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-claim-dev-dev04119-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev04211-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev02057-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev02273-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev03920-oracle", "text": "{\"label\": \"supported\", \"evidence\": [8, 9, 10]}"}
+{"id": "wice-claim-dev-dev03142-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev03296-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev04032-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3, 8]}"}
+{"id": "wice-claim-dev-dev03528-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03609-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 8]}"}
+{"id": "wice-claim-dev-dev03965-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev02319-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev03024-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev00633-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev00108-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev00964-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 3, 4]}"}
+{"id": "wice-claim-dev-dev02994-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev01351-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev00330-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 8]}"}
+{"id": "wice-claim-dev-dev01231-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev01927-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev03946-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 7, 8]}"}
+{"id": "wice-claim-dev-dev03890-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01746-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev04146-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-claim-dev-dev02466-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 2, 4]}"}
+{"id": "wice-claim-dev-dev01323-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev03250-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 1, 5]}"}
+{"id": "wice-claim-dev-dev04101-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev00782-oracle", "text": "{\"label\": \"supported\", \"evidence\": [8, 9]}"}
+{"id": "wice-claim-dev-dev03830-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev03027-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev04217-oracle", "text": "{\"label\": \"supported\", \"evidence\": [7]}"}
+{"id": "wice-claim-dev-dev03358-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev03312-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02066-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev04047-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev04292-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev01583-oracle", "text": "{\"label\": \"supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev01418-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev02041-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev00851-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 4, 6, 12]}"}
+{"id": "wice-claim-dev-dev02271-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev04390-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev02375-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev00116-oracle", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-claim-dev-dev04285-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03706-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev00710-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [5, 6]}"}
+{"id": "wice-claim-dev-dev03019-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev04441-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3, 9, 10, 2]}"}
+{"id": "wice-claim-dev-dev04059-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [7]}"}
+{"id": "wice-claim-dev-dev03712-oracle", "text": "{\"label\": \"supported\", \"evidence\": [7, 9]}"}
+{"id": "wice-claim-dev-dev00664-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00292-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev01786-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev01552-oracle", "text": "{\"label\": \"supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev02287-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev03134-oracle", "text": "{\"label\": \"supported\", \"evidence\": [8]}"}
+{"id": "wice-claim-dev-dev02718-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev01841-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev02891-oracle", "text": "{\"label\": \"supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02470-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00831-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2]}"}
+{"id": "wice-claim-dev-dev02252-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev02210-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev03128-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [3]}"}
+{"id": "wice-claim-dev-dev02246-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 8]}"}
+{"id": "wice-claim-dev-dev01893-oracle", "text": "{\"label\": \"supported\", \"evidence\": [8, 9]}"}
+{"id": "wice-claim-dev-dev00781-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [8]}"}
+{"id": "wice-claim-dev-dev02256-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 14]}"}
+{"id": "wice-claim-dev-dev03839-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02262-oracle", "text": "{\"label\": \"supported\", \"evidence\": [2, 5, 7]}"}
+{"id": "wice-claim-dev-dev00504-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00733-oracle", "text": "{\"label\": \"supported\", \"evidence\": [8, 13, 14]}"}
+{"id": "wice-claim-dev-dev00217-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 1, 4]}"}
+{"id": "wice-claim-dev-dev02311-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev03832-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 9]}"}
+{"id": "wice-claim-dev-dev01469-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev00771-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2]}"}
+{"id": "wice-claim-dev-dev00556-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6, 7, 8]}"}
+{"id": "wice-claim-dev-dev00137-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev02060-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 2]}"}
+{"id": "wice-claim-dev-dev04389-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4]}"}
+{"id": "wice-claim-dev-dev01296-oracle", "text": "{\"label\": \"supported\", \"evidence\": [3, 4, 5]}"}
+{"id": "wice-claim-dev-dev04470-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [6]}"}
+{"id": "wice-claim-dev-dev02061-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [4, 5]}"}
+{"id": "wice-claim-dev-dev04214-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00131-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev02618-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 5]}"}
+{"id": "wice-claim-dev-dev03617-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 4]}"}
+{"id": "wice-claim-dev-dev03281-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev03186-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [5]}"}
+{"id": "wice-claim-dev-dev01180-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [2, 3]}"}
+{"id": "wice-claim-dev-dev02950-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3]}"}
+{"id": "wice-claim-dev-dev03307-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00126-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0]}"}
+{"id": "wice-claim-dev-dev00156-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 2]}"}
+{"id": "wice-claim-dev-dev02126-oracle", "text": "{\"label\": \"supported\", \"evidence\": [0, 7, 9]}"}
+{"id": "wice-claim-dev-dev01868-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [7, 15]}"}
+{"id": "wice-claim-dev-dev00005-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev00279-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev00219-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [11, 12]}"}
+{"id": "wice-claim-dev-dev02191-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1, 2, 3]}"}
+{"id": "wice-claim-dev-dev02544-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03793-oracle", "text": "{\"label\": \"not_supported\", \"evidence\": []}"}
+{"id": "wice-claim-dev-dev03583-oracle", "text": "{\"label\": \"supported\", \"evidence\": [5, 6, 7]}"}
+{"id": "wice-claim-dev-dev02199-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [8]}"}
+{"id": "wice-claim-dev-dev02401-oracle", "text": "{\"label\": \"supported\", \"evidence\": [4, 6, 7]}"}
+{"id": "wice-claim-dev-dev01883-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [1]}"}
+{"id": "wice-claim-dev-dev02478-oracle", "text": "{\"label\": \"partially_supported\", \"evidence\": [0, 7, 8]}"}
