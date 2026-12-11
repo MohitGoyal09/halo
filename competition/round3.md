@@ -72,3 +72,13 @@ Members on test, each alone: C8 0.765, C10 0.761, C9 0.726, GRPO-v2 0.726, C6 0.
 score above the vote on test, but both failed the dev rule (0.699, 0.709); switching to either now would be choosing
 on test, so E7 ships as pre-registered. E7 does not lower false assurance (45/247, the same count as SFT-v2); its gain
 is in macro-F1, accuracy and supported recall.
+
+## Addendum (2026-12-11, before any number was computed for it): E7-S, a stricter vote for "supported"
+
+E7-S(k): output "supported" only if at least k of the 7 members say "supported"; otherwise take the majority among
+the members' non-"supported" labels (ties to the first member, C6). k = 4 is plain E7.
+Choice of k (fixed now): among k in {5, 6, 7}, the one with the highest dev macro-F1 among those whose dev false
+assurance is at most 0.120 (the base model's dev FA, so "safer than base" becomes the target); if none reaches 0.120,
+the k with the lowest dev FA. Then ONE test computation of E7-S(k*) from the members' saved test predictions of the
+E7 run. E7-S replaces E7 only if its dev macro-F1 is at least E7's dev macro-F1 minus 0.020 (0.718); otherwise E7
+stays and E7-S is reported as an exploratory operating point.
