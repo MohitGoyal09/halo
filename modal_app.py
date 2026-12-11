@@ -483,7 +483,13 @@ def eval_ensemble_remote(split: str = "claim_test") -> str:
                         "--out", "/tmp/pc_eval"], cwd="/root", capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(r.stderr[-3000:])
-    return r.stdout.strip().splitlines()[-1]
+    line = r.stdout.strip().splitlines()[-1]
+    Path("/mnt/halo/results").mkdir(parents=True, exist_ok=True)  # survives a dropped local client
+    Path(f"/mnt/halo/results/E7_{split}.json").write_text(line)
+    for f in Path("/tmp/pc_eval").glob("preds_*"):
+        Path("/mnt/halo/results", f.name).write_text(f.read_text())
+    volume.commit()
+    return line
 
 
 @app.local_entrypoint()
