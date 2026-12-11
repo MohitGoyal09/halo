@@ -114,3 +114,16 @@ k=8 0.744 / FA 0.094. Only k=8 meets FA <= 0.115, so k* = 8, dev macro-F1 0.744 
 and is NOT run on test (no extra test look). E7-S stays the shipped system. E7 / E7-S test repeats from the saved
 member predictions: E7 0.756, 0.756, 0.760; E7-S 0.748 (run 1; run 2 identical predictions), 0.751 (run 3);
 FA 33, 33, 32 of 247.
+
+### Claude baselines (2026-12-12; Anthropic SDK, exact task prompt, effort medium, no fallback; 0 refusals)
+
+| System | Set | macro-F1 | acc | FA | supported recall |
+|---|---|---|---|---|---|
+| claude-haiku-5-5 | dev | 0.744 | 0.774 | 0.073 | 0.67 |
+| claude-haiku-5-5 | test | 0.723 [0.657, 0.775] | 0.777 | 0.069 | 0.63 |
+| claude-opus-5-5 | dev | 0.754 | 0.782 | 0.103 | 0.76 |
+| claude-opus-5-5 | test | 0.756 [0.693, 0.808] | 0.796 | 0.097 | 0.71 |
+| ours, E7-S (mean of 3) | test | 0.749 | 0.783 | 0.132 | 0.77 |
+
+Claude Opus 5.5 is the strongest single system on test; E7-S is within its interval on macro-F1 (0.749 vs 0.756) with
+higher recall and higher false assurance.
