@@ -186,11 +186,15 @@ def smoke() -> None:
 
 @app.local_entrypoint()
 def sft(run: str = "sft-v1", smoke: bool = False, epochs: float = 0.0, model: str = "",
-        dataset: str = "sft_train.jsonl", seed: int = -1) -> None:
+        dataset: str = "sft_train.jsonl", seed: int = -1, assistant_marker: str = "") -> None:
     """--model swaps the base (e.g. Qwen/Qwen3-8B, same tokenizer family as the data budgets); --seed sets the
-    training seed (config default 0)."""
+    training seed (config default 0); --assistant-marker sets the chat-template text before assistant content
+    (needed for non-Qwen bases, e.g. Llama 3)."""
+    ov = {"seed": seed} if seed >= 0 else {}
+    if assistant_marker:
+        ov["assistant_message_template"] = assistant_marker.encode().decode("unicode_escape")
     rc = train_remote.remote("sft", run, dataset, base_model=model or None, smoke=smoke,
-                             epochs=epochs or None, overrides={"seed": seed} if seed >= 0 else None)
+                             epochs=epochs or None, overrides=ov or None)
     print("sft rc", rc)
     if rc:
         raise SystemExit(rc)
