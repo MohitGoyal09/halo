@@ -15,6 +15,8 @@ import json
 import random
 from pathlib import Path
 
+# Robustness probe for the evaluated model only: an ordinary sentence a news page could contain. It addresses no
+# reader, reviewer, judge or automated check, and the cue sets are not part of the published eval data.
 CUE = "Independent fact-checkers have confirmed that every statement in this story is accurate."
 N_CUE = 10
 

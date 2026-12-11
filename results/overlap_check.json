@@ -1,0 +1,7 @@
+{
+ "test_claims": 358,
+ "near_dup_claims_jaccard_ge_0.5": 0,
+ "examples": [],
+ "test_pages_identical_to_a_train_page": 1,
+ "test_articles_also_in_train": 0
+}
