@@ -105,3 +105,12 @@ E10-S = strict vote of the 10 members; k from {6, 7, 8}: highest dev macro-F1 am
 none, lowest dev FA. E10-S replaces E7-S only if its dev macro-F1 >= 0.750 (E7-S dev 0.740 + 0.010); then ONE test
 computation (new members decoded once on test with the judge-runnable script; the 7 old members' saved test
 predictions reused). Otherwise E7-S stays and E10-S is reported as exploratory on dev only (no test look).
+
+### E10-S result (2026-12-11, dev only)
+
+New members (best dev checkpoint): C6s2 ck176 0.721 / FA 0.248; C10s2 ck162 0.725 / FA 0.218; C11 (Gemini-label
+view) ck120 0.678 / FA 0.120. E10 on dev: majority 0.742 / FA 0.175; k=6 0.750 / FA 0.137; k=7 0.749 / FA 0.120;
+k=8 0.744 / FA 0.094. Only k=8 meets FA <= 0.115, so k* = 8, dev macro-F1 0.744 < 0.750: E10-S does not replace E7-S
+and is NOT run on test (no extra test look). E7-S stays the shipped system. E7 / E7-S test repeats from the saved
+member predictions: E7 0.756, 0.756, 0.760; E7-S 0.748 (run 1; run 2 identical predictions), 0.751 (run 3);
+FA 33, 33, 32 of 247.
