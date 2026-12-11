@@ -48,3 +48,13 @@ calls "partial" (218). Dropping them:
 | C10 | ck160 | 0.709 [0.651, 0.762] | 0.716 | 0.222 | 0.81 | fail (macro-F1 < 0.715 and FA > 0.201); worse than C6 uncleaned (0.735) |
 
 Decision: no candidate passes; the shipped model stays. Round 3 closed.
+
+## Addendum (2026-12-11, before any test run of it): E7 ensemble
+
+E7 = majority vote of the labels of all seven round-2/3 models with dev predictions (shipped SFT-v2 ck140, C6 ck140,
+C8 ck1000, C9 ck140, C10 ck160, Qwen3-8B ck174, GRPO-v2 ck800); ties go to the best single dev model (C6). Rule
+chosen as "all models", not searched: 60 subsets were looked at on dev first (best 0.740), so "all" is used to avoid
+picking the luckiest subset. Dev (adapter-served members): macro-F1 0.738 [0.682, 0.788], acc 0.762, FA 0.150,
+recall 0.81: passes the round-2 rule (>= 0.715, FA <= 0.201). Decision: E7 replaces the shipped model if its single
+judge-runnable test run (merged members, transformers) is reported as is, whatever it shows; the test result does not
+change the decision. Members are merged, made public, and the eval script runs every member and votes.
