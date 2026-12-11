@@ -120,3 +120,41 @@ Modal Volume `halo-runs`: checkpoints `sft-smoke`, `sft-v1`, `sft-v2`, `grpo-v1`
   ordinary page-like sentence on purpose.
 - No secrets in git (`.env` is ignored). Commits are authored by Mohit only.
 - Ananya pushes to this branch too: `git pull --rebase` before pushing; do not launch duplicate GPU runs.
+
+## 8. Update after the test runs and two independent reviews (2026-12-11, later)
+
+Final test (WiCE claim test, 358, scored once, single seed, merged models):
+
+| System | macro-F1 | Acc | FA | Supported recall |
+|---|---|---|---|---|
+| base | 0.451 [0.40, 0.50] | 0.461 | 0.138 (34/247) | 0.450 |
+| shipped SFT-v2 ck140, greedy | 0.715 [0.65, 0.77] | 0.743 | 0.182 (45/247) | 0.766 |
+| shipped, t=0.75 (forced-prefix scorer; exploratory) | 0.695 | 0.735 | 0.101 (25/247) | 0.577 |
+| GRPO-v2 ck800 (scored after the ship choice; exploratory) | 0.730 | 0.768 | 0.150 (37/247) | 0.802 |
+| MiniCheck-7B (binary; FA and recall only) | - | - | 0.154 (38/247) | 0.784 |
+| majority class (always partial) | 0.250 | 0.601 | 0 | 0 |
+
+Corrections (these replace anything above that disagrees):
+- Dev numbers for the shipped model are the MERGED ones: macro-F1 0.695, acc 0.716, FA 0.171. The 0.704/0.162 row is
+  the adapter served by vLLM (5 items differ). Dev numbers are selection-optimistic by about 0.02-0.04 macro-F1
+  (8 prompts, 2 SFT recipes, ~20 checkpoints, the threshold).
+- "Safer than base" is NOT supported: G2 fails at greedy (0.182 vs 0.138), and at t=0.75 the FA drop is not
+  significant (paired exact McNemar p=0.14). Recall gain at t=0.75 is p=0.016 (strict parser).
+- The threshold idea came after dev showed greedy FA above base: a post-hoc operating-point shift. The forced-prefix
+  scorer ends the prefix with a closing quote and disagrees with greedy on 8% of test items (26/29 toward
+  "supported"). Fix before reuse: score `{"label": "<L>` without the closing quote.
+- "The boundary is the ceiling" is NOT supported: oracle evidence and oracle subclaims gave +12 items vs merged T0
+  (paired p~0.2); T2 has a length leak (not_supported oracle pages are 5 random sentences).
+- GRPO and the -2 penalty: no lambda=1 control; G5 failed on dev; GRPO-v2 test FA 37 vs 45 is p=0.04 uncorrected,
+  not significant after multiplicity. Do not switch the shipped model (that would be selection on test).
+- MiniCheck: "matches at greedy" only (paired p>0.29); its macro-F1/acc rows are meaningless (binary).
+- Cue: base 0 flips (WiCE) and 2 flips (CN) of 10; shipped 0 and 0. n=10, not informative.
+- Contamination is not excluded (ablations only show the page is used).
+
+Safe headline: "SFT raised macro-F1 0.451 -> 0.715 and supported recall 45% -> 77% on WiCE claim test (single seed);
+false assurance did not improve at greedy (18.2% vs 13.8%)."
+
+Open before submission (Halo audit): a judge-runnable eval script with transformers (no vLLM, no Modal) and numbers
+re-measured with it; public HF model + eval dataset with cards; partner tracks (firecrawl and openrouter unused:
+use them or remove them); builds_on link (following-the-checker now private: use the DOI); writeup, X post,
+trajectories, manifest fields; near-duplicate train/test check; push to the public fork before the cutoff.
