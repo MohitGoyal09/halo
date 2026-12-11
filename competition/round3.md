@@ -58,3 +58,17 @@ picking the luckiest subset. Dev (adapter-served members): macro-F1 0.738 [0.682
 recall 0.81: passes the round-2 rule (>= 0.715, FA <= 0.201). Decision: E7 replaces the shipped model if its single
 judge-runnable test run (merged members, transformers) is reported as is, whatever it shows; the test result does not
 change the decision. Members are merged, made public, and the eval script runs every member and votes.
+
+### E7 result (2026-12-11, the single pre-registered test run; judge-runnable script, merged members, transformers)
+
+| System (WiCE claim test, 358) | macro-F1 | acc | FA | supported recall |
+|---|---|---|---|---|
+| base Qwen3-4B | 0.447 | 0.455 | 0.146 | 0.46 |
+| shipped SFT-v2 (until now) | 0.711 (one run; mean of 3: 0.716) | 0.740 | 0.182 | 0.77 |
+| gemini-pro-latest (reference) | 0.725 | 0.777 | 0.036 | 0.57 |
+| **E7 vote of 7 members** | **0.756 [0.699, 0.805]** | **0.785** | 0.182 (45/247) | **0.88** |
+
+Members on test, each alone: C8 0.765, C10 0.761, C9 0.726, GRPO-v2 0.726, C6 0.717, 8B 0.716, SFT-v2 0.711. C8 and C10
+score above the vote on test, but both failed the dev rule (0.699, 0.709); switching to either now would be choosing
+on test, so E7 ships as pre-registered. E7 does not lower false assurance (45/247, the same count as SFT-v2); its gain
+is in macro-F1, accuracy and supported recall.
