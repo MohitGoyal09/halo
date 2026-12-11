@@ -53,3 +53,11 @@ Decision: no candidate passes; the shipped model stays (rule 4). Round 2 is a ne
 epochs, voting, more GRPO and synthetic near-miss data did not move the supported/partial boundary on dev.
 Note: C1 first scored 0/349 because Qwen3-8B's template opens every answer with an empty think block; the parser now
 drops an empty think block (the 4B never emits one) and C1 was rescored from its saved predictions.
+
+## Addendum (2026-12-11, before C6 ran): C6 fact-by-fact checking
+
+| C6 | Qwen3-4B, 2 epochs, the same WiCE train rows (4,633) but the target first checks each fact (WiCE subclaim text, subclaim label, smallest visible evidence set), then gives the final label by WiCE's rule | the model judges the whole claim at once and misses the one fact that differs (e.g. "RAN" vs "Department of Defense") | dev macro-F1 +0.02 or more; fewer partial -> supported errors | ~$4 |
+
+Same decision rule (dev macro-F1 >= 0.715, FA <= 0.201). Built by `partial_credit/build_structured.py`; prompt
+`task.SYSTEM_STRUCTURED` (not searched; written once). Decoding up to 768 new tokens. The final label and evidence are
+scored exactly as before; the checks are only validated for format.

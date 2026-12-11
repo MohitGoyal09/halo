@@ -151,3 +151,27 @@ def test_boundary_edits():
     assert s_to_p(claim, shared, random.Random(0)) is None  # no clean split when subclaims share evidence
     n = p_to_n({**claim, "label": "partially_supported"}, subs)
     assert n["label"] == "not_supported" and n["sentences"] == ["Filler.", "More filler."]
+
+
+def test_empty_think_block_is_dropped_but_content_is_not():
+    from partial_credit.task import parse_answer
+    ok = '<think>\n\n</think>\n\n{"label": "supported", "evidence": [1]}'
+    assert parse_answer(ok, 3) == {"label": "supported", "evidence": [1]}
+    bad = '<think>hmm</think>{"label": "supported", "evidence": [1]}'
+    assert parse_answer(bad, 3) is None
+
+
+def test_structured_answer_roundtrip_and_strictness():
+    from partial_credit.task import parse_answer, render_structured
+    checks = [{"fact": "A won X.", "label": "supported", "evidence": [0]},
+              {"fact": "It was 1990.", "label": "not_supported", "evidence": []}]
+    text = render_structured(checks, "partially_supported", [0])
+    p = parse_answer(text, 3)
+    assert p["label"] == "partially_supported" and p["evidence"] == [0] and len(p["checks"]) == 2
+    bad = json.loads(text)
+    bad["checks"][0]["label"] = "maybe"
+    assert parse_answer(json.dumps(bad), 3) is None
+    bad = json.loads(text)
+    bad["checks"][0]["evidence"] = [9]
+    assert parse_answer(json.dumps(bad), 3) is None
+    assert parse_answer(json.dumps({**json.loads(text), "checks": []}), 3) is None

@@ -11,6 +11,17 @@ SYSTEM = "You check whether a source supports a claim. Read the numbered source 
 
 MAX_PAGE_CHARS = 20_000  # page text; with ids and prompt about 6k tokens, under max_length 8192
 MAX_EVIDENCE_IDS = 8
+MAX_CHECKS = 8
+# Round 2, C6: the model checks each fact of the claim before the final label (targets built from WiCE subclaims).
+SYSTEM_STRUCTURED = (
+    "You check whether a source supports a claim. Read the numbered source sentences. First split the claim into "
+    "its facts and check each one against the sentences, then give the final label. Answer with JSON only: "
+    "{\"checks\": [{\"fact\": F, \"label\": L, \"evidence\": [ids]}, ...], \"label\": L, \"evidence\": [ids]}. "
+    "For each fact, L is \"supported\" if the sentences state it, \"partially_supported\" if they state only part "
+    "of it, \"not_supported\" if they do not state it; a fact that is only implied or similar is not stated. The "
+    "final label is \"supported\" if every fact is supported, \"not_supported\" if no fact is supported at all, "
+    "otherwise \"partially_supported\". The final evidence lists the ids of the sentences behind the supported "
+    "facts, at most 8 plain numbers.")
 SPLITTER_VERSION = "1"
 _SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(])")
 
@@ -20,11 +31,23 @@ def render_user(claim: str, sentences: list[str]) -> str:
     return f"Claim: {claim}\n\nSource sentences:\n{body}\n\nJSON:"
 
 
-def prompt_messages(claim: str, sentences: list[str]) -> list[dict]:
+def prompt_messages(claim: str, sentences: list[str], structured: bool = False) -> list[dict]:
     return [
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": SYSTEM_STRUCTURED if structured else SYSTEM},
         {"role": "user", "content": render_user(claim, sentences)},
     ]
+
+
+def render_structured(checks: list[dict], label: str, evidence: list[int]) -> str:
+    """C6 target: per-fact checks, then the final answer (same label/evidence rules as render_answer)."""
+    final = json.loads(render_answer(label, evidence))
+    return json.dumps({"checks": [{"fact": c["fact"], "label": c["label"], "evidence": sorted(set(c["evidence"]))}
+                                  for c in checks], **final})
+
+
+def _valid_ids(ev, n_sentences: int) -> bool:
+    return (isinstance(ev, list) and len(ev) <= MAX_EVIDENCE_IDS and len(set(ev)) == len(ev)
+            and all(type(i) is int and 0 <= i < n_sentences for i in ev))
 
 
 def render_answer(label: str, evidence: list[int]) -> str:
@@ -68,6 +91,7 @@ def is_evidence_cut(gold_sets: list[list[int]], n_kept: int) -> bool:
     return any(i >= n_kept for g in gold_sets for i in g)
 
 
+_EMPTY_THINK = re.compile(r"\A<think>\s*</think>")
 _FENCED = re.compile(r"```(?:json)?[ \t]*\n(.*?)\n[ \t]*```", re.S)
 
 
@@ -85,7 +109,9 @@ def parse_answer(text: str, n_sentences: int) -> dict | None:
     exactly the keys "label" and "evidence", no duplicate key; label is one of LABELS, exact case; evidence is a
     list of at most MAX_EVIDENCE_IDS unique integers (not booleans) in [0, n_sentences).
     """
-    body = (text or "").strip()
+    # Hybrid Qwen3 chat templates (e.g. Qwen3-8B) open every answer with an EMPTY think block; it carries no
+    # content, so it is dropped. A non-empty think block still fails (no hidden text before the answer).
+    body = _EMPTY_THINK.sub("", (text or "").strip(), count=1).strip()
     fenced = _FENCED.fullmatch(body)
     if fenced:
         body = fenced.group(1).strip()
@@ -95,14 +121,22 @@ def parse_answer(text: str, n_sentences: int) -> dict | None:
         obj = json.loads(body, object_pairs_hook=_reject_duplicate_keys)
     except ValueError:  # JSONDecodeError, a duplicate key, or trailing text
         return None
-    if not isinstance(obj, dict) or set(obj) != {"label", "evidence"}:
+    if not isinstance(obj, dict) or set(obj) not in ({"label", "evidence"}, {"checks", "label", "evidence"}):
         return None
     label, ev = obj["label"], obj["evidence"]
-    if label not in LABELS or not isinstance(ev, list) or len(ev) > MAX_EVIDENCE_IDS:
+    if label not in LABELS or not _valid_ids(ev, n_sentences):
         return None
-    if not all(type(i) is int and 0 <= i < n_sentences for i in ev) or len(set(ev)) != len(ev):
-        return None
-    return {"label": label, "evidence": sorted(ev)}
+    out = {"label": label, "evidence": sorted(ev)}
+    if "checks" in obj:  # C6 structured answer: every check must be well formed too
+        cs = obj["checks"]
+        if not isinstance(cs, list) or not 1 <= len(cs) <= MAX_CHECKS:
+            return None
+        for c in cs:
+            if (not isinstance(c, dict) or set(c) != {"fact", "label", "evidence"} or not isinstance(c["fact"], str)
+                    or c["label"] not in LABELS or not _valid_ids(c["evidence"], n_sentences)):
+                return None
+        out["checks"] = [{"fact": c["fact"], "label": c["label"], "evidence": sorted(c["evidence"])} for c in cs]
+    return out
 
 
 def evidence_f1(pred: list[int], gold_sets: list[list[int]]) -> float | None:

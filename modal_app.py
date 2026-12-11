@@ -249,7 +249,7 @@ def evaluate(system: str, base: str = BASE, adapter_run: str = "", sets: str = "
 
 
 @app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=3 * 3600)
-def select_remote(adapters: list[str], base: str = BASE) -> dict[str, list[dict]]:
+def select_remote(adapters: list[str], base: str = BASE, structured: bool = False) -> dict[str, list[dict]]:
     """Greedy claim-dev answers for several LoRA checkpoints, loading the base model once. Dev only."""
     from vllm import LLM, SamplingParams
     from vllm.lora.request import LoRARequest
@@ -258,8 +258,8 @@ def select_remote(adapters: list[str], base: str = BASE) -> dict[str, list[dict]
     rows = [json.loads(l) for l in open("/root/pc/data/eval_claim_dev.jsonl")]
     llm = LLM(model=base, enable_lora=True, max_lora_rank=64, max_loras=1, max_model_len=12288, seed=0,
               gpu_memory_utilization=0.9)
-    sp = SamplingParams(temperature=0.0, max_tokens=256, seed=0)
-    msgs = [prompt_messages(r["claim"], r["sentences"]) for r in rows]
+    sp = SamplingParams(temperature=0.0, max_tokens=768 if structured else 256, seed=0)
+    msgs = [prompt_messages(r["claim"], r["sentences"], structured=structured) for r in rows]
     out = {}
     for i, ad in enumerate(adapters, start=1):
         res = llm.chat(msgs, sp, lora_request=LoRARequest(ad, i, _adapter_dir(ad)))
@@ -268,12 +268,12 @@ def select_remote(adapters: list[str], base: str = BASE) -> dict[str, list[dict]
 
 
 @app.local_entrypoint()
-def select(run: str = "sft-v1", steps: str = "20,40,60,80,87", base: str = BASE) -> None:
+def select(run: str = "sft-v1", steps: str = "20,40,60,80,87", base: str = BASE, structured: bool = False) -> None:
     """Score each checkpoint of `run` on claim dev; append one metrics row each (system <run>-ck<step>)."""
     import datetime as dt
     from partial_credit.metrics import score
     ads = [f"{run}/checkpoint-{s}" for s in steps.split(",")]
-    preds = select_remote.remote(ads, base)
+    preds = select_remote.remote(ads, base, structured)
     gold = [json.loads(l) for l in open("data/eval_claim_dev.jsonl")]
     when = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     with open("results/metrics.jsonl", "a") as f:
