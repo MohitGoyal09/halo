@@ -476,6 +476,25 @@ E7_MERGED = ["sft-c6_checkpoint-140:s", "sft-v2_checkpoint-140", "grpo-c8_checkp
              "sft-c10_checkpoint-160:s", "sft-8b_checkpoint-174", "grpo-v2_checkpoint-800"]  # order = eval_ensemble.MEMBERS
 
 
+@app.function(image=halo_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=3600)
+def eval_base_via_ensemble_remote(split: str = "claim_test") -> str:
+    """The base model through the same judge command: one member, plain vote (--supported-votes 0)."""
+    r = subprocess.run(["python", "-m", "partial_credit.eval_ensemble", "--split", split, "--members",
+                        "Qwen/Qwen3-4B-Instruct-2507", "--supported-votes", "0", "--out", "/tmp/pc_eval"],
+                       cwd="/root", capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(r.stderr[-3000:])
+    return r.stdout.strip().splitlines()[-1]
+
+
+@app.local_entrypoint()
+def eval_base_via_ensemble() -> None:
+    line = eval_base_via_ensemble_remote.remote()
+    with open("results/eval_ensemble.jsonl", "a") as f:
+        f.write(line + "\n")
+    print(line[:600])
+
+
 @app.function(image=halo_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=6 * 3600)
 def eval_ensemble_remote(split: str = "claim_test") -> str:
     """E7 with the judge-runnable script, members read from the merged weights on the Volume."""
