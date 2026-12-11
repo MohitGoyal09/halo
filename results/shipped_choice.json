@@ -1,0 +1,1 @@
+{"shipped": "sft-v2-ck140", "merged": "/mnt/halo/merged/sft-v2_checkpoint-140", "threshold": 0.75, "threshold_rule": "dev FA <= base dev FA 0.120 (t=0.75: FA 0.111, recall 0.600, macro-F1 0.669)", "fixed_on": "claim_dev", "fixed_before_test": true, "date": "2026-12-11"}
