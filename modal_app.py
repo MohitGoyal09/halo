@@ -485,9 +485,13 @@ def eval_ensemble_remote(split: str = "claim_test") -> str:
         raise RuntimeError(r.stderr[-3000:])
     line = r.stdout.strip().splitlines()[-1]
     Path("/mnt/halo/results").mkdir(parents=True, exist_ok=True)  # survives a dropped local client
-    Path(f"/mnt/halo/results/E7_{split}.json").write_text(line)
+    import time as _t
+    tag = _t.strftime("%Y%m%d-%H%M%S")  # one folder per run: repeats keep their own member predictions
+    d = Path("/mnt/halo/results", f"E7_{split}_{tag}")
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "metrics.json").write_text(line)
     for f in Path("/tmp/pc_eval").glob("preds_*"):
-        Path("/mnt/halo/results", f.name).write_text(f.read_text())
+        (d / f.name).write_text(f.read_text())
     volume.commit()
     return line
 

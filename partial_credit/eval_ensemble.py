@@ -56,14 +56,32 @@ def generate(model_id: str, rows: list[dict], batch: int, structured: bool) -> d
     return out
 
 
-def vote(rows: list[dict], member_preds: list[dict[str, str]]) -> dict[str, str]:
-    """Majority label over members whose answer parses; ties (and no valid answer) go to the first member."""
+SUPPORTED_VOTES = 5  # E7-S: "supported" needs at least 5 of 7 members (chosen on dev by a pre-registered rule)
+
+
+def vote(rows: list[dict], member_preds: list[dict[str, str]], supported_votes: int | None = None) -> dict[str, str]:
+    """Majority label over members whose answer parses; ties (and no valid answer) go to the first member.
+
+    With supported_votes=k (E7-S), "supported" is output only when at least k members say it; otherwise the label is
+    the majority among the members' other labels (ties to the earliest member holding one of the tied labels).
+    """
     from partial_credit.task import parse_answer, render_answer
     out = {}
     for r in rows:
         labels = [(parse_answer(p.get(r["id"], ""), len(r["sentences"])) or {}).get("label") for p in member_preds]
-        c = Counter(x for x in labels if x).most_common()
-        lab = c[0][0] if c and (len(c) == 1 or c[0][1] > c[1][1]) else labels[0]
+        if supported_votes is None:
+            c = Counter(x for x in labels if x).most_common()
+            lab = c[0][0] if c and (len(c) == 1 or c[0][1] > c[1][1]) else labels[0]
+        elif sum(x == "supported" for x in labels) >= supported_votes:
+            lab = "supported"
+        else:
+            c = Counter(x for x in labels if x and x != "supported").most_common()
+            if not c:
+                lab = "partially_supported"
+            elif len(c) == 1 or c[0][1] > c[1][1]:
+                lab = c[0][0]
+            else:
+                lab = next(x for x in labels if x in (c[0][0], c[1][0]))
         out[r["id"]] = render_answer(lab or "partially_supported", [])
     return out
 
@@ -75,6 +93,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0, help="bootstrap seed only")
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--members", default="", help="override: comma list of model_id[:s] (s = structured)")
+    ap.add_argument("--supported-votes", type=int, default=SUPPORTED_VOTES, help="0 = plain majority (E7)")
     a = ap.parse_args()
     from partial_credit.metrics import score
 
@@ -92,14 +111,16 @@ def main() -> None:
                                                                    for i, t in p.items()))
         m = score(rows, p, seed=a.seed, n_boot=200)
         per[model_id] = {k: m[k] for k in keep}
-    ens = vote(rows, preds)
-    res = score(rows, ens, seed=a.seed)
-    line = {"model": "E7 vote of " + ",".join(m for m, _ in members), "split": a.split, "decoding": "greedy",
+    plain = score(rows, vote(rows, preds), seed=a.seed, n_boot=200)
+    k = a.supported_votes or None
+    res = score(rows, vote(rows, preds, k), seed=a.seed)
+    line = {"model": f"E7-S (supported needs {k} votes)" if k else "E7 majority vote", "split": a.split,
+            "members_list": [m for m, _ in members], "decoding": "greedy",
             "seed": a.seed, "minutes": round((time.time() - t0) / 60, 1),
             **{k: res[k] for k in ("n", *keep, "fa_count", "supported_count", "macro_f1_ci95",
                                    "false_assurance_rate_ci95", "confusion")},
-            "members": per}
-    (out / f"metrics_E7_{a.split}.json").write_text(json.dumps(line, indent=1))
+            "plain_majority": {x: plain[x] for x in keep}, "members": per}
+    (out / f"metrics_E7S_{a.split}.json").write_text(json.dumps(line, indent=1))
     print(json.dumps(line))
 
 

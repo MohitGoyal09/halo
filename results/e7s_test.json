@@ -1,0 +1,35 @@
+{
+ "system": "E7-S k=5",
+ "set": "claim_test",
+ "macro_f1": 0.7477198444728086,
+ "accuracy": 0.7821229050279329,
+ "false_assurance_rate": 0.13360323886639677,
+ "supported_recall": 0.7747747747747747,
+ "fa_count": [
+  33,
+  247
+ ],
+ "supported_count": [
+  86,
+  111
+ ],
+ "macro_f1_ci95": [
+  0.6884193109313218,
+  0.8003047920733128
+ ],
+ "false_assurance_rate_ci95": [
+  0.09274193548387097,
+  0.17670682730923695
+ ],
+ "confusion": {
+  "not_supported->not_supported": 24,
+  "not_supported->partially_supported": 6,
+  "not_supported->supported": 2,
+  "partially_supported->not_supported": 14,
+  "partially_supported->partially_supported": 170,
+  "partially_supported->supported": 31,
+  "supported->not_supported": 1,
+  "supported->partially_supported": 24,
+  "supported->supported": 86
+ }
+}

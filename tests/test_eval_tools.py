@@ -194,3 +194,15 @@ def test_ensemble_vote_majority_and_ties():
     out = vote(rows, [m1, m2, m3])
     assert json.loads(out["r0"])["label"] == S          # 2 of 3
     assert json.loads(out["r1"])["label"] == N          # 1-1 tie (third unparsed) -> first member
+
+
+def test_strict_supported_vote():
+    from partial_credit.eval_ensemble import vote
+    rows = [row(0, S)]
+    sup, par, no = render_answer(S, [0]), render_answer(P, [0]), render_answer(N, [])
+    four = [{"r0": x} for x in (sup, sup, sup, sup, par, par, no)]
+    assert json.loads(vote(rows, four)["r0"])["label"] == S             # plain majority
+    assert json.loads(vote(rows, four, 5)["r0"])["label"] == P          # 4 < 5: majority of the rest
+    five = [{"r0": x} for x in (sup, sup, sup, sup, sup, no, par)]
+    assert json.loads(vote(rows, five, 5)["r0"])["label"] == S
+    assert json.loads(vote(rows, five, 6)["r0"])["label"] == N          # rest tie 1-1 -> earliest member (no)
