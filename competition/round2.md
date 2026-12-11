@@ -99,3 +99,14 @@ never punished hard. The shipped model stays. Round 2 is closed: 7 candidates, n
 | C8 | merged C6 ck140 + one offline GRPO round on the SAME C6 samples as C7, reward changed in one place: "partially_supported" on a gold not_supported claim costs -1.5 instead of -1 (false "supported" stays -2) | C7 drifted to "partial" because it was the answer never punished hard; a cost on lazy "partial" removes that safe harbor | dev macro-F1 >= 0.715 with FA <= 0.201 | ~$3 |
 
 Same decision rule; checkpoint chosen by dev macro-F1 among those with FA <= 0.201.
+
+### C8 result (2026-12-11)
+
+| Checkpoint | dev macro-F1 | acc | FA | recall | not -> partial |
+|---|---|---|---|---|---|
+| ck1000 (best with FA <= 0.201) | 0.699 [0.636, 0.758] | 0.742 | 0.145 | 0.77 | 23 |
+| ck1038 (end) | 0.694 | 0.736 | 0.145 | 0.76 | 23 |
+
+Verdict: fails (0.699 < 0.715). The -1.5 cost on lazy "partial" helped against C7 (macro-F1 0.676 -> 0.699,
+not -> partial 27 -> 23) and gives the highest dev accuracy and the lowest FA of any model so far (0.742, 0.145),
+but not_supported is still under-predicted and macro-F1 stays below the bar. Shipped model stays.
