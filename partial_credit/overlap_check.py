@@ -1,7 +1,8 @@
 """Train/test overlap check (Halo: judges check duplicates). Usage:
   python -m partial_credit.overlap_check --wice path/to/wice > results/overlap_check.json
 Near-duplicate claims: word 3-gram Jaccard >= 0.5 between any WiCE claim-test claim and any train claim or subclaim;
-also identical evidence pages (first 300 characters) and shared Wikipedia articles.
+also identical evidence pages (first 300 characters), shared Wikipedia articles, and shared long page sentences
+(80+ characters): the share of a test page's long sentences that also appear on some train page.
 """
 from __future__ import annotations
 
@@ -35,9 +36,16 @@ def main() -> None:
     page = lambda r: " ".join(r["evidence"] if isinstance(r["evidence"], list) else [r["evidence"]])[:300]  # noqa: E731
     train_pages = {page(r) for r in train}
     train_titles = {r["meta"]["claim_title"] for r in train}
+    sents = lambda r: {x.strip() for x in (r["evidence"] if isinstance(r["evidence"], list) else [r["evidence"]])  # noqa: E731
+                       if len(x.strip()) >= 80}
+    train_sents = set().union(*(sents(r) for r in train))
+    share = [len(s & train_sents) / len(s) for s in map(sents, test) if s]
     print(json.dumps({"test_claims": len(test), f"near_dup_claims_jaccard_ge_{a.threshold}": len(hits),
                       "examples": hits[:5], "test_pages_identical_to_a_train_page": sum(page(r) in train_pages for r in test),
-                      "test_articles_also_in_train": sum(r["meta"]["claim_title"] in train_titles for r in test)}, indent=1))
+                      "test_articles_also_in_train": sum(r["meta"]["claim_title"] in train_titles for r in test),
+                      "test_pages_sharing_ge_20pct_long_sentences": sum(x >= 0.2 for x in share),
+                      "test_pages_sharing_ge_50pct_long_sentences": sum(x >= 0.5 for x in share),
+                      "test_pages_sharing_all_long_sentences": sum(x == 1 for x in share)}, indent=1))
 
 
 if __name__ == "__main__":

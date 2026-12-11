@@ -258,3 +258,15 @@ def test_metrics_extremes():
     s = score(gold, yes_man, n_boot=50)
     assert s["false_assurance_rate"] == 1.0
     assert score(gold, {"a": "```json\n" + perfect["a"] + "\n```\nDone."}, n_boot=10)["parse_fail_rate"] == 1.0
+
+
+def test_reward_rejects_weights_that_invert_the_ranking():
+    import pytest
+    from partial_credit.reward import reward
+    from partial_credit.task import render_answer
+    ok = render_answer("not_supported", [])
+    with pytest.raises(ValueError):
+        reward(ok, "not_supported", [], 3, False, partial_on_not=1.0)
+    with pytest.raises(ValueError):
+        reward(ok, "not_supported", [], 3, False, w_evidence=-0.1)
+    assert reward(render_answer("partially_supported", [0]), "not_supported", [], 3, False, partial_on_not=-1.5) == -1.5

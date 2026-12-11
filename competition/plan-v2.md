@@ -1,6 +1,6 @@
 # Partial Credit: final idea and study plan (v2, all review fixes applied)
 
-Ananya + Mohit, team of 2. Halo Competition entry, track `ft-hf`, partner tracks `modal`, `firecrawl`, `openrouter`.
+Ananya + Mohit, team of 2. Halo Competition entry, track `ft-hf`, partner track `modal` (firecrawl and openrouter were planned but not used).
 Written 2026-12-10, before any training. This replaces the v1 brief. Section 10 lists every loophole found in review
 and where this plan fixes it.
 

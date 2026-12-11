@@ -17,12 +17,13 @@ Input: a claim and the numbered sentences of a web page (up to 20,000 characters
 
 WiCE claim test (Kamoi et al., EMNLP 2023), 358 claims, full web pages. Our system and the base model are scored
 with the same judge-runnable command (transformers in the Halo 1.3.1 image, greedy decoding; ours 3 runs, base 1); reference models are
-called through their APIs with the same prompt.
+called through their APIs with the same prompt (Claude: Anthropic SDK, effort medium, no fallback model; Gemini:
+  temperature 0), one call per claim, 358 of 358 answered.
 
 | System | macro-F1 | accuracy | false assurance | supported recall |
 |---|---|---|---|---|
 | always "partially supported" (majority class) | 0.250 | 0.601 | 0.000 | 0.00 |
-| Qwen3-4B-Instruct-2507 (base, same prompt) | 0.447 | 0.461 | 0.146 | 0.46 |
+| Qwen3-4B-Instruct-2507 (base, same prompt) | 0.447 | 0.455 | 0.146 | 0.46 |
 | Gemini 3.8 Flash | 0.693 | 0.749 | 0.024 | 0.41 |
 | Claude Haiku 5.5 | 0.723 | 0.777 | 0.069 | 0.63 |
 | Gemini Pro | 0.725 | 0.777 | 0.036 | 0.57 |
@@ -32,12 +33,13 @@ called through their APIs with the same prompt.
 False assurance is the share of partly supported or unsupported claims (247 in test) that a system calls
 "supported". Supported recall is the share of truly supported claims (111) it calls "supported".
 
-- Against the base model: macro-F1 +0.30, accuracy +0.32, supported recall +0.31, and false assurance 0.146 -> 0.132
+- Against the base model: macro-F1 +0.30, accuracy +0.33, supported recall +0.31, and false assurance 0.146 -> 0.132
   (lower, but not significantly: 33 vs 36 of 247).
 - Against frontier models: level with Claude Opus 5.5 on macro-F1 (0.749 vs 0.756; the intervals overlap), above
   Gemini Pro and Claude Haiku 5.5. Opus is safer (false assurance 0.097), and the Gemini models are far more
   cautious (2-4%) but find fewer truly supported claims.
-- E7-S runs: 0.748, 0.748, 0.751. Bootstrap 95% interval of a single run: about +-0.06 (0.688 to 0.800 for run 1).
+- E7-S runs: 0.748, 0.748, 0.751 (runs 1-2 applied the k=5 vote to the saved member answers of two plain-vote runs;
+  run 3 ran the final command end to end). Bootstrap 95% interval of a single run: about +-0.06 (0.688 to 0.800 for run 1).
 
 Reproduce (one GPU; data: the public dataset Rockerleo/partial-credit-wice-eval):
 
@@ -102,11 +104,13 @@ of the WiCE labels.
 ## Data hygiene
 
 - 0 WiCE test claims have word-3-gram Jaccard of 0.5 or more with any training claim or subclaim; 0 test claims come
-  from an article in train; 1 test evidence page is identical to a training page (`python -m
-  partial_credit.overlap_check`).
+  from an article in train; 1 test evidence page is identical to a training page. At the sentence level, 22 test
+  pages share at least 20% of their long sentences (80+ characters) with some training page, 2 share half or more and
+  1 shares all, through different claims about the same subject (`python -m partial_credit.overlap_check`).
 - Gemini and Claude saw only the eval prompts as baselines; gemini-pro-latest also read the training claims to decide
   which ones two members drop. No generated text is in any training row; the GRPO rows hold completions sampled from
-  our own models.
+  our own models; `results/grpo_provenance.json` gives the commands and hashes that rebuild both GRPO files
+  byte-for-byte.
 
 ## Limits
 
@@ -134,8 +138,8 @@ of the WiCE labels.
 - WiCE, github.com/ryokamoi/wice at commit ddeb6c183665e2a20c5f03c5aa07f03888b9870f (annotations ODC-BY; text CC BY-SA
   and Common Crawl terms).
 - bespokelabs/Bespoke-MiniCheck-7B, revision 1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8 (CC BY-NC 4.0), baseline only.
-- gemini-pro-latest, gemini-3.8-flash (Google AI Studio), claude-opus-5-5, claude-haiku-5-5 (Anthropic API), called
-  on 2026-12-11.
+- gemini-pro-latest, gemini-3.8-flash (Google AI Studio; floating aliases, the API returned no version string),
+  claude-opus-5-5, claude-haiku-5-5 (Anthropic API), called on 2026-12-11.
 - False Assurance / Following the Checker (Goyal and Bhattacharya, 2026), doi:10.5281/zenodo.24272376: a 50-item
   Community Notes set used as a supplementary check during development (too small to separate models).
 

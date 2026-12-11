@@ -1,6 +1,9 @@
-"""Judge-runnable eval of the E7 ensemble: each member decodes greedily with transformers, then a majority vote.
+"""Judge-runnable eval of the E7-S ensemble: each member decodes greedily with transformers, then the vote.
 
-    python -m partial_credit.eval_ensemble --out /tmp/pc_eval            # E7, all members from the public HF repos
+    python -m partial_credit.eval_ensemble --out /tmp/pc_eval            # E7-S, all members from the public HF repos
+    python -m partial_credit.eval_ensemble --members Qwen/Qwen3-4B-Instruct-2507 --supported-votes 0   # base model
+
+A cold run downloads about 65 GB of weights (six 8 GB members and one 16 GB member), loaded one at a time.
 
 Members (ties go to the first one): see MEMBERS. A member marked structured answers with per-fact checks
 (task.SYSTEM_STRUCTURED, up to 768 new tokens); only its final label enters the vote. Prints one JSON line with
@@ -59,30 +62,31 @@ def generate(model_id: str, rows: list[dict], batch: int, structured: bool) -> d
 SUPPORTED_VOTES = 5  # E7-S: "supported" needs at least 5 of 7 members (chosen on dev by a pre-registered rule)
 
 
+def _majority(labels: list[str | None], exclude: str | None = None) -> str | None:
+    """Most common parsed label (other than `exclude`); ties go to the earliest member holding a tied label."""
+    c = Counter(x for x in labels if x and x != exclude).most_common()
+    if not c:
+        return None
+    tied = {lab for lab, n in c if n == c[0][1]}
+    return next(x for x in labels if x in tied)
+
+
 def vote(rows: list[dict], member_preds: list[dict[str, str]], supported_votes: int | None = None) -> dict[str, str]:
-    """Majority label over members whose answer parses; ties (and no valid answer) go to the first member.
+    """Majority label over members whose answer parses; ties go to the earliest member holding a tied label.
 
     With supported_votes=k (E7-S), "supported" is output only when at least k members say it; otherwise the label is
-    the majority among the members' other labels (ties to the earliest member holding one of the tied labels).
+    the majority among the members' other labels. The vote outputs a label only (empty evidence). A claim where no
+    member's answer parses gets an empty output, which the metrics score as wrong (as eval_hf does).
     """
     from partial_credit.task import parse_answer, render_answer
     out = {}
     for r in rows:
         labels = [(parse_answer(p.get(r["id"], ""), len(r["sentences"])) or {}).get("label") for p in member_preds]
-        if supported_votes is None:
-            c = Counter(x for x in labels if x).most_common()
-            lab = c[0][0] if c and (len(c) == 1 or c[0][1] > c[1][1]) else labels[0]
-        elif sum(x == "supported" for x in labels) >= supported_votes:
+        if supported_votes and sum(x == "supported" for x in labels) >= supported_votes:
             lab = "supported"
         else:
-            c = Counter(x for x in labels if x and x != "supported").most_common()
-            if not c:
-                lab = "partially_supported"
-            elif len(c) == 1 or c[0][1] > c[1][1]:
-                lab = c[0][0]
-            else:
-                lab = next(x for x in labels if x in (c[0][0], c[1][0]))
-        out[r["id"]] = render_answer(lab or "partially_supported", [])
+            lab = _majority(labels, exclude="supported" if supported_votes else None)
+        out[r["id"]] = render_answer(lab, []) if lab else ""
     return out
 
 
@@ -90,7 +94,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="claim_test")
     ap.add_argument("--out", default="/tmp/pc_eval")
-    ap.add_argument("--seed", type=int, default=0, help="bootstrap seed only")
+    ap.add_argument("--seed", type=int, default=0, help="bootstrap seed only; decoding is greedy, so it does not change predictions")
     ap.add_argument("--batch", type=int, default=4)
     ap.add_argument("--members", default="", help="override: comma list of model_id[:s] (s = structured)")
     ap.add_argument("--supported-votes", type=int, default=SUPPORTED_VOTES, help="0 = plain majority (E7)")
@@ -114,7 +118,9 @@ def main() -> None:
     plain = score(rows, vote(rows, preds), seed=a.seed, n_boot=200)
     k = a.supported_votes or None
     res = score(rows, vote(rows, preds, k), seed=a.seed)
-    line = {"model": f"E7-S (supported needs {k} votes)" if k else "E7 majority vote", "split": a.split,
+    name = (f"single model {members[0][0]}" if len(members) == 1
+            else f"E7-S (supported needs {k} votes)" if k else "E7 majority vote")
+    line = {"model": name, "split": a.split,
             "members_list": [m for m, _ in members], "decoding": "greedy",
             "seed": a.seed, "minutes": round((time.time() - t0) / 60, 1),
             **{k: res[k] for k in ("n", *keep, "fa_count", "supported_count", "macro_f1_ci95",

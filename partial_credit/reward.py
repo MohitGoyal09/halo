@@ -25,10 +25,14 @@ def reward(
     Unparseable: -lam. "supported" on a gold partial or not: -lam. Any other wrong label: -1. Correct
     not_supported: 1.5 with empty evidence, else 1.0. Correct supported or partial: 1 + 0.5 x evidence F1 against
     the best-matching gold set, or 1 alone when the row's evidence was cut by the page cap or it has no gold set.
-    Raises ValueError for lam < 1, where a broken answer would cost less than an ordinary wrong label.
+    partial_on_not: reward for "partially_supported" on a gold not_supported claim (default -1, C8 used -1.5).
+    Raises ValueError for lam < 1 (a broken answer would cost less than an ordinary wrong label), for
+    partial_on_not >= 1 (a wrong answer would score like a right one) and for w_evidence < 0.
     """
     if lam < 1:
         raise ValueError(f"lam={lam} must be at least 1: below it an unparseable answer beats a wrong label")
+    if partial_on_not >= R_CORRECT or w_evidence < 0:
+        raise ValueError(f"partial_on_not={partial_on_not} must be below {R_CORRECT}, w_evidence={w_evidence} >= 0")
     pred = parse_answer(completion, n_sentences)
     if pred is None:
         return -lam

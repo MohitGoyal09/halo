@@ -1,5 +1,8 @@
 # Partial Credit: handoff (2026-12-11, about 03:00 IST)
 
+> Internal working notes, kept for the record and superseded. Numbers here are from the vLLM harness before rounds 2-3;
+> the submitted results are in `competition/WRITEUP.md` and `competition/round3.md`. Partner track used: modal only.
+
 Read this first in a new session. Plan and rules: `competition/plan-v2.md`. Every number below is in
 `results/metrics.jsonl` (latest row per system x set). Nothing here is a projection unless marked.
 

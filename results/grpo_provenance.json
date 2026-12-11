@@ -1,0 +1,17 @@
+{
+ "note": "Offline GRPO rows hold only completions sampled from our own merged SFT models. Rebuilding with the commands below reproduces both files byte-for-byte (checked 2026-12-11). samples_*.jsonl are kept out of git (size); their hashes are listed.",
+ "grpo_offline_v2.jsonl": {
+  "sha256": "2ae6e558d1bd78ef5bac4a13cb4779c0819c9e78c389f161a712d1429b2258bb",
+  "sampled_from": "Rockerleo/partial-credit-qwen3-4b (= /mnt/halo/merged/sft-v2_checkpoint-140)",
+  "sample_cmd": "modal run modal_app.py::sample --base /mnt/halo/merged/sft-v2_checkpoint-140   # k=8, temperature 1.0, limit 1500, shuffle_seed 0",
+  "samples_sha256": "53ae0d45020241451896c143e9a1e551e595d5ef770ba0c64aae0c0f1e1a8982",
+  "build_cmd": "python -m partial_credit.make_grpo_data --prompts data/grpo_prompts.jsonl --samples results/samples_sft-v2_checkpoint-140.jsonl --out data/grpo_offline_v2.jsonl"
+ },
+ "grpo_offline_c8.jsonl": {
+  "sha256": "b7ce49eae88d5791c81b97cb6cdc159e96f855addd03303990055ce8137f7ab0",
+  "sampled_from": "Rockerleo/partial-credit-c6-fact-checks (= /mnt/halo/merged/sft-c6_checkpoint-140)",
+  "sample_cmd": "modal run modal_app.py::sample --base /mnt/halo/merged/sft-c6_checkpoint-140 --structured   # k=8, temperature 1.0, limit 1500, shuffle_seed 0",
+  "samples_sha256": "b041a16826e07b51ec1de152f08cb919d25f745ef784a31d02498d2dfb9cd0b7",
+  "build_cmd": "python -m partial_credit.make_grpo_data --prompts data/grpo_prompts.jsonl --samples results/samples_sft-c6_checkpoint-140.jsonl --structured --partial-on-not -1.5 --out data/grpo_offline_c8.jsonl"
+ }
+}

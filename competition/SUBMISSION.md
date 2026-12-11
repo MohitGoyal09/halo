@@ -25,12 +25,12 @@ rules written before each step (`competition/round2.md`, `competition/round3.md`
 ## Result
 
 macro-F1 on the WiCE claim test (358 claims): 0.447 (base Qwen3-4B) -> 0.749 (E7-S, mean of 3 runs: 0.748, 0.748,
-0.751). One H100, transformers in the Halo 1.3.1 training image, bf16, greedy decoding, batch 4, pages cut at
+0.751; runs 1-2 applied the k=5 vote to saved member answers, run 3 ran the final command end to end). One H100, transformers in the Halo 1.3.1 training image, bf16, greedy decoding, batch 4, pages cut at
 20,000 characters, seed 0, 3 repeats. Single training seed per member.
 
 - false assurance rate (lower is better): 0.146 -> 0.132
 - supported recall: 0.459 -> 0.772
-- accuracy: 0.461 -> 0.783
+- accuracy: 0.455 -> 0.783
 
 References on the same test and prompt: Claude Opus 5.5 0.756, Gemini Pro 0.725, Claude Haiku 5.5 0.723, Gemini
 Flash 0.693. We are level with Opus on macro-F1, not ahead; Opus has lower false assurance (0.097).
@@ -42,7 +42,9 @@ python -m partial_credit.eval_ensemble --out /tmp/pc_eval        # ours: the 7 p
 python -m partial_credit.eval_ensemble --members Qwen/Qwen3-4B-Instruct-2507 --supported-votes 0 --out /tmp/pc_eval   # base
 ```
 
-One GPU (measured on H100), about 35 minutes for the ensemble. Data: the public dataset
+One GPU (measured on H100), about 35 minutes for the ensemble after the weights are downloaded (a cold run fetches
+about 65 GB: six 8 GB members and one 16 GB member, loaded one at a time). `--seed` changes only the bootstrap
+intervals; decoding is greedy. The vote outputs a label only; evidence ids come from each member's answer. Data: the public dataset
 `Rockerleo/partial-credit-wice-eval`. Training: the commands in `finetune.command`, run through `modal_app.py`.
 
 ## What it builds on

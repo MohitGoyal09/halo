@@ -1,10 +1,10 @@
 """Out-of-distribution eval from the False Assurance human-gold set (50 Community Notes claim-page pairs).
 
 Usage:
-  # Preferred: page texts Mohit already cached ({"noteId","url","text"} per line)
-  python -m partial_credit.build_fa_ood --fa path/to/following-the-checker --pages pages.jsonl --out data
+  # Preferred: page texts already cached locally ({"noteId","url","text"} per line)
+  python -m partial_credit.build_fa_ood --fa path/to/false-assurance-data  (doi:10.5281/zenodo.24272376) --pages pages.jsonl --out data
   # Fallback: fetch with Firecrawl (FIRECRAWL_API_KEY), wayback items via archive.org snapshot at note time
-  python -m partial_credit.build_fa_ood --fa path/to/following-the-checker --out data
+  python -m partial_credit.build_fa_ood --fa path/to/false-assurance-data  (doi:10.5281/zenodo.24272376) --out data
 Writes data/eval_fa_gold.jsonl (no gold evidence ids: label metrics only) and data/fa_pages.jsonl (cache).
 VERIFY the Firecrawl endpoint and response shape against their docs before the first run.
 """

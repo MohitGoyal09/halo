@@ -1,4 +1,5 @@
-"""C5: boundary examples built from WiCE TRAIN only (round 2). Usage:
+"""C5: boundary examples built from WiCE TRAIN only (round 2). Not shipped: C5 failed the dev rule, so this has no
+dev/test claim-text filter (build_wice and build_structured do). Usage:
   python -m partial_credit.augment_boundary --wice path/to/wice --base data/sft_train.jsonl --out data/sft_train_c5.jsonl
 
 Two edits of a training page, each with a known new label:

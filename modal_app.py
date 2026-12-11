@@ -14,7 +14,6 @@ Entrypoints (run from repo root). Checkpoints are chosen on claim dev; claim tes
   modal run modal_app.py::evaluate --system grpo-v1 --base /mnt/halo/merged/grpo-v1 [--final]  # the shipped model
   modal run modal_app.py::prompt_search                          # autoresearch: prompts on claim dev
   modal run modal_app.py::push --merged grpo-v1 --repo <hf_user>/partial-credit-qwen3-4b
-Untested scaffold: check each step against Halo docs on first run.
 """
 from __future__ import annotations
 
@@ -193,6 +192,8 @@ def sft(run: str = "sft-v1", smoke: bool = False, epochs: float = 0.0, model: st
     rc = train_remote.remote("sft", run, dataset, base_model=model or None, smoke=smoke,
                              epochs=epochs or None, overrides={"seed": seed} if seed >= 0 else None)
     print("sft rc", rc)
+    if rc:
+        raise SystemExit(rc)
 
 
 @app.local_entrypoint()
@@ -208,6 +209,8 @@ def grpo(run: str = "grpo-v1", base_run: str = "sft-v1", smoke: bool = False,
                              overrides={"max_completion_length": max_completion} if max_completion else None,
                              base_model=f"/mnt/halo/merged/{base_run}", smoke=smoke)
     print("grpo rc", rc)
+    if rc:
+        raise SystemExit(rc)
 
 
 @app.local_entrypoint()
@@ -327,14 +330,18 @@ def label_probs_remote(eval_file: str, base: str = BASE) -> list[dict]:
 
 
 @app.local_entrypoint()
-def label_probs(base: str, name: str, sets: str = "claim_dev") -> None:
-    """Writes results/probs_<name>_<set>.jsonl. Held-out sets only for a model already scored with --final."""
+def label_probs(base: str, name: str, sets: str = "claim_dev", final: bool = False) -> None:
+    """Writes results/probs_<name>_<set>.jsonl. Held-out sets only with --final, for a model already chosen on dev."""
+    held_out = [s for s in sets.split(",") if s != "claim_dev"]
+    if held_out and not final:
+        raise SystemExit(f"{held_out} are held-out sets: pass --final")
     for s in sets.split(","):
         rows = label_probs_remote.remote(f"eval_{s}.jsonl", base)
         Path(f"results/probs_{name}_{s}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         print("wrote", s, len(rows))
 
 
+MINICHECK_REV = "1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8"  # pinned: the repo runs remote code
 MINICHECK = "bespokelabs/Bespoke-MiniCheck-7B"  # strongest small open fact-checker (binary); CC BY-NC 4.0, research use
 MINICHECK_PROMPT = ("Determine whether the provided claim is consistent with the corresponding document. Consistency "
                     "in this context implies that all information presented in the claim is substantiated by the "
@@ -347,7 +354,7 @@ MINICHECK_PROMPT = ("Determine whether the provided claim is consistent with the
 def minicheck_remote(eval_files: list[str]) -> dict[str, list[dict]]:
     """Bespoke-MiniCheck-7B, yes/no per claim and page. Binary: yes -> supported, no -> not fully supported."""
     from vllm import LLM, SamplingParams
-    llm = LLM(model=MINICHECK, max_model_len=16384, seed=0, gpu_memory_utilization=0.9, trust_remote_code=True)
+    llm = LLM(model=MINICHECK, revision=MINICHECK_REV, max_model_len=16384, seed=0, gpu_memory_utilization=0.9, trust_remote_code=True)
     sp = SamplingParams(temperature=0.0, max_tokens=2, seed=0)
     out = {}
     for f in eval_files:

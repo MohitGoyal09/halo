@@ -206,3 +206,18 @@ def test_strict_supported_vote():
     five = [{"r0": x} for x in (sup, sup, sup, sup, sup, no, par)]
     assert json.loads(vote(rows, five, 5)["r0"])["label"] == S
     assert json.loads(vote(rows, five, 6)["r0"])["label"] == N          # rest tie 1-1 -> earliest member (no)
+
+
+def test_vote_tie_goes_to_earliest_tied_member_and_unparsed_scores_wrong():
+    from partial_credit.eval_ensemble import vote
+    rows = [row(0, S)]
+    sup, par, no = render_answer(S, [0]), render_answer(P, [0]), render_answer(N, [])
+    # 3 S, 3 P, 1 N with N first: the tie is S vs P, so N (not tied) must not win
+    seven = [{"r0": x} for x in (no, par, sup, sup, par, sup, par)]
+    assert json.loads(vote(rows, seven)["r0"])["label"] == P
+    # no member parses: empty output, scored as unparsed (wrong), like eval_hf
+    assert vote(rows, [{"r0": "garbage"}, {"r0": ""}])["r0"] == ""
+    assert vote(rows, [{"r0": "garbage"}] * 7, 5)["r0"] == ""
+    # a single member through the vote scores exactly as the member alone
+    one = {"r0": "garbage"}
+    assert score(rows, vote(rows, [one]), n_boot=10)["parse_fail_rate"] == score(rows, one, n_boot=10)["parse_fail_rate"] == 1.0
