@@ -185,8 +185,10 @@ def smoke() -> None:
 
 
 @app.local_entrypoint()
-def sft(run: str = "sft-v1", smoke: bool = False, epochs: float = 0.0) -> None:
-    rc = train_remote.remote("sft", run, "sft_train.jsonl", smoke=smoke, epochs=epochs or None)
+def sft(run: str = "sft-v1", smoke: bool = False, epochs: float = 0.0, model: str = "") -> None:
+    """--model swaps the base (e.g. Qwen/Qwen3-8B, same tokenizer family as the data budgets)."""
+    rc = train_remote.remote("sft", run, "sft_train.jsonl", base_model=model or None, smoke=smoke,
+                             epochs=epochs or None)
     print("sft rc", rc)
 
 
@@ -433,6 +435,37 @@ def eval_hf(models: str = "Qwen/Qwen3-4B-Instruct-2507,Rockerleo/partial-credit-
         with open("results/eval_hf.jsonl", "a") as f:
             f.write(line + "\n")
         print(line[:400])
+
+
+@app.local_entrypoint()
+def vote(base: str, name: str, k: int = 5, temperature: float = 0.7) -> None:
+    """C3 self-consistency on claim dev: k samples, majority label (ties -> greedy answer). Dev only."""
+    import datetime as dt
+    from collections import Counter
+    from partial_credit.metrics import score
+    from partial_credit.task import parse_answer
+    out = infer_remote.remote(["eval_claim_dev.jsonl"], base=base, n=k, temperature=temperature)["eval_claim_dev.jsonl"]
+    greedy = {r["id"]: r["texts"][0] for r in infer_remote.remote(["eval_claim_dev.jsonl"], base=base)["eval_claim_dev.jsonl"]}
+    gold = {g["id"]: g for g in map(json.loads, open("data/eval_claim_dev.jsonl"))}
+    chosen = {}
+    for r in out:
+        n = len(gold[r["id"]]["sentences"])
+        parsed = [parse_answer(t, n) for t in r["texts"]]
+        votes = Counter(p["label"] for p in parsed if p)
+        top = votes.most_common()
+        g = parse_answer(greedy[r["id"]], n)
+        if not top or (len(top) > 1 and top[0][1] == top[1][1]):
+            chosen[r["id"]] = greedy[r["id"]]
+        elif g and g["label"] == top[0][0]:
+            chosen[r["id"]] = greedy[r["id"]]
+        else:  # the first sample carrying the majority label (keeps its evidence)
+            chosen[r["id"]] = next(t for t, p in zip(r["texts"], parsed) if p and p["label"] == top[0][0])
+    res = {"system": name, "set": "claim_dev", "base": base, "decoding": f"vote{k}@T{temperature}",
+           "date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+           **score(list(gold.values()), chosen)}
+    with open("results/metrics.jsonl", "a") as f:
+        f.write(json.dumps(res) + "\n")
+    print(name, {k_: res[k_] for k_ in ("macro_f1", "accuracy", "false_assurance_rate", "supported_recall")})
 
 
 @app.local_entrypoint()
