@@ -175,3 +175,11 @@ def test_structured_answer_roundtrip_and_strictness():
     bad["checks"][0]["evidence"] = [9]
     assert parse_answer(json.dumps(bad), 3) is None
     assert parse_answer(json.dumps({**json.loads(text), "checks": []}), 3) is None
+
+
+def test_c8_partial_on_not_penalty():
+    from partial_credit.reward import reward
+    ans = render_answer(P, [0])
+    assert reward(ans, N, [], 3, False) == -1.0
+    assert reward(ans, N, [], 3, False, partial_on_not=-1.5) == -1.5
+    assert reward(ans, S, [[0]], 3, False, partial_on_not=-1.5) == -1.0  # only on gold not_supported

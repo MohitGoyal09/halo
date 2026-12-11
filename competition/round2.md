@@ -93,3 +93,9 @@ at equal accuracy, but it did so by moving answers to "partially_supported": cor
 from ~37 to ~14 of 43 (not -> partial 4 -> 27), which collapses the not_supported F1 and macro-F1. This is the lazy
 "partial" drift the plan's lazy-policy analysis predicted: under the -2 penalty, "partial" is the answer that is
 never punished hard. The shipped model stays. Round 2 is closed: 7 candidates, none passed.
+
+## Addendum (2026-12-11, before C8 ran): C8 = C6 + offline GRPO with a balanced reward
+
+| C8 | merged C6 ck140 + one offline GRPO round on the SAME C6 samples as C7, reward changed in one place: "partially_supported" on a gold not_supported claim costs -1.5 instead of -1 (false "supported" stays -2) | C7 drifted to "partial" because it was the answer never punished hard; a cost on lazy "partial" removes that safe harbor | dev macro-F1 >= 0.715 with FA <= 0.201 | ~$3 |
+
+Same decision rule; checkpoint chosen by dev macro-F1 among those with FA <= 0.201.

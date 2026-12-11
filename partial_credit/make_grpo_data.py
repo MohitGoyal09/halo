@@ -21,6 +21,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--lam", type=float, default=DEFAULT_LAM)
     ap.add_argument("--structured", action="store_true", help="C6/C7 fact-by-fact prompt")
+    ap.add_argument("--partial-on-not", type=float, default=-1.0, help="C8: reward for partial on gold not_supported")
     ap.add_argument("--w-evidence", type=float, default=W_EVIDENCE, help="0 = ablation without the evidence term")
     a = ap.parse_args()
     prompts = {e["id"]: e for e in map(json.loads, open(a.prompts))}
@@ -29,7 +30,7 @@ def main() -> None:
     with open(a.out, "w") as f:
         for s in map(json.loads, open(a.samples)):
             e = prompts[s["id"]]
-            rs = [reward(t, e["label"], e["gold_sets"], len(e["sentences"]), e["evidence_cut"], a.lam, a.w_evidence)
+            rs = [reward(t, e["label"], e["gold_sets"], len(e["sentences"]), e["evidence_cut"], a.lam, a.w_evidence, a.partial_on_not)
                   for t in s["texts"]]
             stats["groups"] += 1
             if len(set(rs)) == 1:  # tied group: advantage 0, no signal

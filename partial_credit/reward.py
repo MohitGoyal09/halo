@@ -18,6 +18,7 @@ def reward(
     evidence_cut: bool,
     lam: float = DEFAULT_LAM,
     w_evidence: float = W_EVIDENCE,
+    partial_on_not: float = R_WRONG,
 ) -> float:
     """Reward of one completion.
 
@@ -33,7 +34,10 @@ def reward(
         return -lam
     label = pred["label"]
     if label != gold_label:
-        return -lam if label == "supported" else R_WRONG
+        if label == "supported":
+            return -lam
+        # C8: "partially_supported" on a claim the page does not support at all (default: an ordinary wrong label)
+        return partial_on_not if (label == "partially_supported" and gold_label == "not_supported") else R_WRONG
     if label == "not_supported":
         return R_NOT_SUPPORTED_EMPTY if not pred["evidence"] else R_CORRECT
     if evidence_cut:
