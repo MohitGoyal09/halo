@@ -1,0 +1,26 @@
+{
+ "train_claims": 1231,
+ "relabelled": 1231,
+ "contested": 342,
+ "confusion_wice_to_relabel": {
+  "not_supported->not_supported": 119,
+  "not_supported->partially_supported": 38,
+  "not_supported->supported": 2,
+  "partially_supported->not_supported": 39,
+  "partially_supported->partially_supported": 547,
+  "partially_supported->supported": 34,
+  "supported->not_supported": 11,
+  "supported->partially_supported": 218,
+  "supported->supported": 223
+ },
+ "data/sft_train_c9.jsonl": {
+  "from": 4634,
+  "kept": 4299,
+  "dropped": 335
+ },
+ "data/sft_train_c10.jsonl": {
+  "from": 4633,
+  "kept": 4299,
+  "dropped": 334
+ }
+}
