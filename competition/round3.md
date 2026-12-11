@@ -90,3 +90,18 @@ Dev: k=4 (E7) 0.738 / FA 0.150; k=5 0.740 / FA 0.115; k=6 0.725 / FA 0.090; k=7 
 Single test computation from the E7 run's saved member predictions: macro-F1 0.748 [0.688, 0.800], accuracy 0.782,
 FA 0.134 (33/247) [0.093, 0.177], supported recall 0.775. Against E7 on test: FA 45 -> 33 false "supported", macro-F1
 -0.008. Against the base model: FA 0.134 vs 0.146 (36/247), macro-F1 +0.30.
+
+## Addendum (2026-12-11, before any E10 member was trained): E10-S
+
+Dev leave-one-out on E7-S (macro-F1 change when a member is removed): C6 -0.033, SFT-v2 -0.021, C10 -0.015,
+GRPO-v2 -0.014, C9 -0.005, C8 +0.001, 8B +0.001. Several distinct "views" (fact-check vs plain answers) carry the gain
+(hypothesis H1: error diversity), so E10 adds three new views:
+- C6s2: the C6 recipe (fact-check targets) with training seed 1.
+- C10s2: the C10 recipe (fact-check targets, cleaned data) with training seed 1.
+- C11: SFT (plain targets, 2 epochs) where the 1,231 training CLAIM rows carry gemini-pro-latest's label instead of
+  WiCE's (evidence = the WiCE gold set when Gemini says supported/partial, empty when not supported); subclaim rows
+  unchanged. A stricter labeler's view, predicted to lower false assurance.
+E10-S = strict vote of the 10 members; k from {6, 7, 8}: highest dev macro-F1 among those with dev FA <= 0.115; if
+none, lowest dev FA. E10-S replaces E7-S only if its dev macro-F1 >= 0.750 (E7-S dev 0.740 + 0.010); then ONE test
+computation (new members decoded once on test with the judge-runnable script; the 7 old members' saved test
+predictions reused). Otherwise E7-S stays and E10-S is reported as exploratory on dev only (no test look).
