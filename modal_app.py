@@ -416,6 +416,25 @@ def diagnose(base: str, name: str, sets: str = "subclaim_dev,claim_dev_oracle") 
         print("wrote", s, len(preds[f"eval_{s}.jsonl"]))
 
 
+@app.function(image=halo_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=3 * 3600)
+def eval_hf_remote(model: str, split: str = "claim_test") -> str:
+    """The judge-runnable eval (partial_credit/eval_hf.py) inside Halo's training image: transformers, no vLLM."""
+    r = subprocess.run(["python", "-m", "partial_credit.eval_hf", "--model", model, "--split", split,
+                        "--out", "/tmp/pc_eval"], cwd="/root", capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(r.stderr[-3000:])
+    return r.stdout.strip().splitlines()[-1]
+
+
+@app.local_entrypoint()
+def eval_hf(models: str = "Qwen/Qwen3-4B-Instruct-2507,Rockerleo/partial-credit-qwen3-4b", split: str = "claim_test") -> None:
+    """Verify the judge-runnable eval in the training image; appends results/eval_hf.jsonl."""
+    for line in eval_hf_remote.map(models.split(","), kwargs={"split": split}):
+        with open("results/eval_hf.jsonl", "a") as f:
+            f.write(line + "\n")
+        print(line[:400])
+
+
 @app.local_entrypoint()
 def push(merged: str = "", repo: str = "") -> None:
     print(push_remote.remote(merged, repo))
