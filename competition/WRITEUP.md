@@ -41,6 +41,37 @@ False assurance is the share of partly supported or unsupported claims (247 in t
 - E7-S runs: 0.748, 0.748, 0.751 (runs 1-2 applied the k=5 vote to the saved member answers of two plain-vote runs;
   run 3 ran the final command end to end). Bootstrap 95% interval of a single run: about +-0.06 (0.688 to 0.800 for run 1).
 
+### One system, a safety dial
+
+The vote has one setting, k, the number of the 7 members that must say "supported". k=5 was fixed on dev before any
+test look and is the submitted system. The other settings below are a descriptive look at the same saved test
+answers, not a choice made on test (on dev, k=6 gives macro-F1 0.725 and false assurance 0.090).
+
+| k (votes needed for "supported") | false assurance | supported recall | macro-F1 |
+|---|---|---|---|
+| 4 (plain majority) | 45/247 (18.2%) | 97/111 | 0.751 |
+| **5 (submitted)** | 33/247 (13.4%) | 86/111 | 0.748 |
+| 6 | 21/247 (8.5%) | 76/111 | 0.745 |
+| 7 | 14/247 (5.7%) | 66/111 | 0.730 |
+| Claude Opus 5.5 (reference) | 24/247 (9.7%) | 79/111 | 0.756 |
+
+![False assurance against supported recall](figures/dial.png)
+
+- The dial runs along the same trade-off line as Claude Opus 5.5 and Claude Haiku 5.5: at k=6 it says "supported" for
+  fewer partly or unsupported claims than Opus (8.5% vs 9.7%) and finds fewer truly supported ones (68% vs 71%). It
+  does not beat that line. At the strict end Gemini Pro is better (3.6% false assurance at 57% recall).
+- Against Claude Opus 5.5, accuracy is not distinguishable: of 358 claims, 37 are right only for us and 42 only for
+  Opus (exact McNemar p = 0.65).
+- Agreement works as confidence. When all 7 members say "supported", 66 of 80 claims are truly supported (83%); when
+  none does, 172 of 177 are not (97%). The 101 claims with 1 to 6 votes (28%) are the ones to send to a person.
+- Evidence: for correct supported or partial answers, the vote's evidence (taken from the earliest member that gave
+  the voted label) has F1 0.815 against WiCE's gold sentence sets; single members 0.80-0.84, Claude Opus 5.5 0.85,
+  Gemini Pro 0.875.
+- Training-seed noise: retraining two members with another seed moved their dev macro-F1 by 0.014 and 0.016
+  (0.735 -> 0.721, 0.709 -> 0.725), so single-member differences under about 0.02 are noise.
+
+The numbers are in `results/dial_test.json`.
+
 Reproduce (one GPU; data: the public dataset Rockerleo/partial-credit-wice-eval):
 
 ```bash

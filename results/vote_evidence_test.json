@@ -1,0 +1,42 @@
+{
+ "E7-S + earliest agreeing member's evidence": {
+  "evidence_f1_when_correct": 0.815,
+  "macro_f1": 0.748
+ },
+ "sft-c6_checkpoint-140": {
+  "evidence_f1_when_correct": 0.814,
+  "macro_f1": 0.717
+ },
+ "sft-v2_checkpoint-140": {
+  "evidence_f1_when_correct": 0.819,
+  "macro_f1": 0.711
+ },
+ "grpo-c8_checkpoint-1000": {
+  "evidence_f1_when_correct": 0.836,
+  "macro_f1": 0.765
+ },
+ "sft-c9_checkpoint-140": {
+  "evidence_f1_when_correct": 0.808,
+  "macro_f1": 0.726
+ },
+ "sft-c10_checkpoint-160": {
+  "evidence_f1_when_correct": 0.8,
+  "macro_f1": 0.761
+ },
+ "sft-8b_checkpoint-174": {
+  "evidence_f1_when_correct": 0.822,
+  "macro_f1": 0.716
+ },
+ "grpo-v2_checkpoint-800": {
+  "evidence_f1_when_correct": 0.831,
+  "macro_f1": 0.726
+ },
+ "claude-opus-5-5": {
+  "evidence_f1_when_correct": 0.85,
+  "macro_f1": 0.756
+ },
+ "gemini-pro-latest": {
+  "evidence_f1_when_correct": 0.875,
+  "macro_f1": 0.725
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "dial_test_descriptive": [
+  {
+   "k": 4,
+   "fa": [
+    45,
+    247
+   ],
+   "recall": [
+    97,
+    111
+   ],
+   "macro_f1": 0.751
+  },
+  {
+   "k": 5,
+   "fa": [
+    33,
+    247
+   ],
+   "recall": [
+    86,
+    111
+   ],
+   "macro_f1": 0.748
+  },
+  {
+   "k": 6,
+   "fa": [
+    21,
+    247
+   ],
+   "recall": [
+    76,
+    111
+   ],
+   "macro_f1": 0.745
+  },
+  {
+   "k": 7,
+   "fa": [
+    14,
+    247
+   ],
+   "recall": [
+    66,
+    111
+   ],
+   "macro_f1": 0.73
+  }
+ ],
+ "references": {
+  "base": {
+   "fa": [
+    36,
+    247
+   ],
+   "recall": [
+    51,
+    111
+   ],
+   "macro_f1": 0.447,
+   "source": "judge command (eval_hf / eval_ensemble --members base)"
+  },
+  "gemini-3.8-flash": {
+   "fa": [
+    6,
+    247
+   ],
+   "recall": [
+    46,
+    111
+   ],
+   "macro_f1": 0.693
+  },
+  "gemini-pro-latest": {
+   "fa": [
+    9,
+    247
+   ],
+   "recall": [
+    63,
+    111
+   ],
+   "macro_f1": 0.725
+  },
+  "claude-haiku-5-5": {
+   "fa": [
+    17,
+    247
+   ],
+   "recall": [
+    70,
+    111
+   ],
+   "macro_f1": 0.723
+  },
+  "claude-opus-5-5": {
+   "fa": [
+    24,
+    247
+   ],
+   "recall": [
+    79,
+    111
+   ],
+   "macro_f1": 0.756
+  }
+ },
+ "note": "k=5 was chosen on dev before any test look; other k are descriptive"
+}
