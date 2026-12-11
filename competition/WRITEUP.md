@@ -74,6 +74,23 @@ What this shows:
     (not significant), so finding the evidence is not the main source of error. Most errors are between
     neighbouring labels (partial vs supported, partial vs not supported).
 
+## Round 2: what did not help (dev)
+
+After the first results we pre-registered five more attempts and a rule (`competition/round2.md`): replace the
+shipped model only if dev macro-F1 rises by at least 0.02 without more false assurance. None passed:
+
+| Attempt | Best dev macro-F1 | Reading |
+|---|---|---|
+| same recipe (reference) | 0.704 | |
+| Qwen3-8B instead of 4B | 0.701 | a model twice the size does not help |
+| 3 epochs instead of 2 | 0.686 | overfits; false assurance rises |
+| majority vote of 5 samples | 0.690 | pushes answers toward "supported" |
+| a second offline GRPO round | 0.699 | lowers false assurance only by losing recall; malformed answers rise |
+| 909 synthetic near-miss pages (evidence deleted from train pages) | 0.669 | the partial vs supported errors do not fall; partial vs not doubles |
+
+Together with the gold-evidence and gold-subclaim checks, this points to the supported vs partial boundary in the
+labels, not to capacity, training length, decoding or evidence retrieval.
+
 ## Data hygiene
 
 - 0 WiCE test claims have word-3-gram Jaccard of 0.5 or more with any training claim or subclaim; 0 test claims

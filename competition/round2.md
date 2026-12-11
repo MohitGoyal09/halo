@@ -34,3 +34,22 @@ SFT-v2 was directionally better on test but within noise on dev.
 | C5 | Qwen3-4B, 2 epochs, SFT data + 909 boundary edits of WiCE train pages (276 supported -> partial by deleting one subclaim's evidence; 633 partial -> not supported by deleting all evidence) | the model lacks examples of near-miss support | dev macro-F1 +0.02, fewer partial -> supported errors | ~$3 |
 
 Same decision rule. Built by `partial_credit/augment_boundary.py` from train only; rows over 8,192 tokens dropped.
+
+## Results (2026-12-11; dev, claim level, 349; best checkpoint by dev macro-F1; adapter served by vLLM)
+
+Bar: dev macro-F1 >= 0.715 (shipped merged 0.695 + 0.020) and FA <= 0.201. The same recipe as shipped, adapter-served,
+scores 0.704 / FA 0.162 (reference row).
+
+| Id | Candidate | Best dev macro-F1 | FA | Recall | Verdict |
+|---|---|---|---|---|---|
+| ref | 4B, 2 epochs (shipped recipe) | 0.704 | 0.162 | 0.77 | - |
+| C1 | Qwen3-8B, 2 epochs (ck174) | 0.701 | 0.179 | 0.79 | fail: capacity is not the limit at 8B |
+| C2 | 4B, 3 epochs (ck200) | 0.686 | 0.171 | 0.78 | fail: overfits after 2 epochs (FA rises to 0.197) |
+| C3 | vote of 5 samples, T=0.7 (merged) | 0.690 | 0.197 | 0.81 | fail: voting pushes toward "supported" |
+| C4 | second offline GRPO round (ck200) | 0.699 | 0.141 | 0.74 | fail: trades recall for FA; parse failures rise to 3-7% later |
+| C5 | + 909 boundary edits (ck206) | 0.669 | 0.158 | 0.73 | fail: partial->supported errors unchanged (37 vs 36); partial->not doubled (16 -> 36) |
+
+Decision: no candidate passes; the shipped model stays (rule 4). Round 2 is a negative result: model size, more
+epochs, voting, more GRPO and synthetic near-miss data did not move the supported/partial boundary on dev.
+Note: C1 first scored 0/349 because Qwen3-8B's template opens every answer with an empty think block; the parser now
+drops an empty think block (the 4B never emits one) and C1 was rescored from its saved predictions.
