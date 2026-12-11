@@ -115,6 +115,23 @@ no more than a set false assurance), and the test set was used only to measure s
 (`competition/round2.md`, `competition/round3.md`). Two members, the GRPO fact-check model (0.765) and the filtered
 fact-check model (0.761), score above the vote alone on test, but both failed the dev rule, so the vote ships.
 
+## Robustness (after submission choices were fixed; rules written first in a pre-registration)
+
+These checks do not change the submitted system or its numbers. Llama and seed runs use the vLLM harness (greedy),
+where SFT-v2 scores 0.715 on test.
+
+- Another model family. The same plain SFT recipe on Llama-3.2-3B-Instruct (checkpoint chosen on dev, one test look):
+  test macro-F1 0.128 -> 0.712 [0.654, 0.768], the same as Qwen3-4B SFT-v2; false assurance 36/247, recall 81/111.
+  With the claim alone or a shuffled page it falls to 0.06, so it reads the page. The recipe is not Qwen-specific.
+- Training seeds. Two more seeds of SFT-v2, each with its checkpoint chosen on dev: test macro-F1 0.715, 0.713, 0.727
+  (range 0.014). False assurance moves more (41, 45, 52 of 247), so a single model's safety depends on its seed; the
+  vote's k sets it explicitly.
+- Real fact-check citations. On our 50 Community Notes items (note plus cited page, human labels, 2-class view), the
+  vote says "supported" for 1 of 26 partly or unsupported items and finds 14 of 24 supported ones; the base model 1/26
+  and 15/24, Claude Opus 5.5 0/26 and 14/24, Claude Haiku 5.5 0/26 and 13/24, Gemini Pro 0/26 and 9/24, MiniCheck-7B
+  1/26 and 16/24. Trained only on Wikipedia citations, the vote is not detectably worse there; 50 items cannot rank
+  systems, and Claude Opus wrote these claims, so it is not independent. With the claim alone, recall falls to 0/24.
+
 ## What did not help (dev)
 
 | Attempt | Best dev macro-F1 | Reading |
