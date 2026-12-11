@@ -1,4 +1,10 @@
-"""Frontier baselines through OpenRouter, same prompt as the model.
+"""Frontier baselines through any OpenAI-compatible chat API, same prompt as the model.
+
+Providers (pick with --provider; the key is read from the named environment variable, never from the command line):
+  openrouter  https://openrouter.ai/api/v1                         OPENROUTER_API_KEY   e.g. openai/gpt-5.6-terra
+  gemini      https://generativelanguage.googleapis.com/v1beta/openai  GEMINI_API_KEY  e.g. gemini-4-carbon
+  openai      https://api.openai.com/v1                            OPENAI_API_KEY       e.g. gpt-5.6-terra
+  deepseek    https://api.deepseek.com/v1                          DEEPSEEK_API_KEY     e.g. deepseek-chat
 
 Usage: OPENROUTER_API_KEY=... python -m partial_credit.openrouter_baseline \
           --model <openrouter model id> --eval data/eval_claim_test.jsonl --out results/preds_<name>_claim_test.jsonl
@@ -19,15 +25,23 @@ from pathlib import Path
 
 from partial_credit.task import prompt_messages
 
-URL = "https://openrouter.ai/api/v1/chat/completions"
+PROVIDERS = {
+    "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY"),
+    "openai": ("https://api.openai.com/v1", "OPENAI_API_KEY"),
+    "deepseek": ("https://api.deepseek.com/v1", "DEEPSEEK_API_KEY"),
+}
+PROVIDER = "openrouter"  # set by main(); call() reads it, so reader_pilot keeps working unchanged
 
 
 def call(model: str, messages: list[dict], retries: int = 4, max_tokens: int = 300) -> dict | None:
     """{"text", "provider", "model"} of one completion, or None when every retry failed."""
-    body = json.dumps({"model": model, "messages": messages, "temperature": 0, "seed": 0,
-                       "max_tokens": max_tokens}).encode()
-    req = urllib.request.Request(URL, data=body, headers={
-        "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}", "Content-Type": "application/json"})
+    base, key_env = PROVIDERS[PROVIDER]
+    payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
+    if PROVIDER != "gemini":  # Gemini's OpenAI-compatible endpoint rejects some extra fields
+        payload["seed"] = 0
+    req = urllib.request.Request(f"{base}/chat/completions", data=json.dumps(payload).encode(), headers={
+        "Authorization": f"Bearer {os.environ[key_env]}", "Content-Type": "application/json"})
     for i in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
@@ -35,7 +49,7 @@ def call(model: str, messages: list[dict], retries: int = 4, max_tokens: int = 3
             text = d["choices"][0]["message"].get("content") or ""
             if not text.strip():  # e.g. a reasoning model that spent max_tokens thinking: retry, never score ""
                 raise ValueError(f"empty content, finish_reason={d['choices'][0].get('finish_reason')}")
-            return {"text": text, "provider": d.get("provider"), "model": d.get("model")}
+            return {"text": text, "provider": d.get("provider") or PROVIDER, "model": d.get("model")}
         except Exception as exc:  # noqa: BLE001
             print(f"call failed ({i + 1}/{retries}): {str(exc)[:120]}", flush=True)
             time.sleep(2 ** i)
@@ -49,7 +63,12 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max-tokens", type=int, default=300)
+    ap.add_argument("--provider", choices=sorted(PROVIDERS), default="openrouter")
     a = ap.parse_args()
+    global PROVIDER
+    PROVIDER = a.provider
+    if not os.environ.get(PROVIDERS[PROVIDER][1]):
+        raise SystemExit(f"set {PROVIDERS[PROVIDER][1]} (in .env) for --provider {PROVIDER}")
     out = Path(a.out)
     done = {json.loads(l)["id"] for l in out.open()} if out.exists() else set()
     todo = [e for e in map(json.loads, open(a.eval)) if e["id"] not in done]

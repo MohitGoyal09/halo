@@ -17,6 +17,7 @@ from pathlib import Path
 
 from partial_credit.lazy_policies import overlap_ids
 from partial_credit.metrics import wilson
+from partial_credit import openrouter_baseline
 from partial_credit.openrouter_baseline import call
 from partial_credit.task import parse_answer
 
@@ -135,7 +136,9 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--report")
+    ap.add_argument("--provider", choices=sorted(openrouter_baseline.PROVIDERS), default="openrouter")
     a = ap.parse_args()
+    openrouter_baseline.PROVIDER = a.provider
     if a.report:
         report(a.report)
     else:

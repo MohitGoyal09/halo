@@ -329,6 +329,54 @@ def label_probs(base: str, name: str, sets: str = "claim_dev") -> None:
         print("wrote", s, len(rows))
 
 
+MINICHECK = "bespokelabs/Bespoke-MiniCheck-7B"  # strongest small open fact-checker (binary); CC BY-NC 4.0, research use
+MINICHECK_PROMPT = ("Determine whether the provided claim is consistent with the corresponding document. Consistency "
+                    "in this context implies that all information presented in the claim is substantiated by the "
+                    "document. If not, it should be considered inconsistent.\nDocument: {doc}\nClaim: {claim}\n"
+                    "Please assess the claim's consistency with the document by responding with either \"yes\" or "
+                    "\"no\".\nAnswer:")
+
+
+@app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=2 * 3600)
+def minicheck_remote(eval_files: list[str]) -> dict[str, list[dict]]:
+    """Bespoke-MiniCheck-7B, yes/no per claim and page. Binary: yes -> supported, no -> not fully supported."""
+    from vllm import LLM, SamplingParams
+    llm = LLM(model=MINICHECK, max_model_len=16384, seed=0, gpu_memory_utilization=0.9, trust_remote_code=True)
+    sp = SamplingParams(temperature=0.0, max_tokens=2, seed=0)
+    out = {}
+    for f in eval_files:
+        rows = [json.loads(l) for l in open(f"/root/pc/data/{f}")]
+        msgs = [[{"role": "user", "content": MINICHECK_PROMPT.format(doc="\n".join(r["sentences"]), claim=r["claim"])}]
+                for r in rows]
+        res = llm.chat(msgs, sp)
+        out[f] = [{"id": r["id"], "text": o.outputs[0].text} for r, o in zip(rows, res)]
+    return out
+
+
+@app.local_entrypoint()
+def minicheck(sets: str = "claim_dev,claim_test,fa_gold") -> None:
+    """Baseline rows system=minicheck-7b. Answers map to {"label": supported | not_supported}: binary, so only
+    false_assurance_rate and supported_recall are comparable; its macro-F1 is not a 3-class score."""
+    import datetime as dt
+    from partial_credit.metrics import score
+    from partial_credit.task import render_answer
+    names = sets.split(",")
+    preds = minicheck_remote.remote([f"eval_{s}.jsonl" for s in names])
+    when = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    with open("results/metrics.jsonl", "a") as fh:
+        for s in names:
+            rows = preds[f"eval_{s}.jsonl"]
+            mapped = {r["id"]: render_answer("supported" if r["text"].strip().lower().startswith("yes")
+                                             else "not_supported", []) for r in rows}
+            Path(f"results/preds_minicheck-7b_{s}.jsonl").write_text(
+                "".join(json.dumps({"id": r["id"], "text": r["text"]}) + "\n" for r in rows))
+            gold = [json.loads(l) for l in open(f"data/eval_{s}.jsonl")]
+            res = {"system": "minicheck-7b", "set": s, "base": MINICHECK, "binary": True, "date": when,
+                   **score(gold, mapped)}
+            fh.write(json.dumps(res) + "\n")
+            print(s, {k: res[k] for k in ("n", "false_assurance_rate", "supported_recall", "accuracy")})
+
+
 @app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=2 * 3600)
 def prompt_search_remote(prompts: list[str], limit: int | None = None) -> list[list[dict]]:
     """Base model on claim dev under each candidate system prompt; loads the model once. Dev only."""
