@@ -1,0 +1,107 @@
+"""Judge-runnable eval of the E7 ensemble: each member decodes greedily with transformers, then a majority vote.
+
+    python -m partial_credit.eval_ensemble --out /tmp/pc_eval            # E7, all members from the public HF repos
+
+Members (ties go to the first one): see MEMBERS. A member marked structured answers with per-fact checks
+(task.SYSTEM_STRUCTURED, up to 768 new tokens); only its final label enters the vote. Prints one JSON line with
+false_assurance_rate, supported_recall and macro_f1 of the vote, plus each member's own metrics.
+"""
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import time
+from collections import Counter
+from pathlib import Path
+
+from partial_credit.eval_hf import load_rows
+
+# (model id, structured). The first member breaks ties (best single model on dev).
+MEMBERS = [
+    ("Rockerleo/partial-credit-c6-fact-checks", True),
+    ("Rockerleo/partial-credit-qwen3-4b", False),
+    ("Rockerleo/partial-credit-c8-fact-checks-grpo", True),
+    ("Rockerleo/partial-credit-c9-clean", False),
+    ("Rockerleo/partial-credit-c10-fact-checks-clean", True),
+    ("Rockerleo/partial-credit-qwen3-8b", False),
+    ("Rockerleo/partial-credit-grpo", False),
+]
+
+
+def generate(model_id: str, rows: list[dict], batch: int, structured: bool) -> dict[str, str]:
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from partial_credit.task import prompt_messages
+
+    tok = AutoTokenizer.from_pretrained(model_id)
+    tok.padding_side = "left"
+    model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, attn_implementation="sdpa",
+                                                 device_map="cuda").eval()
+    texts = [tok.apply_chat_template(prompt_messages(r["claim"], r["sentences"], structured=structured),
+                                     tokenize=False, add_generation_prompt=True) for r in rows]
+    order = sorted(range(len(rows)), key=lambda i: len(texts[i]))
+    out: dict[str, str] = {}
+    for s in range(0, len(order), batch):
+        idx = order[s:s + batch]
+        enc = tok([texts[i] for i in idx], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
+        with torch.no_grad():
+            gen = model.generate(**enc, max_new_tokens=768 if structured else 96, do_sample=False,
+                                 pad_token_id=tok.pad_token_id or tok.eos_token_id)
+        for i, g in zip(idx, gen[:, enc["input_ids"].shape[1]:]):
+            out[rows[i]["id"]] = tok.decode(g, skip_special_tokens=True)
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+    return out
+
+
+def vote(rows: list[dict], member_preds: list[dict[str, str]]) -> dict[str, str]:
+    """Majority label over members whose answer parses; ties (and no valid answer) go to the first member."""
+    from partial_credit.task import parse_answer, render_answer
+    out = {}
+    for r in rows:
+        labels = [(parse_answer(p.get(r["id"], ""), len(r["sentences"])) or {}).get("label") for p in member_preds]
+        c = Counter(x for x in labels if x).most_common()
+        lab = c[0][0] if c and (len(c) == 1 or c[0][1] > c[1][1]) else labels[0]
+        out[r["id"]] = render_answer(lab or "partially_supported", [])
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", default="claim_test")
+    ap.add_argument("--out", default="/tmp/pc_eval")
+    ap.add_argument("--seed", type=int, default=0, help="bootstrap seed only")
+    ap.add_argument("--batch", type=int, default=4)
+    ap.add_argument("--members", default="", help="override: comma list of model_id[:s] (s = structured)")
+    a = ap.parse_args()
+    from partial_credit.metrics import score
+
+    members = ([(m.split(":")[0], m.endswith(":s")) for m in a.members.split(",")] if a.members else MEMBERS)
+    rows = load_rows(a.split, None)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    t0, preds, per = time.time(), [], {}
+    keep = ("false_assurance_rate", "supported_recall", "macro_f1", "accuracy", "parse_fail_rate")
+    for model_id, structured in members:
+        p = generate(model_id, rows, a.batch, structured)
+        preds.append(p)
+        name = model_id.replace("/", "__")
+        (out / f"preds_{name}_{a.split}.jsonl").write_text("".join(json.dumps({"id": i, "text": t}) + "\n"
+                                                                   for i, t in p.items()))
+        m = score(rows, p, seed=a.seed, n_boot=200)
+        per[model_id] = {k: m[k] for k in keep}
+    ens = vote(rows, preds)
+    res = score(rows, ens, seed=a.seed)
+    line = {"model": "E7 vote of " + ",".join(m for m, _ in members), "split": a.split, "decoding": "greedy",
+            "seed": a.seed, "minutes": round((time.time() - t0) / 60, 1),
+            **{k: res[k] for k in ("n", *keep, "fa_count", "supported_count", "macro_f1_ci95",
+                                   "false_assurance_rate_ci95", "confusion")},
+            "members": per}
+    (out / f"metrics_E7_{a.split}.json").write_text(json.dumps(line, indent=1))
+    print(json.dumps(line))
+
+
+if __name__ == "__main__":
+    main()

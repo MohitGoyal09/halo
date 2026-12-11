@@ -183,3 +183,14 @@ def test_c8_partial_on_not_penalty():
     assert reward(ans, N, [], 3, False) == -1.0
     assert reward(ans, N, [], 3, False, partial_on_not=-1.5) == -1.5
     assert reward(ans, S, [[0]], 3, False, partial_on_not=-1.5) == -1.0  # only on gold not_supported
+
+
+def test_ensemble_vote_majority_and_ties():
+    from partial_credit.eval_ensemble import vote
+    rows = [row(0, S), row(1, P)]
+    m1 = {"r0": render_answer(S, [0]), "r1": render_answer(N, [])}
+    m2 = {"r0": render_answer(P, [0]), "r1": render_answer(P, [0])}
+    m3 = {"r0": render_answer(S, [1]), "r1": "garbage"}
+    out = vote(rows, [m1, m2, m3])
+    assert json.loads(out["r0"])["label"] == S          # 2 of 3
+    assert json.loads(out["r1"])["label"] == N          # 1-1 tie (third unparsed) -> first member

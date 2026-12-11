@@ -471,6 +471,29 @@ def vote(base: str, name: str, k: int = 5, temperature: float = 0.7) -> None:
     print(name, {k_: res[k_] for k_ in ("macro_f1", "accuracy", "false_assurance_rate", "supported_recall")})
 
 
+E7_MERGED = ["sft-c6_checkpoint-140:s", "sft-v2_checkpoint-140", "grpo-c8_checkpoint-1000:s", "sft-c9_checkpoint-140",
+             "sft-c10_checkpoint-160:s", "sft-8b_checkpoint-174", "grpo-v2_checkpoint-800"]  # order = eval_ensemble.MEMBERS
+
+
+@app.function(image=halo_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=6 * 3600)
+def eval_ensemble_remote(split: str = "claim_test") -> str:
+    """E7 with the judge-runnable script, members read from the merged weights on the Volume."""
+    members = ",".join("/mnt/halo/merged/" + m for m in E7_MERGED)
+    r = subprocess.run(["python", "-m", "partial_credit.eval_ensemble", "--split", split, "--members", members,
+                        "--out", "/tmp/pc_eval"], cwd="/root", capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(r.stderr[-3000:])
+    return r.stdout.strip().splitlines()[-1]
+
+
+@app.local_entrypoint()
+def eval_ensemble(split: str = "claim_test") -> None:
+    line = eval_ensemble_remote.remote(split)
+    with open("results/eval_ensemble.jsonl", "a") as f:
+        f.write(line + "\n")
+    print(line[:1500])
+
+
 @app.local_entrypoint()
 def push(merged: str = "", repo: str = "") -> None:
     print(push_remote.remote(merged, repo))
