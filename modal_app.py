@@ -185,9 +185,10 @@ def smoke() -> None:
 
 
 @app.local_entrypoint()
-def sft(run: str = "sft-v1", smoke: bool = False, epochs: float = 0.0, model: str = "") -> None:
+def sft(run: str = "sft-v1", smoke: bool = False, epochs: float = 0.0, model: str = "",
+        dataset: str = "sft_train.jsonl") -> None:
     """--model swaps the base (e.g. Qwen/Qwen3-8B, same tokenizer family as the data budgets)."""
-    rc = train_remote.remote("sft", run, "sft_train.jsonl", base_model=model or None, smoke=smoke,
+    rc = train_remote.remote("sft", run, dataset, base_model=model or None, smoke=smoke,
                              epochs=epochs or None)
     print("sft rc", rc)
 
