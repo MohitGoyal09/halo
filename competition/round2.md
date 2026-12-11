@@ -73,3 +73,9 @@ Verdict: fails rule 2 on false assurance (0.218 > 0.201), although it clears the
 the first round-2 change that raises macro-F1 (+0.031 over the same recipe without checks). Error shift on dev:
 supported -> partial falls 26 -> 14, partial -> supported rises 37 -> 49: checking facts one by one makes the model
 call more facts "supported". The shipped model stays.
+
+## Addendum (2026-12-11, before C7 ran): C7 = C6 + offline GRPO
+
+| C7 | merged C6 ck140, then one round of offline GRPO (k=8 samples per training claim at T=1, plan-v2 reward with lambda=2, completions up to 768 tokens) | C6 is more accurate but too lenient; GRPO's measured effect is lower FA | dev macro-F1 >= 0.715 with FA <= 0.201 | ~$5 |
+
+Same decision rule. The GRPO checkpoint is chosen by dev macro-F1 among those with FA <= 0.201; if none, C7 fails.

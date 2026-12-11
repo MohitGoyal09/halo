@@ -90,7 +90,7 @@ def smoke_remote() -> int:
 
 @app.function(image=halo_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=8 * 3600)
 def train_remote(kind: str, run: str, dataset: str, base_model: str | None = None, smoke: bool = False,
-                 epochs: float | None = None) -> int:
+                 epochs: float | None = None, overrides: dict | None = None) -> int:
     import yaml
     _dirs()
     cfg = yaml.safe_load(open(f"/root/pc/configs/{kind}.yaml"))
@@ -102,6 +102,7 @@ def train_remote(kind: str, run: str, dataset: str, base_model: str | None = Non
         cfg.update({"max_steps": 20, "eval_strategy": "no", "save_steps": 20})
     if epochs:
         cfg["num_train_epochs"] = epochs
+    cfg.update(overrides or {})
     path = f"/mnt/halo/configs/{run}.yaml"
     yaml.safe_dump(cfg, open(path, "w"), sort_keys=False)
     script = {"sft": "scripts/training/sft.py", "grpo_offline": "scripts/training/grpo/offline.py"}[kind]
@@ -133,7 +134,7 @@ def merge_remote(run: str, base_model: str = BASE) -> str:
 @app.function(image=vllm_image, gpu=GPU, volumes=VOLS, secrets=SECRETS, timeout=4 * 3600)
 def infer_remote(eval_files: list[str], base: str = BASE, adapter_run: str | None = None, n: int = 1,
                  temperature: float = 0.0, limit: int | None = None, shuffle_seed: int | None = None,
-                 system_prompt: str | None = None) -> dict[str, list[dict]]:
+                 system_prompt: str | None = None, structured: bool = False) -> dict[str, list[dict]]:
     """Completions for every row of each file, loading the model once. {file: [{"id", "texts"}]}."""
     import random
     from vllm import LLM, SamplingParams
@@ -142,7 +143,7 @@ def infer_remote(eval_files: list[str], base: str = BASE, adapter_run: str | Non
 
     llm = LLM(model=base, enable_lora=adapter_run is not None, max_lora_rank=64,
               max_model_len=12288, seed=0, gpu_memory_utilization=0.9)
-    sp = SamplingParams(n=n, temperature=temperature, max_tokens=256, seed=0)
+    sp = SamplingParams(n=n, temperature=temperature, max_tokens=768 if structured else 256, seed=0)
     lora = LoRARequest("pc", 1, _adapter_dir(adapter_run)) if adapter_run else None
     out: dict[str, list[dict]] = {}
     for eval_file in eval_files:
@@ -151,7 +152,7 @@ def infer_remote(eval_files: list[str], base: str = BASE, adapter_run: str | Non
             random.Random(shuffle_seed).shuffle(rows)
         if limit:
             rows = rows[:limit]
-        msgs = [prompt_messages(r["claim"], r["sentences"]) for r in rows]
+        msgs = [prompt_messages(r["claim"], r["sentences"], structured=structured) for r in rows]
         if system_prompt is not None:  # prompt search on claim dev only (autoresearch); never on test sets
             assert eval_file == "eval_claim_dev.jsonl", eval_file
             msgs = [[{"role": "system", "content": system_prompt}, m[1]] for m in msgs]
@@ -201,17 +202,18 @@ def merge(run: str = "sft-v1", base: str = BASE) -> None:
 
 @app.local_entrypoint()
 def grpo(run: str = "grpo-v1", base_run: str = "sft-v1", smoke: bool = False,
-         dataset: str = "grpo_offline.jsonl") -> None:
+         dataset: str = "grpo_offline.jsonl", max_completion: int = 0) -> None:
     rc = train_remote.remote("grpo_offline", run, dataset,
+                             overrides={"max_completion_length": max_completion} if max_completion else None,
                              base_model=f"/mnt/halo/merged/{base_run}", smoke=smoke)
     print("grpo rc", rc)
 
 
 @app.local_entrypoint()
-def sample(base: str = "/mnt/halo/merged/sft-v1", k: int = 8, limit: int = 1500) -> None:
+def sample(base: str = "/mnt/halo/merged/sft-v1", k: int = 8, limit: int = 1500, structured: bool = False) -> None:
     """k samples per GRPO prompt from the MERGED SFT model, the exact model offline GRPO then trains."""
     rows = infer_remote.remote(["grpo_prompts.jsonl"], base=base, n=k, temperature=1.0,
-                               limit=limit, shuffle_seed=0)["grpo_prompts.jsonl"]
+                               limit=limit, shuffle_seed=0, structured=structured)["grpo_prompts.jsonl"]
     Path("results").mkdir(parents=True, exist_ok=True)
     out = Path(f"results/samples_{Path(base).name}.jsonl")
     out.write_text("".join(json.dumps(r) + "\n" for r in rows))

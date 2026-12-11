@@ -20,6 +20,7 @@ def main() -> None:
     ap.add_argument("--samples", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--lam", type=float, default=DEFAULT_LAM)
+    ap.add_argument("--structured", action="store_true", help="C6/C7 fact-by-fact prompt")
     ap.add_argument("--w-evidence", type=float, default=W_EVIDENCE, help="0 = ablation without the evidence term")
     a = ap.parse_args()
     prompts = {e["id"]: e for e in map(json.loads, open(a.prompts))}
@@ -35,7 +36,7 @@ def main() -> None:
                 stats["dropped_tied"] += 1
                 continue
             f.write(json.dumps({
-                "prompt": prompt_messages(e["claim"], e["sentences"]),
+                "prompt": prompt_messages(e["claim"], e["sentences"], structured=a.structured),
                 "completions": [[{"role": "assistant", "content": t}] for t in s["texts"]],
                 "rewards": rs,
             }) + "\n")
