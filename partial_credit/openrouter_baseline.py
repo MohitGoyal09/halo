@@ -65,6 +65,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max-tokens", type=int, default=300)
     ap.add_argument("--provider", choices=sorted(PROVIDERS), default="openrouter")
+    ap.add_argument("--fewshot", action="store_true", help="insert the 3 fixed training examples (fewshot.py)")
     a = ap.parse_args()
     global PROVIDER
     PROVIDER = a.provider
@@ -74,7 +75,10 @@ def main() -> None:
     done = {json.loads(l)["id"] for l in out.open()} if out.exists() else set()
     todo = [e for e in map(json.loads, open(a.eval)) if e["id"] not in done]
     with out.open("a") as f, ThreadPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(call, a.model, prompt_messages(e["claim"], e["sentences"]), 4, a.max_tokens): e
+        from partial_credit.fewshot import examples
+        shots = examples() if a.fewshot else []
+        msgs = lambda e: (lambda m: [m[0], *shots, m[1]])(prompt_messages(e["claim"], e["sentences"]))  # noqa: E731
+        futs = {ex.submit(call, a.model, msgs(e), 4, a.max_tokens): e
                 for e in todo}
         failed = 0
         for fut, e in futs.items():
