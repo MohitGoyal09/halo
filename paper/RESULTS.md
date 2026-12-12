@@ -78,3 +78,71 @@ Members alone: seeds 0.704/0.684/0.709 dev, 0.715/0.713/0.727 test; views 0.704/
   download); one 4B member about $0.0007; Claude Opus 5.5 $0.0166 and Claude Haiku 5.5 $0.0005 (logged tokens at list
   price); Gemini Pro used about 2,459 prompt and 24 completion tokens per claim (price not computed).
   results/paper/p8_cost_calibration.json.
+
+## P10. Few-shot frontier baselines (3 fixed training examples; same strict parser)
+| System | dev macro-F1 | test macro-F1 | test FA | test recall | unparsed (test) |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5, zero-shot -> few-shot | 0.744 -> 0.736 | 0.723 -> 0.717 | 17 -> 22 | 70 -> 69 | 0 -> 1.4% |
+| Gemini Pro, zero-shot -> few-shot | 0.751 -> 0.760 | 0.725 -> 0.729 | 9 -> 15 | 63 -> 65 | 0 -> 0 |
+| Claude Opus 5.5, zero-shot -> few-shot | 0.754 -> (not run) | 0.756 -> 0.763 | 24 -> 27 | 79 -> 84 | 0 -> 0 |
+Paired against E7-S on test (ours minus theirs, 1,000 resamples): few-shot Opus -0.016 [-0.070, +0.042], McNemar 31 vs
+39, p = 0.40; few-shot Gemini Pro +0.018 [-0.038, +0.070], p = 0.74; few-shot Haiku +0.031 [-0.018, +0.082], p = 0.28.
+Reading: examples move the frontier models by under 0.01; the conclusion (statistically level) is unchanged.
+results/paper/p10_fewshot_paired.json.
+
+## P12. Second benchmark: SciCiteVal (1,034 scientific citations; 2-class: Correct vs Incorrect/Unrelated)
+| System | FA (wrong citations called supported) | recall (correct ones found) | 2-class accuracy | unparsed |
+|---|---|---|---|---|
+| E7-S, k=5 | 67/732 (9.2%) | 175/302 (57.9%) | 0.812 | 1 |
+| E7 plain majority | 85/732 (11.6%) | 199/302 (65.9%) | 0.818 | 1 |
+| SFT-v2 alone | 82/732 (11.2%) | 176/302 (58.3%) | 0.799 | 2 |
+| C8 alone | 71/732 (9.7%) | 192/302 (63.6%) | 0.825 | 55 |
+| Claude Haiku 5.5 | 44/732 (6.0%) | 171/302 (56.6%) | 0.831 | 4 |
+| Gemini Pro | 17/732 (2.3%) | 141/302 (46.7%) | 0.828 | 0 |
+False "supported" by error type (E7-S / Haiku / Gemini Pro): Opposite 10/2/1 of 58; Change Concept 30/13/3 of 143;
+Change Number 4/1/1 of 42; Add Unmentioned Information 1/2/0 of 20; Tortured Phrases 22/26/12 of 39; Unrelated 0/0/0 of 430.
+Reading: trained only on Wikipedia, the vote transfers to scientific citations at about the frontier's accuracy, with
+the same profile as on WiCE (more recall, more false assurance than the cautious models). Its weak point is a subtly
+twisted citation (reversed meaning, swapped concept), which the frontier models catch far more often; unrelated
+evidence is never accepted. Base Qwen3-4B (untrained, same prompt): FA 66/732 (9.0%), recall 160/302 (53.0%),
+2-class accuracy 0.799, 23 unparsed. So outside Wikipedia the training gain is small: at the same false assurance the
+vote finds 15 more correct citations (+0.013 accuracy). On WiCE the same training adds +0.30 macro-F1; most of that
+gain is specific to the training domain or to the 3-way boundary. results/paper/p12_scicite.json.
+
+## P11. Larger open model, zero-shot: Qwen3-30B-A3B-Instruct-2507 (vLLM, same prompt, no training)
+- Claim dev macro-F1 0.463 (FA 0.500); claim test 0.484, accuracy 0.492, FA 0.494 (it calls about half of the partly or
+  unsupported claims "supported"); unparsed 1.4%. Community Notes (3-class view): FA 0.27.
+- Reading: about 7x the parameters of our base, without training, scores near the 4B base (0.447) and far below the
+  trained 4B models (0.71-0.77). Training on the task, not size, closes the gap.
+
+## P9. More families in the vote (dev only unless the 0.750 bar is met)
+- E8 = E7 + Llama-3.2-3B SFT (ck140, dev 0.661). k by the E7-S rule (best dev macro-F1 with FA <= 0.120): k=6, dev
+  macro-F1 0.733, FA 0.098 (k=4..8: 0.734/0.732/0.733/0.710/0.672). Below the bar (0.750) and below E7-S (0.740):
+  fails; not run on test. A weaker member adds noise rather than a useful view.
+- Phi-4-mini SFT (same recipe, assistant marker set): dev answers malformed with the adapter and with merged weights
+  alike (30-37% unparsed: runaway evidence lists, code fences); best checkpoint dev macro-F1 0.419. The recipe did not
+  transfer to Phi-4-mini as configured (Llama did). E9 was not formed. Negative result; cause not diagnosed.
+
+## Label noise: two independent labellers (training claims, no new runs)
+- Cross-fitted D3 vote (members never trained on the claim's article) vs WiCE: disagrees on 330 of 1,231 claims.
+  gemini-pro-latest (zero-shot) vs WiCE: disagrees on 342.
+- Both disagree on the same 166 claims, against 92 expected if the two were independent (1.8x); on 161 of those 166
+  they choose the same other label. The dominant change is WiCE "supported" -> "partially supported".
+- Reading: a consistent part of the WiCE labels is contested by two different systems in the same direction. Both
+  are language models and may share a bias, so this is evidence for label noise, not proof; the blind human audit
+  (P6) decides. results/paper/label_noise_two_labellers.json.
+
+## P13. One model distilled from the cross-fitted diverse vote
+- Cross-fitted D3 vote on the 1,230 train claims: agrees with WiCE on 905 (73.6%); 839 targets changed.
+- Distilled Qwen3-4B (SFT-v2 recipe), dev macro-F1 by checkpoint (100-174): 0.670, 0.658, 0.690, 0.690, 0.684. Best
+  0.690 < 0.714 bar and below SFT-v2 (0.704): FAILS; not run on test. Training one model on the vote's labels does not
+  carry the vote's gain into one model; the gain lives in the disagreement between views, not in the labels.
+
+## P14. Twisted-claim training (447 Gemini-Flash rewrites added as not_supported)
+- WiCE dev macro-F1 by checkpoint (120-190): 0.666, 0.693, 0.6939, 0.685, 0.684. Best 0.6939 vs the 0.694 floor:
+  misses by 0.0002, so P14 FAILS as pre-registered (both conditions had to hold).
+- SciCiteVal (descriptive after the dev failure; adapter harness for both): false "supported" on twisted citations
+  (Opposite + Change Concept + Change Number, 243) falls from 63 (SFT-v2) to 41 (-35%); all wrong citations 83 -> 64
+  of 732; recall 172 -> 171 of 302. Against the pre-registered baseline count of 61 (merged harness), -33%.
+- Reading: targeted near-miss training fixes the outside weak point it was built for, without losing recall, at a WiCE
+  dev cost within noise; it narrowly fails the rule we set.

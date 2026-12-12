@@ -58,3 +58,48 @@ Budget: about 130 USD of Modal left on 2026-12-12; stop new GPU work at 40 USD l
 - Selective prediction: accuracy vs coverage when abstaining on claims where fewer than m of 7 members agree on the
   label (m = 7..4). Calibration of the vote: AUROC of member agreement for correctness, and ECE with agreement/7 as
   confidence (10 bins).
+
+## Addendum 2 (2026-12-12, before any number below is computed): paper round
+
+### P9. More families in the vote (the P7 finding says views, not seeds, give the gain)
+- New members: Llama-3.2-3B SFT (already trained, ck140) and Phi-4-mini-instruct SFT (same plain recipe, 2 epochs,
+  seed 0, checkpoint chosen on dev). E8 = E7 + Llama; E9 = E7 + Llama + Phi. Strict vote with k chosen on dev by the
+  E7-S rule: highest dev macro-F1 among k with dev FA <= 0.120.
+- Replaces E7-S in the paper only if dev macro-F1 >= 0.750 (E7-S dev 0.740 + 0.010). Then ONE test run.
+  Otherwise reported as dev-only. Dev numbers use adapter/merged vLLM answers for every member.
+
+### P10. Fairer frontier baselines: few-shot
+- Same system prompt plus 3 fixed training examples (one per label, chosen by a fixed rule: the shortest training
+  claim of each label whose gold evidence fits; pages shown as the gold sentences plus their two neighbours).
+- Claude Haiku 5.5 and Gemini Pro on dev and test; Claude Opus 5.5 on test only (cost). Reported next to zero-shot.
+
+### P11. Larger open model, zero-shot
+- Qwen3-30B-A3B-Instruct-2507 (same family and release as our base, about 7x the parameters, no thinking mode; no
+  fine-tuning, same prompt, greedy) on dev and test: is size alone enough? (Changed from Qwen3-32B before running:
+  its default thinking mode does not fit the 256-token answer budget.)
+
+### P12. Second benchmark: SciCiteVal (CC BY 4.0; 1,034 scientific citation contexts with the cited evidence passage;
+labels Correct / Incorrect / Unrelated)
+- Mapping fixed now: Correct -> supported; Incorrect and Unrelated -> not fully supported (2-class view, the primary
+  view as for Community Notes). Claim = citation context, sentences = the evidence passage split into sentences.
+- Systems: E7-S (vLLM members), base Qwen3-4B, Claude Haiku 5.5, Gemini Pro. Zero-shot transfer, no tuning.
+  Report FA and supported recall with Wilson intervals, and accuracy.
+
+### P13. One model distilled from the diverse vote (cross-fitted)
+- WiCE train is split into 2 folds by Wikipedia article (hash of the article title). For each of the 3 D3 views
+  (SFT-v2 plain, C6 fact-by-fact, C9 filtered), a member is trained on one fold and answers the claims of the other.
+- Distilled data: the plain SFT data, with each training CLAIM row's target replaced by the cross-fitted D3 vote
+  (plain majority, ties to the plain view; evidence from the earliest member giving that label); subclaim rows as is.
+- Fold members use their last checkpoint (fixed before training, no dev look). One Qwen3-4B is then trained on the
+  distilled data with the SFT-v2 recipe; its checkpoint is chosen on dev.
+- Prediction if distillation works: dev macro-F1 >= 0.714 (SFT-v2 0.704 + 0.010). If it passes: ONE test run.
+
+### P14. Twisted-claim training (targets the P12 weak point)
+- From WiCE TRAIN claims labelled supported, gemini-3.8-flash rewrites each claim with exactly one changed fact
+  (a reversed meaning, a swapped concept or entity, or a changed number) so the same page no longer supports it.
+  Rows are added to the plain SFT-v2 data as not_supported with empty evidence (up to 450 rows; a rewrite is kept only
+  if it differs from the original and is under 1.5x its length). Same recipe, seed 0; checkpoint chosen on WiCE dev.
+- Prediction: on SciCiteVal's twisted citations (Opposite + Change Concept + Change Number, 243 items) the single
+  model's false "supported" falls by at least 30% relative to SFT-v2 alone (61/243: 18 Opposite, 40 Change Concept, 3 Change Number), while WiCE dev macro-F1 stays at
+  or above 0.694 (SFT-v2 0.704 - 0.010). Both must hold. SciCiteVal is an outside test set; one look.
+- Disclosure: generated text enters training here (unlike every submitted member).
