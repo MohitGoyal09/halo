@@ -49,7 +49,8 @@ def call(model: str, messages: list[dict], retries: int = 4, max_tokens: int = 3
             text = d["choices"][0]["message"].get("content") or ""
             if not text.strip():  # e.g. a reasoning model that spent max_tokens thinking: retry, never score ""
                 raise ValueError(f"empty content, finish_reason={d['choices'][0].get('finish_reason')}")
-            return {"text": text, "provider": d.get("provider") or PROVIDER, "model": d.get("model")}
+            return {"text": text, "provider": d.get("provider") or PROVIDER, "model": d.get("model"),
+                    "usage": d.get("usage"), "finish_reason": d["choices"][0].get("finish_reason")}
         except Exception as exc:  # noqa: BLE001
             print(f"call failed ({i + 1}/{retries}): {str(exc)[:120]}", flush=True)
             time.sleep(2 ** i)
@@ -82,7 +83,8 @@ def main() -> None:
                 failed += 1
                 continue
             f.write(json.dumps({"id": e["id"], "text": res["text"], "requested_model": a.model,
-                                "served_model": res["model"], "provider": res["provider"],
+                                "served_model": res["model"], "provider": res["provider"], "max_tokens": a.max_tokens,
+                                "usage": res["usage"], "finish_reason": res["finish_reason"],
                                 "date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}) + "\n")
             f.flush()
     print(f"wrote {len(todo) - failed} preds to {out}; {failed} failed (rerun to retry)")

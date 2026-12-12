@@ -19,8 +19,9 @@ We post-trained Qwen3 models with Halo to say whether a web page supports, partl
 claim, and to cite the evidence sentences (`partial_credit/`). Seven members differ in what they learn from: plain
 answers, fact-by-fact checks built from WiCE subclaims, training claims filtered with a stricter labeler, offline
 GRPO with a cost on false "supported", and a larger base. The submitted system, E7-S, is their vote: "supported"
-needs at least 5 of 7 members, otherwise the majority of the other labels. All choices were made on WiCE dev with
-rules written before each step (`competition/round2.md`, `competition/round3.md`).
+needs at least 5 of 7 members, otherwise the majority of the other labels. No checkpoint, member or vote threshold was
+chosen on test, with rules written before each step; the strict vote was added after the plain vote's test result
+(`competition/round2.md`, `competition/round3.md`).
 
 ## Result
 
@@ -33,7 +34,8 @@ macro-F1 on the WiCE claim test (358 claims): 0.447 (base Qwen3-4B) -> 0.749 (E7
 - accuracy: 0.455 -> 0.783
 
 References on the same test and prompt: Claude Opus 5.5 0.756, Gemini Pro 0.725, Claude Haiku 5.5 0.723, Gemini
-Flash 0.693. We are level with Opus on macro-F1, not ahead; Opus has lower false assurance (0.097).
+Flash 0.693. Paired tests put us level with Opus, Gemini Pro and Haiku on macro-F1 and accuracy, not ahead; Opus has lower false
+assurance (0.097).
 
 ## How to reproduce
 

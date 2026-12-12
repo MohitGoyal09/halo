@@ -27,17 +27,26 @@ called through their APIs with the same prompt (Claude: Anthropic SDK, effort me
 | Gemini 3.8 Flash | 0.693 | 0.749 | 0.024 | 0.41 |
 | Claude Haiku 5.5 | 0.723 | 0.777 | 0.069 | 0.63 |
 | Gemini Pro | 0.725 | 0.777 | 0.036 | 0.57 |
-| **Partial Credit, E7-S (ours: a vote of 7 open models, see Method)** | **0.749** | **0.783** | 0.132 | **0.77** |
+| Partial Credit, E7-S (ours: a vote of 7 open models, see Method) | 0.749 | 0.783 | 0.132 | 0.77 |
 | Claude Opus 5.5 | 0.756 | 0.796 | 0.097 | 0.71 |
+| Bespoke-MiniCheck-7B (yes/no only, so no 3-way score) | - | - | 0.154 | 0.78 |
 
 False assurance is the share of partly supported or unsupported claims (247 in test) that a system calls
 "supported". Supported recall is the share of truly supported claims (111) it calls "supported".
 
 - Against the base model: macro-F1 +0.30, accuracy +0.33, supported recall +0.31, and false assurance 0.146 -> 0.132
   (lower, but not significantly: 33 vs 36 of 247).
-- Against frontier models: level with Claude Opus 5.5 on macro-F1 (0.749 vs 0.756; the intervals overlap), above
-  Gemini Pro and Claude Haiku 5.5. Opus is safer (false assurance 0.097), and the Gemini models are far more
-  cautious (2-4%) but find fewer truly supported claims.
+- Against frontier models: statistically level with all of them on 3-way agreement. Paired bootstrap of the macro-F1
+  difference (ours minus theirs): Claude Opus 5.5 -0.008 [-0.071, +0.050], Gemini Pro +0.023 [-0.028, +0.070], Claude
+  Haiku 5.5 +0.025 [-0.026, +0.077] (1,000 resamples, seed 0); paired McNemar on accuracy: p = 0.65, 0.91 and 0.90. On dev the order is
+  reversed (ours 0.740, Opus 0.754, Gemini Pro 0.751, Haiku 0.744), so no ranking among these four is claimed.
+- On safety we are worse than the cautious models: paired exact tests on false "supported" give p < 0.001 against
+  Gemini Pro (27 vs 3 claims only one system gets wrong) and p = 0.002 against Claude Haiku 5.5 (21 vs 5); against
+  Claude Opus 5.5 p = 0.12 (18 vs 9). Our edge is recall: we find more truly supported claims than any of them.
+- Against MiniCheck-7B (a binary checker) on its own yes/no axis: false assurance 33 vs 38 of 247, supported recall 86
+  vs 87 of 111, so the two are level there; MiniCheck cannot tell partial from unsupported.
+- Per class (run 1): F1 supported 0.748, partially supported 0.819, not supported 0.676. Only 32 test claims are not
+  supported, and that class carries most of the macro-F1 noise.
 - E7-S runs: 0.748, 0.748, 0.751 (runs 1-2 applied the k=5 vote to the saved member answers of two plain-vote runs;
   run 3 ran the final command end to end). Bootstrap 95% interval of a single run: about +-0.06 (0.688 to 0.800 for run 1).
 
@@ -62,13 +71,18 @@ answers, not a choice made on test (on dev, k=6 gives macro-F1 0.725 and false a
   does not beat that line. At the strict end Gemini Pro is better (3.6% false assurance at 57% recall).
 - Against Claude Opus 5.5, accuracy is not distinguishable: of 358 claims, 37 are right only for us and 42 only for
   Opus (exact McNemar p = 0.65).
-- Agreement works as confidence. When all 7 members say "supported", 66 of 80 claims are truly supported (83%); when
-  none does, 172 of 177 are not (97%). The 101 claims with 1 to 6 votes (28%) are the ones to send to a person.
-- Evidence: for correct supported or partial answers, the vote's evidence (taken from the earliest member that gave
-  the voted label) has F1 0.815 against WiCE's gold sentence sets; single members 0.80-0.84, Claude Opus 5.5 0.85,
+- Agreement works as confidence at the extremes. When all 7 members give the same label (233 claims), the vote is right
+  on 87.6%; on the other 125 it is right on 60.8%. When all 7 say "supported", 66 of 80 claims are truly supported;
+  when none does, 172 of 177 are not. Between 1 and 6 votes the rate is not monotone (for example 11 of 23 at 4 votes,
+  10 of 17 at 6), so only full agreement and full disagreement should be read as confidence.
+- The macro-F1 differences between neighbouring k (0.751, 0.748, 0.745) are smaller than the change between our two
+  distinct runs (0.004), so read the dial for false assurance and recall, not for macro-F1.
+- Evidence: the submitted vote outputs labels only. If its evidence is taken from the earliest member that gave the
+  voted label (a rule fixed before scoring), F1 on correct supported or partial answers is 0.815 against WiCE's gold sentence sets; single members 0.80-0.84, Claude Opus 5.5 0.85,
   Gemini Pro 0.875.
 - Training-seed noise: retraining two members with another seed moved their dev macro-F1 by 0.014 and 0.016
-  (0.735 -> 0.721, 0.709 -> 0.725), so single-member differences under about 0.02 are noise.
+  (0.735 -> 0.721, 0.709 -> 0.725), and single members move about 0.03 (SD) between dev and test, so single-member
+  differences under about 0.03 are noise.
 
 The numbers are in `results/dial_test.json`.
 
@@ -111,8 +125,12 @@ How the score was built, on WiCE dev (349 claims; dev numbers are optimistic bec
 | E7-S: "supported" needs 5 of 7 | 0.740 | 0.115 |
 
 Every system that replaced the previous one had to pass a rule fixed before it ran (at least +0.02 dev macro-F1, and
-no more than a set false assurance), and the test set was used only to measure systems already chosen
-(`competition/round2.md`, `competition/round3.md`). Two members, the GRPO fact-check model (0.765) and the filtered
+no more than a set false assurance), and no checkpoint, member or k was chosen on test. Test results of earlier
+systems were seen during development, though: the shipped SFT model's test score before round 2, an exploratory GRPO
+test run, and the plain vote E7 (test macro-F1 0.756, false assurance 45/247) before the strict vote E7-S was written
+down; E7-S was added because E7 did not lower false assurance, with its k then chosen on dev only. About 30 systems or
+variants were scored on claim test in total (members, baselines, lazy policies, ablations, robustness runs); only E7-S
+and the reference models carry the claims here (`competition/round2.md`, `competition/round3.md`). Two members, the GRPO fact-check model (0.765) and the filtered
 fact-check model (0.761), score above the vote alone on test, but both failed the dev rule, so the vote ships.
 
 ## Robustness (after submission choices were fixed; rules written first in a pre-registration)
@@ -129,8 +147,20 @@ where SFT-v2 scores 0.715 on test.
 - Real fact-check citations. On our 50 Community Notes items (note plus cited page, human labels, 2-class view), the
   vote says "supported" for 1 of 26 partly or unsupported items and finds 14 of 24 supported ones; the base model 1/26
   and 15/24, Claude Opus 5.5 0/26 and 14/24, Claude Haiku 5.5 0/26 and 13/24, Gemini Pro 0/26 and 9/24, MiniCheck-7B
-  1/26 and 16/24. Trained only on Wikipedia citations, the vote is not detectably worse there; 50 items cannot rank
-  systems, and Claude Opus wrote these claims, so it is not independent. With the claim alone, recall falls to 0/24.
+  1/26 and 16/24. Treat this as an anecdote: 50 items (40 note clusters) cannot rank systems, every system is near 0
+  false assurance, our recall is lower than on WiCE (14/24 vs 0.77), the labels are our own, and Claude Opus wrote these
+  claims, so it is not independent. With the claim alone, recall falls to 0/24, so the page is read.
+
+## Related work
+
+- 3-way support with evidence: WiCE (Kamoi et al., 2023, arXiv:2303.01432) defines the task and data. Fine-grained
+  citation evaluation with full, partial and no support: Zhang et al. (2024, arXiv:2406.15264); AttrScore (Yue et al.,
+  2023, arXiv:2305.06311); SemanticCite (2025, arXiv:2511.16198).
+- Small grounding checkers: MiniCheck (Tang et al., 2024, arXiv:2404.10774) and similar binary verifiers fold
+  "partial" into "not supported".
+- Class-aware RL for verification: RL4HS (2025, arXiv:2510.02173) rebalances rewards for hallucination spans; our
+  offline GRPO cost on false "supported" is in the same family.
+Our searches (December 2026) were bounded and do not show that no one has done this.
 
 ## What did not help (dev)
 
@@ -163,6 +193,17 @@ of the WiCE labels.
 ## Limits
 
 - One training seed per member; differences under about 3 points of macro-F1 are not reliable.
+- Baselines are not symmetric. Our models learn from 4,634 in-distribution WiCE rows, while the frontier models answer
+  zero-shot with a prompt searched on dev for the Qwen3-4B base, with no few-shot examples and no tuning of their own.
+  Gemini was re-run with a 4,096-token cap and logged usage to rule out truncation: same score (0.725), answers of at
+  most 32 tokens; Gemini Flash gave 0.703 on that re-run (0.693 before), run-to-run noise at temperature 0.
+- One dataset and one domain (WiCE: English Wikipedia citations). The Community Notes check is 50 items.
+- WiCE label noise is not yet measured. gemini-pro-latest disputes 342 of 1,231 training labels (218 of 452 "supported"
+  claims it calls partial), and all strong systems stop near 0.75, which fits label noise but does not prove it; a
+  blind two-person audit of 100 test items is prepared and not yet run.
+- What is new is narrow: 3-way support with evidence comes from WiCE, small checkers exist (binary), and the vote is a
+  plain threshold. The contribution is the measurement: a trained open system at the frontier's level on the
+  supported/partial boundary, its safety dial, and where it fails.
 - The system runs 7 models (about 35 minutes for the 358 test claims on one H100).
 - False assurance is lower than the base model's but not significantly, and higher than Claude Opus 5.5's.
 - WiCE labels are noisy, and Qwen3 may have seen Wikipedia and WiCE; the ablations show the models read the page,
