@@ -126,7 +126,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal: every GPU job ran on Modal H100s (modal_app.py): about a dozen SFT runs and 5 offline GRPO runs across rounds 1-3, checkpoint selection, LoRA merges, sampling, every evaluation (including the 7-member ensemble), prompt search and the MiniCheck-7B baseline; about 67 USD for the submitted system and about 105 USD including the later robustness runs. Firecrawl: web, research and dataset search during the project: prior work on three-way support and citation checking, the search that found SciCiteVal (our second benchmark), and checking Modal's GPU price for the cost analysis; a few dozen credits."          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/Rockerleo/partial-credit"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
