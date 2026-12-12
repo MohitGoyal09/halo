@@ -38,3 +38,23 @@ accuracy test vs Claude Opus 5.5 (37 vs 42 discordant, exact p = 0.65), and vote
   shuffled, labels and model answers hidden. Two labellers, kappa reported. Measures how many "errors" are label noise.
 
 Budget: about 130 USD of Modal left on 2026-12-12; stop new GPU work at 40 USD left.
+
+## Addendum (2026-12-12, after the two reviews, before any P7/P8 number is computed)
+
+### P7. Diversity or just more models?
+- S3 = plain majority vote of 3 SFT-v2 seeds (seed 0 ck140, seed 1 ck120, seed 2 ck120): one recipe, three seeds.
+- D3 = plain majority vote of 3 different SFT recipes, all Qwen3-4B, 2 epochs, seed 0: SFT-v2 (plain answers), C6
+  (fact-by-fact targets), C9 (contested training claims dropped). Fixed now; no GRPO, no 8B, so only the training
+  view differs. Ties go to SFT-v2 in both.
+- Also the strict versions (supported needs 3 of 3).
+- All predictions from the vLLM harness (greedy); dev from the checkpoint-selection runs, test from one run each.
+- Hypothesis: diversity of training view, not the number of models, gives the ensemble gain. Prediction if true: D3
+  dev macro-F1 at least 0.02 above S3. Report dev and test for both, with a paired bootstrap of D3 - S3 on test. No
+  choice is made from the test numbers.
+
+### P8. Cost and calibration (no new runs)
+- Cost per claim on claim test: E7-S (Modal H100 billing of the end-to-end eval run), single members, Claude Opus 5.5
+  and Claude Haiku 5.5 (logged tokens x list price), Gemini (logged tokens; price not given if not published to us).
+- Selective prediction: accuracy vs coverage when abstaining on claims where fewer than m of 7 members agree on the
+  label (m = 7..4). Calibration of the vote: AUROC of member agreement for correctness, and ECE with agreement/7 as
+  confidence (10 bins).

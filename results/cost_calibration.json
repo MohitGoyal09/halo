@@ -1,0 +1,59 @@
+{
+ "coverage": [
+  {
+   "min_agree": 7,
+   "coverage": 0.651,
+   "accuracy": 0.876
+  },
+  {
+   "min_agree": 6,
+   "coverage": 0.757,
+   "accuracy": 0.849
+  },
+  {
+   "min_agree": 5,
+   "coverage": 0.885,
+   "accuracy": 0.814
+  },
+  {
+   "min_agree": 4,
+   "coverage": 0.992,
+   "accuracy": 0.786
+  }
+ ],
+ "auroc_agreement_vs_correct": 0.69,
+ "ece_agreement_over_7": 0.116,
+ "by_agreement": {
+  "3": [
+   1,
+   3
+  ],
+  "4": [
+   21,
+   38
+  ],
+  "5": [
+   28,
+   46
+  ],
+  "6": [
+   26,
+   38
+  ],
+  "7": [
+   204,
+   233
+  ]
+ },
+ "cost_per_claim_usd": {
+  "E7-S (35 min H100, after download)": 0.007,
+  "single 4B member (base run 3.6 min)": 0.00072,
+  "claude-opus-5-5 (logged tokens x list $4/$20 per M)": 0.0166,
+  "claude-haiku-5-5 (logged tokens x list $0.10/$0.50 per M)": 0.00047,
+  "gemini-pro-latest tokens per claim (prompt, completion)": [
+   2459,
+   24.1
+  ],
+  "h100_price_source": "modal.com/pricing, $0.001192/s, read 2026-12-12"
+ }
+}

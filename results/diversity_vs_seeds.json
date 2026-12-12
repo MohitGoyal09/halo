@@ -1,0 +1,103 @@
+{
+ "claim_dev|S3": {
+  "macro_f1": 0.704,
+  "fa": [
+   43,
+   234
+  ],
+  "recall": [
+   90,
+   115
+  ],
+  "acc": 0.725
+ },
+ "claim_dev|S3 strict 3/3": {
+  "macro_f1": 0.696,
+  "fa": [
+   33,
+   234
+  ],
+  "recall": [
+   79,
+   115
+  ],
+  "acc": 0.722
+ },
+ "claim_dev|D3": {
+  "macro_f1": 0.723,
+  "fa": [
+   38,
+   234
+  ],
+  "recall": [
+   91,
+   115
+  ],
+  "acc": 0.745
+ },
+ "claim_dev|D3 strict 3/3": {
+  "macro_f1": 0.719,
+  "fa": [
+   20,
+   234
+  ],
+  "recall": [
+   74,
+   115
+  ],
+  "acc": 0.745
+ },
+ "claim_test|S3": {
+  "macro_f1": 0.713,
+  "fa": [
+   46,
+   247
+  ],
+  "recall": [
+   85,
+   111
+  ],
+  "acc": 0.74
+ },
+ "claim_test|S3 strict 3/3": {
+  "macro_f1": 0.72,
+  "fa": [
+   36,
+   247
+  ],
+  "recall": [
+   80,
+   111
+  ],
+  "acc": 0.754
+ },
+ "claim_test|D3": {
+  "macro_f1": 0.747,
+  "fa": [
+   41,
+   247
+  ],
+  "recall": [
+   90,
+   111
+  ],
+  "acc": 0.777
+ },
+ "claim_test|D3 strict 3/3": {
+  "macro_f1": 0.735,
+  "fa": [
+   25,
+   247
+  ],
+  "recall": [
+   73,
+   111
+  ],
+  "acc": 0.771
+ },
+ "test_D3_minus_S3": [
+  0.034,
+  0.013,
+  0.057
+ ]
+}

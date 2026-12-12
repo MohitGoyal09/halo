@@ -144,6 +144,16 @@ where SFT-v2 scores 0.715 on test.
 - Training seeds. Two more seeds of SFT-v2, each with its checkpoint chosen on dev: test macro-F1 0.715, 0.713, 0.727
   (range 0.014). False assurance moves more (41, 45, 52 of 247), so a single model's safety depends on its seed; the
   vote's k sets it explicitly.
+- Diversity, not the number of models. A vote of 3 seeds of one recipe (SFT-v2) scores 0.713 on test, no better than
+  its members (0.713-0.727). A vote of 3 different training views (SFT-v2, fact-by-fact C6, filtered C9; all 4B, same
+  epochs and seed) scores 0.747, +0.034 over the seed vote (paired bootstrap 95% [+0.013, +0.057]) and +0.021 over its
+  best member. The pre-registered dev prediction (+0.02) was missed by 0.001 (dev +0.019), so this is a confirmed
+  direction, not a clean pass.
+- Selective prediction and cost. Answering only when at least 6 of 7 members give the same label covers 76% of claims
+  at 84.9% accuracy (78.3% on all). As a probability, agreement is overconfident (ECE 0.116; AUROC 0.69 for telling
+  right from wrong). Cost per claim: about $0.007 for the 7-model vote (one H100 at Modal's list price, unoptimized
+  batch-4 decoding), $0.0007 for one member, $0.0166 for Claude Opus 5.5 and $0.0005 for Claude Haiku 5.5 (logged
+  tokens at list price).
 - Real fact-check citations. On our 50 Community Notes items (note plus cited page, human labels, 2-class view), the
   vote says "supported" for 1 of 26 partly or unsupported items and finds 14 of 24 supported ones; the base model 1/26
   and 15/24, Claude Opus 5.5 0/26 and 14/24, Claude Haiku 5.5 0/26 and 13/24, Gemini Pro 0/26 and 9/24, MiniCheck-7B

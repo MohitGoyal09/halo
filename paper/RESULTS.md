@@ -54,3 +54,27 @@ the seed; the vote's k sets it explicitly.
 ## Not run, with reason
 - Distilling the vote into one model on WiCE train: the members were trained on those claims, so their train-set
   votes are expected to copy the gold labels (not measured); a fair test needs cross-fitted members (k-fold retraining), about 5x the cost.
+
+## P7. Diversity or just more models? (vLLM harness; plain majority, ties to SFT-v2)
+| System | dev macro-F1 | test macro-F1 | test FA | test recall |
+|---|---|---|---|---|
+| S3: 3 seeds of SFT-v2 | 0.704 | 0.713 | 46/247 | 85/111 |
+| D3: SFT-v2 + C6 + C9 (3 training views) | 0.723 | 0.747 | 41/247 | 90/111 |
+| S3 strict (3/3 for supported) | 0.696 | 0.720 | 36/247 | 80/111 |
+| D3 strict (3/3 for supported) | 0.719 | 0.735 | 25/247 | 73/111 |
+Members alone: seeds 0.704/0.684/0.709 dev, 0.715/0.713/0.727 test; views 0.704/0.735/0.706 dev, 0.715/0.715/0.726 test.
+- Pre-registered prediction (D3 at least +0.02 over S3 on dev): dev +0.019, missed by 0.001. Test D3 - S3 = +0.034,
+  paired bootstrap 95% [+0.013, +0.057].
+- Reading: voting seeds of one recipe adds nothing over its members; voting different training views adds about 0.02
+  to 0.03 over the best member. The ensemble gain comes from diversity of view, not from the number of models.
+  results/paper/p7_diversity.json.
+
+## P8. Cost and calibration (claim test, saved answers)
+- Selective prediction (abstain unless at least m of 7 members give the same label): m=7 coverage 65.1%, accuracy
+  87.6%; m=6 75.7%, 84.9%; m=5 88.5%, 81.4%; m=4 99.2%, 78.6%; all claims 78.3%.
+- Agreement as a confidence score: AUROC 0.69 for telling right from wrong answers; ECE 0.116 with agreement/7 as the
+  probability (overconfident: unanimous answers are right 87.6% of the time).
+- Cost per claim: E7-S about $0.0070 (35 min of one H100 at Modal's $0.001192/s, transformers at batch 4, after the
+  download); one 4B member about $0.0007; Claude Opus 5.5 $0.0166 and Claude Haiku 5.5 $0.0005 (logged tokens at list
+  price); Gemini Pro used about 2,459 prompt and 24 completion tokens per claim (price not computed).
+  results/paper/p8_cost_calibration.json.
