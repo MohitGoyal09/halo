@@ -1,0 +1,30 @@
+{
+ "sft-c6_checkpoint-140:s": {
+  "seconds": 156.3,
+  "n": 358
+ },
+ "sft-v2_checkpoint-140": {
+  "seconds": 105.1,
+  "n": 358
+ },
+ "grpo-c8_checkpoint-1000:s": {
+  "seconds": 111.7,
+  "n": 358
+ },
+ "sft-c9_checkpoint-140": {
+  "seconds": 108.2,
+  "n": 358
+ },
+ "sft-c10_checkpoint-160:s": {
+  "seconds": 113.6,
+  "n": 358
+ },
+ "sft-8b_checkpoint-174": {
+  "seconds": 118.4,
+  "n": 358
+ },
+ "grpo-v2_checkpoint-800": {
+  "seconds": 111.8,
+  "n": 358
+ }
+}

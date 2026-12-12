@@ -1,0 +1,48 @@
+{
+ "ours_member_agreement": [
+  {
+   "min_agree": 7,
+   "coverage": 0.651,
+   "ours": 0.876,
+   "ours_ci": [
+    0.827,
+    0.912
+   ],
+   "claude-opus-5-5_same_subset": 0.845,
+   "gemini-pro-latest_same_subset": 0.815,
+   "claude-haiku-5-5_same_subset": 0.828
+  },
+  {
+   "min_agree": 6,
+   "coverage": 0.757,
+   "ours": 0.849,
+   "ours_ci": [
+    0.801,
+    0.886
+   ],
+   "claude-opus-5-5_same_subset": 0.815,
+   "gemini-pro-latest_same_subset": 0.808,
+   "claude-haiku-5-5_same_subset": 0.801
+  },
+  {
+   "min_agree": 5,
+   "coverage": 0.885,
+   "ours": 0.814,
+   "ours_ci": [
+    0.767,
+    0.853
+   ],
+   "claude-opus-5-5_same_subset": 0.814,
+   "gemini-pro-latest_same_subset": 0.798,
+   "claude-haiku-5-5_same_subset": 0.795
+  }
+ ],
+ "frontier_agreement": {
+  "coverage": 0.785,
+  "accuracy": 0.854,
+  "ci": [
+   0.808,
+   0.891
+  ]
+ }
+}

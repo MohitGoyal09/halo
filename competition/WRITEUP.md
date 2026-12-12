@@ -144,15 +144,19 @@ where SFT-v2 scores 0.715 on test.
 - Training seeds. Two more seeds of SFT-v2, each with its checkpoint chosen on dev: test macro-F1 0.715, 0.713, 0.727
   (range 0.014). False assurance moves more (41, 45, 52 of 247), so a single model's safety depends on its seed; the
   vote's k sets it explicitly.
+![Seeds versus training views, on WiCE and on SciCiteVal](figures/views_seeds.png)
+
 - Diversity, not the number of models. A vote of 3 seeds of one recipe (SFT-v2) scores 0.713 on test, no better than
   its members (0.713-0.727). A vote of 3 different training views (SFT-v2, fact-by-fact C6, filtered C9; all 4B, same
   epochs and seed) scores 0.747, +0.034 over the seed vote (paired bootstrap 95% [+0.013, +0.057]) and +0.021 over its
   best member. The pre-registered dev prediction (+0.02) was missed by 0.001 (dev +0.019), so this is a confirmed
   direction, not a clean pass.
+![Selective prediction: accuracy against coverage, with Claude Opus on the same claims](figures/selective.png)
+
 - Selective prediction and cost. Answering only when at least 6 of 7 members give the same label covers 76% of claims
   at 84.9% accuracy (78.3% on all). As a probability, agreement is overconfident (ECE 0.116; AUROC 0.69 for telling
-  right from wrong). Cost per claim: about $0.007 for the 7-model vote (one H100 at Modal's list price, unoptimized
-  batch-4 decoding), $0.0007 for one member, $0.0166 for Claude Opus 5.5 and $0.0005 for Claude Haiku 5.5 (logged
+  right from wrong). Cost per claim: about $0.0027 for the 7-model vote with vLLM (each member timed end to end on one
+  H100 at Modal's list price, start-up and loading included; $0.007 with the batch-4 judge script), $0.0007 for one member, $0.0166 for Claude Opus 5.5 and $0.0005 for Claude Haiku 5.5 (logged
   tokens at list price).
 - Real fact-check citations. On our 50 Community Notes items (note plus cited page, human labels, 2-class view), the
   vote says "supported" for 1 of 26 partly or unsupported items and finds 14 of 24 supported ones; the base model 1/26
@@ -160,6 +164,24 @@ where SFT-v2 scores 0.715 on test.
   1/26 and 16/24. Treat this as an anecdote: 50 items (40 note clusters) cannot rank systems, every system is near 0
   false assurance, our recall is lower than on WiCE (14/24 vs 0.77), the labels are our own, and Claude Opus wrote these
   claims, so it is not independent. With the claim alone, recall falls to 0/24, so the page is read.
+
+## Where the errors are
+
+![Confusion matrix of the vote on WiCE test](figures/confusion.png)
+
+The vote makes 78 errors on the 358 test claims. 55 sit on the supported/partial boundary: 31 partly supported claims
+called supported (the false-assurance cases) and 24 supported claims called partial.
+
+**False assurance is a "one missing fact" problem.** WiCE builds each claim's label from its sub-facts (subclaims). Of
+the 215 partly supported test claims, 119 miss exactly one sub-fact and 96 miss two or more. The vote calls 23.5% of the
+first group supported but only 3.1% of the second, and every frontier model shows the same pattern (Claude Opus 19.3%
+vs 1.0%, Claude Haiku 14.3% vs 0%, Gemini Pro 7.6% vs 0%). The hard case is noticing the single detail the page does not
+state; the cautious frontier models do this more often than our vote.
+
+![Partly supported claims called supported, by how many sub-facts are missing](figures/needle.png)
+
+26 of the 78 errors are also wrong for Claude Opus, Gemini Pro and Claude Haiku. These are either needles every system
+misses or contested labels; a blind two-person audit of 100 test items (prepared) will tell which.
 
 ## Paper round (after submission; each rule written before its result, see paper/PREREG.md)
 
@@ -170,14 +192,20 @@ None of these change the submitted system or its numbers.
   -0.016 [-0.070, +0.042], McNemar p = 0.40).
 - Size without training: Qwen3-30B-A3B-Instruct (about 7x our base) scores 0.484 on test and calls 49% of partly or
   unsupported claims supported. Training, not size, closes the gap.
+![SciCiteVal: wrong citations accepted as supported, by error type](figures/scicite_errors.png)
+
 - Scientific citations (SciCiteVal, 1,034, 2-class): the vote reaches 0.812 accuracy (Claude Haiku 0.831, Gemini Pro
   0.828), but the untrained base already scores 0.799, so the training gain outside Wikipedia is small. The weak point
   is a subtly twisted citation (reversed meaning 10/58, swapped concept 30/143 accepted, against 1 and 3 for Gemini Pro);
   unrelated evidence is never accepted. Training on 447 one-fact rewrites of training claims cut twisted-citation
   errors from 63 to 41 of 243 with unchanged recall, but missed our WiCE dev floor by 0.0002, so it is not adopted.
+![Training claims where two labellers both disagree with WiCE, against chance](figures/label_noise.png)
+
 - Label noise: on the 1,231 training claims, a cross-fitted vote (members never trained on the claim's article) and
   Gemini Pro disagree with WiCE on the same 166 claims, against 92 expected by chance, and pick the same other label on
-  161 of them. Both are language models, so a blind human audit (prepared) is still needed.
+  161 of them. Both are language models and both saw our prompt, which calls a false "supported" the worst
+  mistake and so pushes toward "partial"; with the plain view alone (no Gemini-filtered data) the overlap is 174 vs 96
+  expected. The one-missing-fact pattern above is a rival explanation, so a blind human audit (prepared) is needed.
 - Negative results: adding a Llama-3.2-3B member to the vote did not help on dev (0.733 vs 0.740); Phi-4-mini did not
   learn the answer format under the recipe; one model distilled from the cross-fitted vote scored 0.690 on dev, below
   the plain model (0.704).
