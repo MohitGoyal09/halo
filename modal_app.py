@@ -558,3 +558,19 @@ def members_infer(sets: str = "eval_fa_gold.jsonl", tag: str = "paper") -> None:
             (out / f"preds_{m.split(':')[0]}_{name}.jsonl").write_text(
                 "".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in rows))
         print("done", m)
+
+
+@app.local_entrypoint()
+def merged_infer(models: str, sets: str = "eval_claim_test.jsonl", tag: str = "paper") -> None:
+    """Greedy answers of named merged models (comma list, ':s' = structured) on the given files, one H100 each."""
+    ms = models.split(",")
+    calls = [infer_remote.spawn(sets.split(","), base="/mnt/halo/merged/" + m.split(":")[0], structured=m.endswith(":s"))
+             for m in ms]
+    out = Path("results") / tag
+    out.mkdir(parents=True, exist_ok=True)
+    for m, c in zip(ms, calls):
+        for f, rows in c.get().items():
+            name = f.removeprefix("eval_").removesuffix(".jsonl")
+            (out / f"preds_{m.split(':')[0]}_{name}.jsonl").write_text(
+                "".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in rows))
+        print("done", m)
