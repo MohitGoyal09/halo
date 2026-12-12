@@ -1,0 +1,8 @@
+{
+ "n": 1231,
+ "vote_disagree": 330,
+ "gemini_disagree": 342,
+ "both": 166,
+ "expected_independent": 91.7,
+ "both_same_alt_label": 161
+}

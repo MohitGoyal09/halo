@@ -161,6 +161,27 @@ where SFT-v2 scores 0.715 on test.
   false assurance, our recall is lower than on WiCE (14/24 vs 0.77), the labels are our own, and Claude Opus wrote these
   claims, so it is not independent. With the claim alone, recall falls to 0/24, so the page is read.
 
+## Paper round (after submission; each rule written before its result, see paper/PREREG.md)
+
+None of these change the submitted system or its numbers.
+
+- Few-shot frontier baselines (3 fixed training examples): Claude Opus 5.5 0.756 -> 0.763, Gemini Pro 0.725 -> 0.729,
+  Claude Haiku 5.5 0.723 -> 0.717 on test. Paired against our vote, all intervals still contain zero (few-shot Opus
+  -0.016 [-0.070, +0.042], McNemar p = 0.40).
+- Size without training: Qwen3-30B-A3B-Instruct (about 7x our base) scores 0.484 on test and calls 49% of partly or
+  unsupported claims supported. Training, not size, closes the gap.
+- Scientific citations (SciCiteVal, 1,034, 2-class): the vote reaches 0.812 accuracy (Claude Haiku 0.831, Gemini Pro
+  0.828), but the untrained base already scores 0.799, so the training gain outside Wikipedia is small. The weak point
+  is a subtly twisted citation (reversed meaning 10/58, swapped concept 30/143 accepted, against 1 and 3 for Gemini Pro);
+  unrelated evidence is never accepted. Training on 447 one-fact rewrites of training claims cut twisted-citation
+  errors from 63 to 41 of 243 with unchanged recall, but missed our WiCE dev floor by 0.0002, so it is not adopted.
+- Label noise: on the 1,231 training claims, a cross-fitted vote (members never trained on the claim's article) and
+  Gemini Pro disagree with WiCE on the same 166 claims, against 92 expected by chance, and pick the same other label on
+  161 of them. Both are language models, so a blind human audit (prepared) is still needed.
+- Negative results: adding a Llama-3.2-3B member to the vote did not help on dev (0.733 vs 0.740); Phi-4-mini did not
+  learn the answer format under the recipe; one model distilled from the cross-fitted vote scored 0.690 on dev, below
+  the plain model (0.704).
+
 ## Related work
 
 - 3-way support with evidence: WiCE (Kamoi et al., 2023, arXiv:2303.01432) defines the task and data. Fine-grained

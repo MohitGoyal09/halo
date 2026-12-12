@@ -1,0 +1,290 @@
+{
+ "E7-S (k=5)": {
+  "fa": [
+   67,
+   732
+  ],
+  "fa_ci": [
+   0.07271834147705067,
+   0.11460675675061138
+  ],
+  "recall": [
+   175,
+   302
+  ],
+  "recall_ci": [
+   0.5231379492283083,
+   0.6338060374628417
+  ],
+  "acc_2class": 0.812,
+  "unparsed": 1,
+  "fa_by_type": {
+   "Opposite": [
+    10,
+    58
+   ],
+   "Change Number": [
+    4,
+    42
+   ],
+   "Change Concept": [
+    30,
+    143
+   ],
+   "Add Unmentioned Information": [
+    1,
+    20
+   ],
+   "Tortured Phrases": [
+    22,
+    39
+   ],
+   "Unrelated": [
+    0,
+    430
+   ]
+  }
+ },
+ "E7 plain majority": {
+  "fa": [
+   85,
+   732
+  ],
+  "fa_ci": [
+   0.09488969027955765,
+   0.14135898063005117
+  ],
+  "recall": [
+   199,
+   302
+  ],
+  "recall_ci": [
+   0.6037757353342526,
+   0.7101122380480474
+  ],
+  "acc_2class": 0.818,
+  "unparsed": 1,
+  "fa_by_type": {
+   "Opposite": [
+    13,
+    58
+   ],
+   "Change Number": [
+    6,
+    42
+   ],
+   "Change Concept": [
+    39,
+    143
+   ],
+   "Add Unmentioned Information": [
+    3,
+    20
+   ],
+   "Tortured Phrases": [
+    24,
+    39
+   ],
+   "Unrelated": [
+    0,
+    430
+   ]
+  }
+ },
+ "SFT-v2 alone": {
+  "fa": [
+   82,
+   732
+  ],
+  "fa_ci": [
+   0.09116899528453172,
+   0.13692574684475262
+  ],
+  "recall": [
+   176,
+   302
+  ],
+  "recall_ci": [
+   0.5264678607888459,
+   0.637015458681102
+  ],
+  "acc_2class": 0.799,
+  "unparsed": 2,
+  "fa_by_type": {
+   "Opposite": [
+    18,
+    58
+   ],
+   "Change Number": [
+    3,
+    42
+   ],
+   "Change Concept": [
+    40,
+    143
+   ],
+   "Add Unmentioned Information": [
+    1,
+    20
+   ],
+   "Tortured Phrases": [
+    20,
+    39
+   ],
+   "Unrelated": [
+    0,
+    430
+   ]
+  }
+ },
+ "C8 alone": {
+  "fa": [
+   71,
+   732
+  ],
+  "fa_ci": [
+   0.07761155135903956,
+   0.12058545190905508
+  ],
+  "recall": [
+   192,
+   302
+  ],
+  "recall_ci": [
+   0.5800972104123435,
+   0.6880154335183709
+  ],
+  "acc_2class": 0.825,
+  "unparsed": 55,
+  "fa_by_type": {
+   "Opposite": [
+    8,
+    58
+   ],
+   "Change Number": [
+    3,
+    42
+   ],
+   "Change Concept": [
+    30,
+    143
+   ],
+   "Add Unmentioned Information": [
+    4,
+    20
+   ],
+   "Tortured Phrases": [
+    26,
+    39
+   ],
+   "Unrelated": [
+    0,
+    430
+   ]
+  }
+ },
+ "claude-haiku-5-5": {
+  "fa": [
+   44,
+   732
+  ],
+  "fa_ci": [
+   0.04507887932919332,
+   0.07973276491598119
+  ],
+  "recall": [
+   171,
+   302
+  ],
+  "recall_ci": [
+   0.5098434316575989,
+   0.6209432239183593
+  ],
+  "acc_2class": 0.831,
+  "unparsed": 4,
+  "fa_by_type": {
+   "Opposite": [
+    2,
+    58
+   ],
+   "Change Number": [
+    1,
+    42
+   ],
+   "Change Concept": [
+    13,
+    143
+   ],
+   "Add Unmentioned Information": [
+    2,
+    20
+   ],
+   "Tortured Phrases": [
+    26,
+    39
+   ],
+   "Unrelated": [
+    0,
+    430
+   ]
+  }
+ },
+ "gemini-pro-latest": {
+  "fa": [
+   17,
+   732
+  ],
+  "fa_ci": [
+   0.014549572065312436,
+   0.03687671315694192
+  ],
+  "recall": [
+   141,
+   302
+  ],
+  "recall_ci": [
+   0.4113874310314427,
+   0.5232192411805783
+  ],
+  "acc_2class": 0.828,
+  "unparsed": 0,
+  "fa_by_type": {
+   "Opposite": [
+    1,
+    58
+   ],
+   "Change Number": [
+    1,
+    42
+   ],
+   "Change Concept": [
+    3,
+    143
+   ],
+   "Add Unmentioned Information": [
+    0,
+    20
+   ],
+   "Tortured Phrases": [
+    12,
+    39
+   ],
+   "Unrelated": [
+    0,
+    430
+   ]
+  }
+ },
+ "base Qwen3-4B": {
+  "fa": [
+   66,
+   732
+  ],
+  "recall": [
+   160,
+   302
+  ],
+  "acc_2class": 0.799,
+  "unparsed": 23
+ }
+}
