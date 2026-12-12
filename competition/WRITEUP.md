@@ -246,7 +246,12 @@ of the WiCE labels.
 - Modal: every GPU job ran on Modal H100s (`modal_app.py`): about a dozen SFT runs and 5 offline GRPO runs across three rounds,
   checkpoint selection, LoRA merges, sampling, every evaluation including the 7-member ensemble, the prompt search
   and the MiniCheck baseline. About 67 USD of credit. We used Modal because Halo's Hopper and vLLM images run there
-  unchanged and single-GPU jobs bill only the minutes they run.
+  unchanged and single-GPU jobs bill only the minutes they run. The later robustness runs (Paper round) brought the total
+  to about 105 USD.
+- Firecrawl: search during the project, not part of the trained system: prior-work search on three-way support and
+  citation checking, the dataset search that found SciCiteVal (our second benchmark), and checking Modal's GPU price for
+  the cost analysis. A few dozen credits. We used it because one call returns web, paper and Hugging Face dataset
+  results together.
 - Hugging Face: hosting only: 7 merged models (about 8 GB each, 16 GB for the 8B), the training sets and the eval set.
 - Google AI Studio and the Anthropic API: reference baselines, and training-claim filtering with gemini-pro-latest.
 
