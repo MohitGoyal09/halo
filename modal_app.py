@@ -555,7 +555,7 @@ def members_infer(sets: str = "eval_fa_gold.jsonl", tag: str = "paper") -> None:
         res = c.get()
         for f, rows in res.items():
             name = f.removeprefix("eval_").removesuffix(".jsonl")
-            (out / f"preds_{m.split(':')[0]}_{name}.jsonl").write_text(
+            (out / f"preds_{m.split(':')[0].replace('/', '__')}_{name}.jsonl").write_text(
                 "".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in rows))
         print("done", m)
 
@@ -564,13 +564,33 @@ def members_infer(sets: str = "eval_fa_gold.jsonl", tag: str = "paper") -> None:
 def merged_infer(models: str, sets: str = "eval_claim_test.jsonl", tag: str = "paper") -> None:
     """Greedy answers of named merged models (comma list, ':s' = structured) on the given files, one H100 each."""
     ms = models.split(",")
-    calls = [infer_remote.spawn(sets.split(","), base="/mnt/halo/merged/" + m.split(":")[0], structured=m.endswith(":s"))
-             for m in ms]
+    base = lambda m: m.split(":")[0].removeprefix("hf=") if m.startswith("hf=") else "/mnt/halo/merged/" + m.split(":")[0]  # noqa: E731
+    calls = [infer_remote.spawn(sets.split(","), base=base(m), structured=m.endswith(":s")) for m in ms]
     out = Path("results") / tag
     out.mkdir(parents=True, exist_ok=True)
     for m, c in zip(ms, calls):
         for f, rows in c.get().items():
             name = f.removeprefix("eval_").removesuffix(".jsonl")
-            (out / f"preds_{m.split(':')[0]}_{name}.jsonl").write_text(
+            (out / f"preds_{m.split(':')[0].replace('/', '__')}_{name}.jsonl").write_text(
                 "".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in rows))
         print("done", m)
+
+
+
+@app.local_entrypoint()
+def adapter_infer(jobs: str, tag: str = "crossfit") -> None:
+    """jobs: comma list of run/checkpoint-N@file[:s] (Qwen3-4B base + LoRA, vLLM); one H100 each, in parallel."""
+    js = jobs.split(",")
+    calls = []
+    for j in js:
+        run, f = j.split("@")
+        calls.append(infer_remote.spawn([f.removesuffix(":s")], adapter_run=run, structured=f.endswith(":s")))
+    out = Path("results") / tag
+    out.mkdir(parents=True, exist_ok=True)
+    for j, c in zip(js, calls):
+        run, f = j.split("@")
+        for fn, rows in c.get().items():
+            name = fn.removeprefix("eval_").removesuffix(".jsonl")
+            (out / f"preds_{run.split('/')[0]}_{name}.jsonl").write_text(
+                "".join(json.dumps({"id": r["id"], "text": r["texts"][0]}) + "\n" for r in rows))
+        print("done", j)
