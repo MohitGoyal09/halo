@@ -116,7 +116,7 @@ finetune:
   generated_with: ["Google AI Studio: gemini-pro-latest (only to decide which training claims to drop for the c9/c10 sets; no Gemini text in any training row)", "Modal: Rockerleo/partial-credit-qwen3-4b (sampled the grpo_offline_v2 completions)", "Modal: Rockerleo/partial-credit-c6-fact-checks (sampled the grpo_offline_c8 completions)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python -m partial_credit.eval_ensemble --out /tmp/pc_eval"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/Rockerleo/partial-credit-wice-eval"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/ByteMohit/status/2132154321567650276"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
