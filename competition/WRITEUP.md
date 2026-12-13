@@ -280,6 +280,8 @@ of the WiCE labels.
   citation checking, the dataset search that found SciCiteVal (our second benchmark), and checking Modal's GPU price for
   the cost analysis. A few dozen credits. We used it because one call returns web, paper and Hugging Face dataset
   results together.
+- Lovable: built and published a reader version of this writeup (https://screenshot-perfect-article.lovable.app/) from the same
+  Markdown, with every number unchanged. Free plan. We used it to get a readable page with a contents sidebar quickly.
 - Hugging Face: hosting only: 7 merged models (about 8 GB each, 16 GB for the 8B), the training sets and the eval set.
 - Google AI Studio and the Anthropic API: reference baselines, and training-claim filtering with gemini-pro-latest.
 
@@ -302,3 +304,6 @@ of the WiCE labels.
 - Training data: https://huggingface.co/datasets/Rockerleo/partial-credit-wice-sft
 - Eval data: https://huggingface.co/datasets/Rockerleo/partial-credit-wice-eval
 - Code: https://github.com/MohitGoyal09/halo, branch partial-credit
+- Project page: https://huggingface.co/spaces/Rockerleo/partial-credit
+- Reader version (Lovable): https://screenshot-perfect-article.lovable.app/
+- Article: https://huggingface.co/blog/Rockerleo/partial-credit
